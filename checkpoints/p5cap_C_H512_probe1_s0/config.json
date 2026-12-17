@@ -1,0 +1,197 @@
+{
+ "run_id": "p5cap_C_H512_probe1_s0",
+ "kind": "C",
+ "stage": "full",
+ "stage_config": {
+  "_rule": "all train windows, max_epochs with early stopping on val",
+  "max_epochs": 1,
+  "_override": "--max-epochs 1"
+ },
+ "config": {
+  "dataset": "p2_cmu_v1",
+  "splits": {
+   "train": "data/processed/p2_cmu_v1/train.npz",
+   "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "run_prefix": "p5cap",
+  "seed": 0,
+  "context": 8,
+  "horizon": 8,
+  "batch_size": 64,
+  "optimizer": "adam",
+  "lr": 0.001,
+  "precision": "fp32",
+  "max_epochs": 50,
+  "early_stopping": {
+   "monitor": "val_own_total",
+   "patience": 8,
+   "min_delta": 0.0
+  },
+  "grad_clip_norm": null,
+  "loss_overrides": {
+   "w_delta": 1.0
+  },
+  "model_overrides": {
+   "C": {
+    "hidden_dim": 512
+   }
+  },
+  "stages": {
+   "overfit": {
+    "_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val",
+    "steps": 500,
+    "batch_seed": 42
+   },
+   "small": {
+    "_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch",
+    "episode_fraction": 0.2,
+    "max_epochs": 5,
+    "subset_seed": 1
+   },
+   "full": {
+    "_rule": "all train windows, max_epochs with early stopping on val"
+   }
+  },
+  "outputs": {
+   "checkpoints_dir": "checkpoints",
+   "history_csv": "results/p5cap/history/{run_id}.csv",
+   "merged_history_csv": "results/p5cap/training_history_p5cap.csv",
+   "runs_dir": "results/p5cap/train_runs"
+  },
+  "param_limit": 1100000,
+  "_note": "P5-T2 variant H512: GRU hidden 128 -> 512 (960,116 params, > 500k). Base: python/configs/train_p5_base.json (P5-T1 training config for A/B/C (lcwm-lead P5-T1 brief). Identical to P3 (train_...). Resolved by python/train_p5_capacity.py from python/configs/train_p5cap.json.",
+  "p5cap": {
+   "variant": "H512",
+   "overrides": {
+    "model_overrides": {
+     "C": {
+      "hidden_dim": 512
+     }
+    }
+   },
+   "stage": "probe"
+  },
+  "_config_path": "C:\\Users\\user\\Projects\\Lightweight Character World Model\\results\\p5cap\\configs\\p5cap_C_H512_probe1_s0.json"
+ },
+ "seed": 0,
+ "device": {
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6968.0,
+  "gpu_total_mib": 8150.6
+ },
+ "precision": "fp32",
+ "batch_size": 64,
+ "optimizer": "adam",
+ "lr": 0.001,
+ "max_epochs": 1,
+ "early_stopping": {
+  "monitor": "val_own_total",
+  "patience": 8,
+  "min_delta": 0.0
+ },
+ "grad_clip_norm": null,
+ "loss_config": {
+  "kind": "C",
+  "w_recon": 1.0,
+  "w_single": 1.0,
+  "w_multi": 1.0,
+  "w_delta": 1.0,
+  "context": 8,
+  "horizon": 8,
+  "group_weights": {
+   "root_position": 1.0,
+   "root_velocity": 1.0,
+   "root_yaw": 1.0,
+   "body_position": 1.0,
+   "body_rotation_6d": 1.0,
+   "muscles": 1.0
+  },
+  "w_binary": 1.0,
+  "rot_loss": "mse"
+ },
+ "model_config": {
+  "kind": "C",
+  "state_dim": 113,
+  "action_dim": 5,
+  "env_dim": 5,
+  "latent_dim": 32,
+  "hidden_dim": 512,
+  "enc_hidden": [
+   128,
+   64
+  ],
+  "dec_hidden": [
+   64,
+   128
+  ],
+  "motion_hidden": 64,
+  "pos_scale": 0.1,
+  "yaw_scale": 0.05,
+  "fix_constant": true
+ },
+ "data": {
+  "dataset": "p2_cmu_v1",
+  "splits": {
+   "train": "data/processed/p2_cmu_v1/train.npz",
+   "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "sha256": {
+   "train": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+   "val": "bfe9a17ea5c37a3c29e36dde98d7533336813f41a2611ea263f72561700a75e8",
+   "normalization": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9"
+  },
+  "n_train_windows": 35058,
+  "n_train_episodes": 240,
+  "train_episode_subset": null,
+  "n_val_windows": 4448,
+  "window_gather_checked": 32,
+  "test_used": false
+ },
+ "git": {
+  "head": "915670c16f52ad614f86fea8e66d3b92f9b46b7d",
+  "code_files_tracked": [],
+  "code_committed": false,
+  "note": "code is identified by code_sha256 (files are not committed in git at training time)"
+ },
+ "code_sha256": {
+  "python/train_p5.py": "4bc2c4cfd27f77a10dd0b21de725b1d244a190df44e085404204c59d770ee0da",
+  "python/train.py": "f3dfd6665563e1cb35b46fef493bbd1436a2d1f46f0c40730bb10f3f97f114ee",
+  "python/model_p5.py": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+  "python/rollout_p5.py": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+  "python/model.py": "2a9f6efcde71fceb556699186f12e5a812b57dcc3179e5ec879f2f246199437e",
+  "python/dataset.py": "9d7b8056f7439b4f32f0a74a0ffc9f14667ab8474f0cd0b6aa9c575f79cee280",
+  "python/evaluate_efficiency.py": "013e05dccdea36c9925441190abfefa7a235c3432866eb8f5620b0ea70e50efe",
+  "python/evaluate_p5_adapters.py": "508c214441aeb6f85ec215004a8b84a350d7d4841375ff025156b3e7e129645e"
+ },
+ "param_count": 960116,
+ "param_breakdown": {
+  "total": 960116,
+  "trainable": 960116,
+  "by_module": {
+   "encoder": 24928,
+   "gru": 860160,
+   "proj": 16416,
+   "decoder_trunk": 10432,
+   "head_cont": 14448,
+   "head_bin": 129,
+   "motion": 33603
+  }
+ },
+ "started_at": "2026-12-17T16:55:06+09:00",
+ "param_limit": 1100000,
+ "exceeds_default_500k": true,
+ "loss_override": null,
+ "command": "python.exe python/train_p5_capacity.py --variant H512 --probe",
+ "history_csv": "results/p5cap/history/p5cap_C_H512_probe1_s0.csv"
+}

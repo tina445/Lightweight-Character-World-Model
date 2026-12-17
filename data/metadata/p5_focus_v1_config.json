@@ -1,0 +1,33 @@
+{
+  "_note": "P5 focus (#29) preprocessing config template. Run ONLY after T2 finishes and U4 produces data/raw/p5_focus_v1/{manifest.jsonl,layouts.json,*.json}. Existing p2_cmu_v1 uses explicit train 8100..8339 and val 8400..8429 allowlists only (test 7200..7229 and reserved 7200..7299 are hard-refused). existing.layout_mode stays 'none' (no fake distances; auto-emits train_with_layout/val_with_layout subset for 5/21 comparison) unless U4 confirms the exact room_bounds convention for manifest_reconstruct or provides an existing layouts_json.",
+  "dataset": "p5_focus_v1",
+  "existing": {
+    "batch_dir": "data/raw/p2_cmu_v1",
+    "manifest": "results/roundtrip/p2_cmu_v1/manifest.json",
+    "episode_prefix": "p2_cmu_v1_",
+    "train_seeds": [8100, 8339],
+    "val_seeds": [8400, 8429],
+    "require_complete": true,
+    "layout_mode": "none",
+    "_manifest_reconstruct_note": "If U4 confirms CmuRoom wall bounds formula (e.g. visual inner walls [-5.753, -5.782, 5.712, 5.782] vs ActionSequenceGenerator [-5.95, -5.95, 5.70, 5.95]), set layout_mode='manifest_reconstruct' with room_bounds and table_half_extents=[0.807084, 0.376833] (verified max table AABB err 1e-6 m across all 270 train+val episodes)."
+  },
+  "focus": {
+    "batch_dir": "data/raw/p5_focus_v1",
+    "manifest_jsonl": "data/raw/p5_focus_v1/manifest.jsonl",
+    "layouts_json": "data/raw/p5_focus_v1/layouts.json",
+    "train_seeds": [91000, 94999],
+    "val_seeds": [95000, 95999],
+    "require_val_per_scenario": true
+  },
+  "processed_dir": "data/processed/p5_focus_v1",
+  "normalization_path": "data/normalization/p5_focus_v1.json",
+  "metadata_path": "data/metadata/p5_focus_v1_preprocess.json",
+  "layouts_output_path": "data/metadata/p5_focus_v1_layouts.json",
+  "heldout_plan": "data/metadata/heldout_plan.json",
+  "exclusions": "data/metadata/recording_exclusions.json",
+  "allowlist": "data/metadata/motion_source_allowlist.json",
+  "require_coverage": true,
+  "emit_layout_subset_if_partial": true,
+  "bounds_check_tol_m": 0.05,
+  "fail_on_out_of_bounds": false
+}

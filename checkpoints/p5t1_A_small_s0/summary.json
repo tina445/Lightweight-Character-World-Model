@@ -1,0 +1,58 @@
+{
+ "best_epoch": 5,
+ "best_val_own_total": 0.023195656994692712,
+ "epochs_run": 5,
+ "stopped": "max_epochs",
+ "val_epoch0": {
+  "single": 0.6893200025284033,
+  "single/root_position": 9.884778753056177e-05,
+  "single/root_velocity": 1.044475969221952,
+  "single/root_yaw": 0.00039615589294502205,
+  "single/body_position": 1.0294574927940643,
+  "single/body_rotation_6d": 1.060977217104795,
+  "single/muscles": 1.0053556076914287,
+  "single/chair_occupied": 0.6844785500773423,
+  "single/delta_pos": 0.02836702473917239,
+  "single/delta_yaw": 0.15821903579526667,
+  "multi": 0.6675079387726544,
+  "multi/root_position": 0.0021203806612928727,
+  "multi/root_velocity": 0.8985664025485087,
+  "multi/root_yaw": 0.008823655894119962,
+  "multi/body_position": 1.0275566663673457,
+  "multi/body_rotation_6d": 1.0561495839263038,
+  "multi/muscles": 0.9940780632787471,
+  "multi/chair_occupied": 0.6852606230502506,
+  "multi/delta_pos": 0.02458972062098144,
+  "multi/delta_yaw": 0.1466358352264912,
+  "all_terms_total": 1.7146395916561428,
+  "own_total": 0.8759060647847842,
+  "own_from_terms": 0.8759060630628424
+ },
+ "own_objective": "sample-weighted mean of model_p5.compute_loss total, own config",
+ "run_id": "p5t1_A_small_s0",
+ "kind": "A",
+ "stage": "small",
+ "param_count": 138804,
+ "meter": {
+  "train_time_s": 49.94584550000582,
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6970.0,
+  "gpu_total_mib": 8150.6,
+  "peak_vram_allocated_mib": 99.84765625,
+  "peak_vram_reserved_mib": 118.0
+ },
+ "finished_at": "2026-12-17T15:06:33+09:00",
+ "checkpoint_bytes": {
+  "best.pt": 1694615,
+  "last.pt": 1694615
+ }
+}

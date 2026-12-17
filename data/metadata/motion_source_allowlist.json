@@ -1,0 +1,259 @@
+{
+  "_note": "PROVISIONAL until state_contract v0.1 fixes meta.motion_source. Built by python/tools/build_motion_source_allowlist.py; edit by re-running it, not by hand.",
+  "generated_at": "2026-12-17T05:26:55+09:00",
+  "inputs": {
+    "clips": "TrainWorld/Assets/LCWM/Animations/CMU/cmu_clips.json",
+    "frame_map": "results/roundtrip/cmu_convert/frame_map.json",
+    "sha_report": "results/roundtrip/cmu_analysis/sha256_vs_hf.txt",
+    "source_dir": "TrainWorld/Assets/LCWM/Sandbox/CMU",
+    "hf_check": true
+  },
+  "dataset": "cmu",
+  "dataset_name": "CMU Graphics Lab Motion Capture Database",
+  "provider": "huggingface:gbionics/cmu-fbx",
+  "revision": "d18e9d3d14c08318eaa6c0602a6ead7fac40e58c",
+  "sample_rate_hz": 30,
+  "sources": {
+    "113_21": {
+      "source_file": "animations/113_21.fbx",
+      "size_bytes": 216972,
+      "sha256": "82e4bdb649c5b8ec958e8b3ba52119fc3e62f99672dd5d2d4a83000ee717a26a",
+      "source_frame_count": 342,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..341 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "82e4bdb649c5b8ec958e8b3ba52119fc3e62f99672dd5d2d4a83000ee717a26a",
+      "hf_linked_size": 216972,
+      "hf_head_status": 302
+    },
+    "16_15": {
+      "source_file": "animations/16_15.fbx",
+      "size_bytes": 141116,
+      "sha256": "e237e607ebae52418621cd6bfac82fe5d6d42c51b1ddf3a59c208669d744c01b",
+      "source_frame_count": 118,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 55 curves, frames 0..117 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "e237e607ebae52418621cd6bfac82fe5d6d42c51b1ddf3a59c208669d744c01b",
+      "hf_linked_size": 141116,
+      "hf_head_status": 302
+    },
+    "09_01": {
+      "source_file": "animations/09_01.fbx",
+      "size_bytes": 100412,
+      "sha256": "b5969596d5713091ca212da901514029ace3b2b4be7f571df3678ac99c10d427",
+      "source_frame_count": 37,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..36 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "b5969596d5713091ca212da901514029ace3b2b4be7f571df3678ac99c10d427",
+      "hf_linked_size": 100412,
+      "hf_head_status": 302
+    },
+    "16_17": {
+      "source_file": "animations/16_17.fbx",
+      "size_bytes": 145916,
+      "sha256": "d1ff08029084cd386c71e8f304fceb3005f6a8ce1d5c415e8771d107a89237c1",
+      "source_frame_count": 130,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..129 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "d1ff08029084cd386c71e8f304fceb3005f6a8ce1d5c415e8771d107a89237c1",
+      "hf_linked_size": 145916,
+      "hf_head_status": 302
+    },
+    "16_19": {
+      "source_file": "animations/16_19.fbx",
+      "size_bytes": 133500,
+      "sha256": "0c28010b83c0fd66d8d5107392aba1cb1d034bad227738850700e95fd51fb3fb",
+      "source_frame_count": 103,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..102 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "0c28010b83c0fd66d8d5107392aba1cb1d034bad227738850700e95fd51fb3fb",
+      "hf_linked_size": 133500,
+      "hf_head_status": 302
+    },
+    "16_41": {
+      "source_file": "animations/16_41.fbx",
+      "size_bytes": 101980,
+      "sha256": "2c433fde37374ab50d4c56b716b3d46c6c249be1ae97f73d1d94954ebe4776b0",
+      "source_frame_count": 40,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..39 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "2c433fde37374ab50d4c56b716b3d46c6c249be1ae97f73d1d94954ebe4776b0",
+      "hf_linked_size": 101980,
+      "hf_head_status": 302
+    },
+    "16_44": {
+      "source_file": "animations/16_44.fbx",
+      "size_bytes": 109244,
+      "sha256": "b87227f0932168e8898732ee9e2d3243d64a47eba53adf48e7f629185c555484",
+      "source_frame_count": 54,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..53 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "b87227f0932168e8898732ee9e2d3243d64a47eba53adf48e7f629185c555484",
+      "hf_linked_size": 109244,
+      "hf_head_status": 302
+    },
+    "16_08": {
+      "source_file": "animations/16_08.fbx",
+      "size_bytes": 112332,
+      "sha256": "e108ab67ac04b09de9607b45caad5e854d09a6fc2e8bb80c8eaae569ed8ea1cc",
+      "source_frame_count": 60,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..59 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "e108ab67ac04b09de9607b45caad5e854d09a6fc2e8bb80c8eaae569ed8ea1cc",
+      "hf_linked_size": 112332,
+      "hf_head_status": 302
+    },
+    "16_33": {
+      "source_file": "animations/16_33.fbx",
+      "size_bytes": 118252,
+      "sha256": "1ae8877eee28b582c9025960549706e1395967642680aa62587130fe43cac3ab",
+      "source_frame_count": 72,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..71 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "1ae8877eee28b582c9025960549706e1395967642680aa62587130fe43cac3ab",
+      "hf_linked_size": 118252,
+      "hf_head_status": 302
+    },
+    "113_15": {
+      "source_file": "animations/113_15.fbx",
+      "size_bytes": 190492,
+      "sha256": "41ebc7780c72718db231b6b9ea18df2be6d207a60c595e030bd4634fd800feb9",
+      "source_frame_count": 239,
+      "frame_count_evidence": "FBX AnimationCurve KeyTime parse: 54 curves, frames 0..238 at 30 Hz, missing 0, off-grid keys 0",
+      "unity_report": "sha256_vs_hf.txt: MATCH",
+      "hf_linked_etag": "41ebc7780c72718db231b6b9ea18df2be6d207a60c595e030bd4634fd800feb9",
+      "hf_linked_size": 190492,
+      "hf_head_status": 302
+    }
+  },
+  "clips": {
+    "Idle": {
+      "source_clip_id": "113_21",
+      "source_frames": [
+        122,
+        267
+      ],
+      "source_frames_inclusive": true,
+      "frames": 146,
+      "loop_pose": true
+    },
+    "Walk": {
+      "source_clip_id": "16_15",
+      "source_frames": [
+        16,
+        50
+      ],
+      "source_frames_inclusive": true,
+      "frames": 35,
+      "loop_pose": true
+    },
+    "Run": {
+      "source_clip_id": "09_01",
+      "source_frames": [
+        2,
+        24
+      ],
+      "source_frames_inclusive": true,
+      "frames": 23,
+      "loop_pose": true
+    },
+    "WalkTurnL90": {
+      "source_clip_id": "16_17",
+      "source_frames": [
+        1,
+        129
+      ],
+      "source_frames_inclusive": true,
+      "frames": 129,
+      "loop_pose": false
+    },
+    "WalkTurnR90": {
+      "source_clip_id": "16_19",
+      "source_frames": [
+        1,
+        102
+      ],
+      "source_frames_inclusive": true,
+      "frames": 102,
+      "loop_pose": false
+    },
+    "RunTurnL90": {
+      "source_clip_id": "16_41",
+      "source_frames": [
+        1,
+        39
+      ],
+      "source_frames_inclusive": true,
+      "frames": 39,
+      "loop_pose": false
+    },
+    "RunTurnR90": {
+      "source_clip_id": "16_44",
+      "source_frames": [
+        1,
+        53
+      ],
+      "source_frames_inclusive": true,
+      "frames": 53,
+      "loop_pose": false
+    },
+    "RunStop": {
+      "source_clip_id": "16_08",
+      "source_frames": [
+        1,
+        59
+      ],
+      "source_frames_inclusive": true,
+      "frames": 59,
+      "loop_pose": false
+    },
+    "WalkStop": {
+      "source_clip_id": "16_33",
+      "source_frames": [
+        1,
+        71
+      ],
+      "source_frames_inclusive": true,
+      "frames": 71,
+      "loop_pose": false
+    },
+    "SittingDown": {
+      "source_clip_id": "113_15",
+      "source_frames": [
+        42,
+        94
+      ],
+      "source_frames_inclusive": true,
+      "frames": 53,
+      "loop_pose": false
+    },
+    "SittingIdle": {
+      "source_clip_id": "113_15",
+      "source_frames": [
+        94,
+        136
+      ],
+      "source_frames_inclusive": true,
+      "frames": 43,
+      "loop_pose": true
+    },
+    "StandingUp": {
+      "source_clip_id": "113_15",
+      "source_frames": [
+        136,
+        172
+      ],
+      "source_frames_inclusive": true,
+      "frames": 37,
+      "loop_pose": false
+    }
+  },
+  "shared_boundaries": [
+    "113_15: SittingDown last frame f94 == SittingIdle first frame f94",
+    "113_15: SittingIdle last frame f136 == StandingUp first frame f136"
+  ],
+  "excluded_sources": {
+    "140_06": "listed in sha256_vs_hf.txt (MATCH) but not used by current cmu_clips.json",
+    "16_55": "listed in sha256_vs_hf.txt (MATCH) but not used by current cmu_clips.json",
+    "127_03": "listed in sha256_vs_hf.txt (MATCH (evaluated only, removed from Assets, not used)) but not used by current cmu_clips.json"
+  }
+}

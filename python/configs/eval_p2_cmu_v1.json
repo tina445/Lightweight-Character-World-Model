@@ -1,0 +1,34 @@
+{
+  "_note": "P3-E1 fixed evaluation protocol for p2_cmu_v1. Every model (B, C, baselines) is evaluated on the SAME window manifest (results/eval_windows/p2_cmu_v1_<split>.json), i.e. the same context states, action sequence and environment c. Do not change after B/C results exist; bump protocol_id instead. val = model selection / early stopping; test = final evaluation once (P3-T1).",
+  "protocol_id": "p3e1-v1",
+  "dataset": "p2_cmu_v1",
+  "splits": {
+    "val": "data/processed/p2_cmu_v1/val.npz",
+    "test": "data/processed/p2_cmu_v1/test.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "preprocess_metadata": "data/metadata/p2_cmu_v1_preprocess.json",
+  "sample_rate_hz": 30,
+  "context": 8,
+  "horizons": [1, 15, 30, 60, 120],
+  "window": {
+    "_rule": "Per episode, window starts t0 = start, start+stride, ... while at least horizon 1 fits. Context = states[t0 .. t0+context-1] (GT). Horizon h target = states[t0+context-1+h]. A window is rolled out to max_h = min(max(horizons), n_states - t0 - context) and contributes only to horizons <= max_h. Actions given to the predictor: actions[t0 .. t0+context-2+max_h]; env = the episode's c.",
+    "start": 0,
+    "stride": 15
+  },
+  "chair_threshold": 0.5,
+  "metric_space": "denormalized (train-split statistics in normalization file)",
+  "outputs": {
+    "windows_dir": "results/eval_windows",
+    "metrics_csv": "results/metrics.csv",
+    "details_dir": "results/eval"
+  },
+  "efficiency": {
+    "_rule": "Latency: model.eval(), torch.inference_mode(), batch 1, FP32. warmup iterations not timed; each timed iteration is wrapped in torch.cuda.synchronize() on CUDA. Report mean/std/median/p95 ms and iteration counts. CPU measured separately with torch.get_num_threads() recorded. Unity rendering FPS is never mixed in.",
+    "warmup": 50,
+    "iters": 200,
+    "rollout_frames": 60,
+    "batch": 1,
+    "devices": ["cuda", "cpu"]
+  }
+}

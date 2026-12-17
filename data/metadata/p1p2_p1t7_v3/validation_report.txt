@@ -1,0 +1,110 @@
+[PASS] data\raw\p1t7_v3\p1t7_v3_7101.json
+  exclusion: not listed
+  T=91 actions, 92 states, representation=humanpose, chair_enabled=True
+  duration=3.0333s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.549, turn=0, run=0.253, sit=0, stand=0
+  root speed (m/s): min=0, median=0.5309, max=2.97
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7102.json
+  exclusion: not listed
+  T=124 actions, 125 states, representation=humanpose, chair_enabled=True
+  duration=4.1333s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.694, turn=0.298, run=0, sit=0, stand=0
+  root speed (m/s): min=0, median=0.5005, max=0.5981
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7103.json
+  exclusion: not listed
+  T=200 actions, 201 states, representation=humanpose, chair_enabled=True
+  duration=6.6667s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.205, turn=0.1, run=0, sit=0.005, stand=0.005
+  root speed (m/s): min=0, median=0.1719, max=1.006
+  chair_occupied transitions: 0->1=1, 1->0=1
+  chair delays from accepted action t (reported, not enforced): sit->occupied [t=56:+27], stand->released [t=127:+11]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7104.json
+  exclusion: not listed
+  T=88 actions, 89 states, representation=humanpose, chair_enabled=True
+  duration=2.9333s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.625, turn=0, run=0.273, sit=0, stand=0
+  root speed (m/s): min=0, median=0.7739, max=2.685
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7105.json
+  exclusion: not listed
+  T=133 actions, 134 states, representation=humanpose, chair_enabled=True
+  duration=4.4333s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.699, turn=0.286, run=0, sit=0, stand=0
+  root speed (m/s): min=0, median=0.532, max=0.6383
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7106.json
+  exclusion: not listed
+  T=225 actions, 226 states, representation=humanpose, chair_enabled=True
+  duration=7.5000s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.182, turn=0.0889, run=0, sit=0.00444, stand=0.00444
+  root speed (m/s): min=0, median=0.1428, max=0.8318
+  chair_occupied transitions: 0->1=1, 1->0=1
+  chair delays from accepted action t (reported, not enforced): sit->occupied [t=58:+27], stand->released [t=150:+11]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7107.json
+  exclusion: not listed
+  T=84 actions, 85 states, representation=humanpose, chair_enabled=True
+  duration=2.8000s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.571, turn=0, run=0.298, sit=0, stand=0
+  root speed (m/s): min=0, median=0.6628, max=3.073
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7108.json
+  exclusion: not listed
+  T=141 actions, 142 states, representation=humanpose, chair_enabled=True
+  duration=4.7000s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.674, turn=0.22, run=0, sit=0, stand=0
+  root speed (m/s): min=0, median=0.6176, max=0.74
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7109.json
+  exclusion: not listed
+  T=215 actions, 216 states, representation=humanpose, chair_enabled=True
+  duration=7.1667s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.177, turn=0.093, run=0, sit=0.00465, stand=0.00465
+  root speed (m/s): min=0, median=0.1445, max=0.9618
+  chair_occupied transitions: 0->1=1, 1->0=1
+  chair delays from accepted action t (reported, not enforced): sit->occupied [t=58:+27], stand->released [t=146:+11]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7110.json
+  exclusion: not listed
+  T=93 actions, 94 states, representation=humanpose, chair_enabled=True
+  duration=3.1000s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.57, turn=0, run=0.28, sit=0, stand=0
+  root speed (m/s): min=0, median=0.4415, max=2.793
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7111.json
+  exclusion: not listed
+  T=136 actions, 137 states, representation=humanpose, chair_enabled=True
+  duration=4.5333s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.699, turn=0.25, run=0, sit=0, stand=0
+  root speed (m/s): min=0, median=0.5174, max=0.6194
+  chair_occupied transitions: 0->1=0, 1->0=0
+  chair delays from accepted action t (reported, not enforced): sit->occupied [none], stand->released [none]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+[PASS] data\raw\p1t7_v3\p1t7_v3_7112.json
+  exclusion: not listed
+  T=217 actions, 218 states, representation=humanpose, chair_enabled=True
+  duration=7.2333s, dt median=0.0333333, max |dt-target|=1.738e-09, dt outlier frames=0
+  action active ratio: moveForward=0.175, turn=0.0922, run=0, sit=0.00461, stand=0.00461
+  root speed (m/s): min=0, median=0.139, max=0.9259
+  chair_occupied transitions: 0->1=1, 1->0=1
+  chair delays from accepted action t (reported, not enforced): sit->occupied [t=61:+27], stand->released [t=146:+11]; observed_chair_delays_steps present
+  motion_source: dataset='cmu', training_eligible=True
+
+Summary: 12 file(s), 12 PASS, 0 FAIL, 0 excluded by list, 12 PASS + source-eligible + not excluded

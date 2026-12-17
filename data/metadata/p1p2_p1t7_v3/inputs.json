@@ -1,0 +1,29 @@
+{
+  "batch_files": {
+    "p1t7_v3_7101.json": "ef8ad2d3014b0140cdd493f0d37a7dd9f767f4e4522b8aa7045d64c22838bfd9",
+    "p1t7_v3_7102.json": "a0846d02334cbbfa37f77c1f6f724283b1a2b1b8656cbf90e17a2e026f6b234d",
+    "p1t7_v3_7103.json": "446e35b55dbe94f54974cacc005b32703ccc854064aa711df67221d717121f6a",
+    "p1t7_v3_7104.json": "9705a0f273c688107032e1772d92b004b668670af714ef5cbc7ef6f26d899402",
+    "p1t7_v3_7105.json": "605de5c70794ab59b92df9da57e6d3d957341400b6f068f67d1ad493faab0d7f",
+    "p1t7_v3_7106.json": "5c373e541518a1f25caefc21b2505e6ff38ead35de6bc981a7d0edd24eb044a7",
+    "p1t7_v3_7107.json": "c9ba2c8c07e6a8009a7fda1163026aa77b60c9ea0af417e69490e5dd837d598c",
+    "p1t7_v3_7108.json": "918ad227b1f5c1d2c51113127dcf5fee9ce83c1bd1cc109a241850360e52eedc",
+    "p1t7_v3_7109.json": "a46dd80e0150ece299f19114e888630114ea0d87fcc28d8b54baaaad2d92e745",
+    "p1t7_v3_7110.json": "87087012c9a2648720f4e0c374a2a78adf5617ae77c329e8ad5c2408686a0716",
+    "p1t7_v3_7111.json": "9a7e74514374542753bab14e26ec6c9da74ff92803d0e5c4ac79cc93eb381d8d",
+    "p1t7_v3_7112.json": "d938e8bfd83fc1d9afc59dcd0f33e5cd33335a87dc70b4bc424d4c7887623ea7"
+  },
+  "manifest": {
+    "results/roundtrip/p1t7/manifest.json": "fa01939b7c04ecbfb03896c984e1dd2426e20e43968f1b7fd225247f931be020"
+  },
+  "tools": {
+    "aggregate_batch.py": "d815bebc66a5a9cf88c5d5882d14828f0f4ad2857b75a2bffb78d1a16942ca8a",
+    "validate_recording.py": "21d9ea9e9c5466bbbba609129ce9a272a34cc570ab9b71d6b95e3d82c3927c73",
+    "motion_source.py": "5ffd35257942460df32b14364a0a3b18ff07bf3b076b002f5aa22a1a14ce29c5"
+  },
+  "metadata": {
+    "motion_source_allowlist.json": "ea2c84b967f5fcebda3b9f49c2b9fb8e3246d60e05a8cd5916e0b9306dfddea9",
+    "recording_exclusions.json": "6b14e8ac9779e98f4ffefd10afd073d314cf2f94ad1f8de0b1c9989f6a41e339"
+  },
+  "command": "aggregate_batch.py --batch-dir data/raw/p1t7_v3 --prefix p1t7_v3 --manifest results/roundtrip/p1t7/manifest.json --out-dir data/metadata/p1p2_p1t7_v3"
+}

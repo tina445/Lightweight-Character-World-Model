@@ -1,0 +1,118 @@
+{
+  "_note": "P5-T2 copy of python/configs/eval_p5_val.json (protocol p5e1-v1, unchanged: same probe manifest, windows, sit events, thresholds, efficiency rules). ONLY 'outputs' differ (results/p5cap, probe manifest read from the same P5 path). P5-E1 val-only evaluation protocol, fixed BEFORE any P5 training. Every model (P3 B/C, hold baseline, P5 A/B/C) gets the same probe manifest, the same p3e1-v1 val windows and the same sit events. Test (7200-7229) is never opened by evaluate_p5.py. Selection rules read only actions and GT context states, never a prediction. Branch point = last context state s_(C-1); the first branch action a_(C-1) is the input of the first prediction (lcwm-lead, P5 API). Bump protocol_id if anything below changes after P5 results exist.",
+  "protocol_id": "p5e1-v1",
+  "dataset": "p2_cmu_v1",
+  "splits": {
+    "train": "data/processed/p2_cmu_v1/train.npz",
+    "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "preprocess_metadata": "data/metadata/p2_cmu_v1_preprocess.json",
+  "accuracy_config": "python/configs/eval_p2_cmu_v1.json",
+  "sample_rate_hz": 30,
+  "context": 8,
+  "reactivity": {
+    "_rule": "Probe starts per val episode, in episode order: for each context type, every t0 (stride 1) whose C context states and the C-1 context actions satisfy the type; take the first eligible t0, then the next one at least min_gap frames later, up to per_episode_max. The context must have chair_occupied = 0 in all C states and no sit/stand action. Branch convention (one rule for every model, never mixed): branch point = the last context state s_(C-1) (GT, the same pose for every model); all branches share the recorded context actions a_0..a_(C-2) and use the branch action from a_(C-1) on (a_(C-1) is the input of the first prediction s_hat_C). Branch step k = s_hat_(C-1+k), k = 1 is the first reaction, markers count k. Each branch is the ordinary rollout with its actions spliced in after the prefix (its own warm-up, nothing shared). Displacement/yaw are measured from GT s_(C-1). Recorded GT after the context is never used for branch metrics.",
+    "context_types": {
+      "idle": {
+        "rule": "all C-1 context actions are zero and GT root moves < idle_max_disp_m over the C context states",
+        "idle_max_disp_m": 0.02
+      },
+      "walk": {
+        "rule": "all C-1 context actions have moveForward >= 0.5, run = 0, |turn| <= 0.05"
+      }
+    },
+    "per_episode_max": 2,
+    "min_gap": 30,
+    "branch_steps": 60,
+    "markers": {
+      "0.5s": 15,
+      "1s": 30,
+      "2s": 60
+    },
+    "branches": {
+      "stop": [
+        0.0,
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "straight": [
+        0.9,
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        0.9,
+        0.0,
+        1,
+        0,
+        0
+      ],
+      "turn_left": [
+        0.9,
+        -1.0,
+        0,
+        0,
+        0
+      ],
+      "turn_right": [
+        0.9,
+        1.0,
+        0,
+        0,
+        0
+      ]
+    },
+    "_branch_note": "moveForward 0.9 (not P4's 1.0): train moveForward lies in 0.56-0.95 and walk speed depends on it (train median 0.29 m/s at 0.5-0.7, 0.62 m/s at 0.85-0.95), so 1.0 would be an extrapolation. Gates of contract 4 hold.",
+    "sign_convention": "turn > 0 increases root yaw (val data: corr(turn, dyaw) = 1.0); forward = (sin yaw, 0, cos yaw) in x,z; turn_right = turn +1",
+    "thresholds": {
+      "latency_disp_m": 0.05,
+      "latency_yaw_deg": 5.0,
+      "direction_yaw_deg": 5.0
+    },
+    "plausibility": {
+      "_rule": "GT-free sanity of every predicted trajectory (branches and real-action rollouts): per-frame root speed vs train max, yaw rate vs contract limit 360 deg/s, active muscles outside the train [min, max] widened by muscle_margin of the range.",
+      "yaw_rate_limit_deg_s": 360.0,
+      "speed_factor_of_train_max": 1.5,
+      "muscle_margin": 0.1
+    }
+  },
+  "train_reference": {
+    "_rule": "Teacher response scale from the TRAIN split GT only (used as a scale reference, never as a branch target): steady walk/run forward speed, yaw rate per unit turn, and frames from the first event action until the GT response passes the latency thresholds (walk start from idle, run onset, turn onset, stop from walk). Speeds use steps with moveForward in speed_move_forward_range (branch moveForward 0.9). Latency windows are shortened at the episode end (censored if no crossing). Only the first event action is controlled; later recorded actions may differ, so these are approximate.",
+    "steady_frames": 8,
+    "speed_move_forward_range": [
+      0.85,
+      0.95
+    ],
+    "response_frames": 60
+  },
+  "longterm": {
+    "_rule": "Per val episode: context = states 0..C-1, recorded actions, predict to the last state. Per-frame errors (evaluate.frame_errors) are averaged per horizon over the episodes that reach it. Growth = mean error over horizons 91-120 / mean over 1-30."
+  },
+  "sit": {
+    "_rule": "Val episodes with chair_enabled and a sit action: e = first sit action, t0 = e - (C-1) so the sit action is the first predicted input; roll the recorded actions to the episode end. GT/pred occupancy at threshold 0.5. Success = predicted occupied on at least one GT-occupied frame. Onset error = first predicted occupied frame - first GT occupied frame (frames). Also stand release if a stand action follows.",
+    "threshold": 0.5
+  },
+  "efficiency": {
+    "_rule": "Batch 1, FP32, eval + inference_mode, warm-up untimed, torch.cuda.synchronize around each timed call (evaluate_efficiency.measure_latency). single_step = rollout_from with 1 action from a warmed carry (P5 has no public step yet; path recorded). rollout_60 = warmup on 8 context states + 60 predicted frames.",
+    "warmup": 50,
+    "iters": 200,
+    "rollout_frames": 60,
+    "devices": [
+      "cuda",
+      "cpu"
+    ]
+  },
+  "outputs": {
+    "dir": "results/p5cap",
+    "probes": "results/eval_windows/p5_reactivity_val.json",
+    "metrics_csv": "results/p5cap/metrics_p5cap.csv",
+    "details_dir": "results/p5cap/eval",
+    "summary_csv": "results/p5cap/p5cap_val_summary.csv",
+    "table_md": "results/p5cap/p5cap_val_table.md"
+  }
+}

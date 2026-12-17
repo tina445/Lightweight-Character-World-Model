@@ -1,0 +1,39 @@
+{
+ "best_epoch": 47,
+ "best_val_own_total": 0.005846478376644764,
+ "epochs_run": 50,
+ "stopped": "max_epochs",
+ "val_epoch0": {
+  "recon": 1.0063611307590128,
+  "single": 1.0075292192774712,
+  "multi": 1.0156138183401644,
+  "total": 3.0295041683766484,
+  "own_total": 3.0295041683766484
+ },
+ "run_id": "p3t1_C_full_s0",
+ "kind": "C",
+ "stage": "full",
+ "param_count": 120113,
+ "meter": {
+  "train_time_s": 1830.4707653999976,
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6968.0,
+  "gpu_total_mib": 8150.6,
+  "peak_vram_allocated_mib": 105.220703125,
+  "peak_vram_reserved_mib": 124.0
+ },
+ "finished_at": "2026-12-17T14:14:40+09:00",
+ "checkpoint_bytes": {
+  "best.pt": 1472037,
+  "last.pt": 1472037
+ }
+}

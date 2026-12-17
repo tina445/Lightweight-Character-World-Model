@@ -1,0 +1,11 @@
+{
+  "_note": "P2-P1 final preprocessing config (docs/agents/briefs/P2/README.md). Splits by meta.generator.seed, inclusive. Only episodes accepted in the FINAL environment manifest are processed; preliminary recordings must be listed in skip_episode_ids (id -> reason) and are reported, never silently dropped. Additional furniture is tracked from the manifest in the metadata only; env c stays the 5 contract channels. Run: C:/Users/user/miniforge3/envs/lcwm/python.exe python/preprocess.py --config data/metadata/p2_cmu_v1_split.json",
+  "dataset": "p2_cmu_v1",
+  "batch_dir": "data/raw/p2_cmu_v1",
+  "manifest": "results/roundtrip/p2_cmu_v1/manifest.json",
+  "splits": {"train": [8100, 8339], "val": [8400, 8429], "test": [7200, 7229]},
+  "require_complete": true,
+  "test_must_be_heldout": true,
+  "require_coverage": true,
+  "skip_episode_ids": {}
+}
