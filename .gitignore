@@ -55,3 +55,20 @@ docs/references/pdf/
 # Claude local-only files
 .claude/settings.local.json
 .claude/agent-memory-local/
+
+# Run logs and interactive/realtime session dumps (summaries and READMEs stay tracked)
+results/**/logs/
+results/p5/interactive/**/sessions/
+results/realtime/**/sessions/
+
+# Roundtrip raw outputs (captures, per-frame CSV, teacher refs, baked clips).
+# Only summary/README/verification report files are tracked.
+results/roundtrip/**
+!results/roundtrip/**/
+!results/roundtrip/**/*summary*.json
+!results/roundtrip/**/*summary*.csv
+!results/roundtrip/**/README.md
+!results/roundtrip/**/verification_report*.json
+
+# Interrupted training runs (configs only, superseded)
+checkpoints/_*interrupted*/
