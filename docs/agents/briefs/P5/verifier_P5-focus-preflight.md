@@ -1,0 +1,2 @@
+﻿# P5-V3a 생성 전 사전 검수
+verifier 전담. P5-focus.md와 계약 0.1 기준. T2 학습 중 유휴 시간에 딱 한 번 읽기 전용으로 P5FocusSpec.cs, P5FocusGenerator.cs, P5FocusRunner.cs의 실제 출력과 preprocess_p5_focus.py 및 config 입력을 코드상 대조. manifest·layouts 파일명/상대경로/키/형식/좌표와 단위, 그룹 분할·시드 허용목록·test 접근 위험, 파일럿 혼입, 전처리에서 정상 데이터가 거부될 조건, 장기 정지 및 기립 +53~60을 실제로 생성할 수 있는지 우선 확인. 필요시 u4_prep_spec.json 참조. 원본 데이터와 test 열람, 파일 변경, 실행 실험, 학습·GPU·Unity·git·보고서 작성 금지. collaboration.md 6절에 맞춰 차단 결함은 파일·줄·담당·수정안과 함께 즉시 회신, 없으면 미검증 범위 포함 5줄 이내 한 번만 회신. 실산출물 검증은 별도.

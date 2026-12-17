@@ -1,0 +1,18 @@
+{
+ "figure": "results/figures/p3t1_small_val_horizon.png",
+ "script": "python/evaluate_plots.py",
+ "argv": [
+  "horizon",
+  "--runs",
+  "baseline_hold",
+  "p3t1_B_small_s0",
+  "p3t1_C_small_s0",
+  "--split",
+  "val",
+  "--out",
+  "results/figures/p3t1_small_val_horizon.png"
+ ],
+ "inputs": [
+  "results/metrics.csv"
+ ]
+}

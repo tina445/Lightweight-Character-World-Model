@@ -1,0 +1,108 @@
+{
+ "run_id": "p3t1_C_full_s0",
+ "kind": "C",
+ "checkpoint": "checkpoints/p3t1_C_full_s0/best.pt",
+ "parameters": {
+  "total": 120113,
+  "trainable": 120113,
+  "by_module": {
+   "encoder": 24928,
+   "gru": 66048,
+   "proj": 4128,
+   "decoder_trunk": 10432,
+   "head_cont": 14448,
+   "head_bin": 129
+  }
+ },
+ "weights": {
+  "state_dict_bytes": 487713,
+  "param_bytes": 480452,
+  "file": "C:\\Users\\user\\Projects\\Lightweight Character World Model\\checkpoints\\p3t1_C_full_s0\\best.pt",
+  "file_bytes": 1472037
+ },
+ "train": {
+  "train_time_s": 1830.4707653999976,
+  "peak_vram_allocated_mib": 105.220703125,
+  "peak_vram_reserved_mib": 124.0,
+  "gpu_free_mib": 6968.0,
+  "gpu_total_mib": 8150.6,
+  "gpu": "NVIDIA GeForce RTX 5060"
+ },
+ "epochs_run": 50,
+ "latency": {
+  "batch": 1,
+  "rollout_frames": 60,
+  "precision": "fp32",
+  "devices": {
+   "cuda": {
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_threads": 6,
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "capability": [
+     12,
+     0
+    ],
+    "gpu_free_mib": 7030.0,
+    "gpu_total_mib": 8150.6,
+    "single_step": {
+     "mean_ms": 0.5884924998463248,
+     "std_ms": 0.08890053341304985,
+     "median_ms": 0.5621000000246568,
+     "p95_ms": 0.7616000002599321,
+     "min_ms": 0.531300000147894,
+     "warmup": 50,
+     "iters": 200
+    },
+    "rollout_60": {
+     "mean_ms": 35.25960200000554,
+     "std_ms": 0.9584005989840179,
+     "median_ms": 35.07184999944002,
+     "p95_ms": 36.854900001344504,
+     "min_ms": 33.513700000185054,
+     "warmup": 50,
+     "iters": 200
+    }
+   },
+   "cpu": {
+    "device": "cpu",
+    "torch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_threads": 6,
+    "single_step": {
+     "mean_ms": 0.18108799991750857,
+     "std_ms": 0.024722405844228273,
+     "median_ms": 0.16694999976607505,
+     "p95_ms": 0.21039999774075113,
+     "min_ms": 0.15799999891896732,
+     "warmup": 50,
+     "iters": 200
+    },
+    "rollout_60": {
+     "mean_ms": 10.306796999884682,
+     "std_ms": 0.3039940309617718,
+     "median_ms": 10.189799999352545,
+     "p95_ms": 10.988300000462914,
+     "min_ms": 10.029699998995056,
+     "warmup": 50,
+     "iters": 200
+    }
+   }
+  }
+ },
+ "rules": {
+  "_rule": "Latency: model.eval(), torch.inference_mode(), batch 1, FP32. warmup iterations not timed; each timed iteration is wrapped in torch.cuda.synchronize() on CUDA. Report mean/std/median/p95 ms and iteration counts. CPU measured separately with torch.get_num_threads() recorded. Unity rendering FPS is never mixed in.",
+  "warmup": 50,
+  "iters": 200,
+  "rollout_frames": 60,
+  "batch": 1,
+  "devices": [
+   "cuda",
+   "cpu"
+  ]
+ },
+ "note": "ckpt file includes optimizer state and metadata; state_dict_bytes is the model weights only."
+}

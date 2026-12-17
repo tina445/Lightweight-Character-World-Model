@@ -1,0 +1,343 @@
+{
+  "drift_idle": {
+    "session_id": "u2_20261218_022437_auto-drift_idle_real",
+    "script": "drift_idle",
+    "steps_ok": 900,
+    "wall_s": 33.756,
+    "render_fps_mean": 113.788,
+    "late_steps": 5,
+    "rtt_ms": {
+      "n": 901,
+      "mean": 2.32979,
+      "median": 1.9922,
+      "p95": 3.2452,
+      "max": 25.3386
+    },
+    "inference_ms": {
+      "n": 901,
+      "mean": 1.93909,
+      "median": 1.6034,
+      "p95": 2.6352,
+      "max": 24.9229
+    },
+    "input_to_screen_ms": {
+      "n": 0
+    },
+    "gate": {
+      "sit_accepted": 0,
+      "sit_occupied": 0,
+      "sit_failed": 0,
+      "stand_accepted": 0,
+      "stand_released": 0,
+      "stand_failed": 0,
+      "stand_rejected_settling": 0,
+      "stand_rejected_spontaneous": 0,
+      "spontaneous_occupancies": 0,
+      "occupancy_lost_without_stand": 0
+    },
+    "script_result": "",
+    "protocol_errors": 0,
+    "server_errors": 0,
+    "timeouts": 0,
+    "occ_step_count": 0,
+    "idle_drift_10s_m": 0.0929,
+    "idle_drift_20s_m": 0.1725,
+    "idle_drift_30s_m": 0.2733,
+    "idle_drift_max_m": 0.2766,
+    "idle_yaw_30s_deg": 13.13,
+    "idle_body_y_min_max": [
+      0.9756,
+      0.988
+    ]
+  },
+  "sit_hold150": {
+    "session_id": "u2_20261218_022542_auto-sit_hold150_real",
+    "script": "sit_hold150",
+    "steps_ok": 270,
+    "wall_s": 11.908,
+    "render_fps_mean": 98.6752,
+    "late_steps": 5,
+    "rtt_ms": {
+      "n": 271,
+      "mean": 2.22165,
+      "median": 2.0257,
+      "p95": 2.85345,
+      "max": 19.8549
+    },
+    "inference_ms": {
+      "n": 271,
+      "mean": 1.83242,
+      "median": 1.6358,
+      "p95": 2.37815,
+      "max": 19.4537
+    },
+    "input_to_screen_ms": {
+      "n": 4,
+      "mean": 66.5061,
+      "median": 43.5959,
+      "p95": 130.982,
+      "max": 145.823
+    },
+    "gate": {
+      "sit_accepted": 1,
+      "sit_occupied": 1,
+      "sit_failed": 0,
+      "stand_accepted": 1,
+      "stand_released": 1,
+      "stand_failed": 0,
+      "stand_rejected_settling": 0,
+      "stand_rejected_spontaneous": 0,
+      "spontaneous_occupancies": 0,
+      "occupancy_lost_without_stand": 0
+    },
+    "script_result": "sit_hold150: at seq 47 sit available=True (0.56 m, 47 deg) | sit_hold150: seated (sit occupied after 27 steps), starting 150-step zero-input hold | sit_hold150: after 150 idle steps phase=Seated occ=1; pressing E now | sit_hold150: end phase=Free occ=0 outcome=stand released after 11 steps",
+    "protocol_errors": 0,
+    "server_errors": 0,
+    "timeouts": 0,
+    "occ_step_count": 161,
+    "occ_first_seq": 74,
+    "occ_last_seq": 234,
+    "sit_seqs": [
+      48
+    ],
+    "stand_seqs": [
+      225
+    ],
+    "seated_hold_steps": 161,
+    "seated_hold_s": 5.37,
+    "seated_drift_end_m": 0.3864,
+    "seated_drift_max_m": 0.4366,
+    "seated_body_y_min_max": [
+      0.6559,
+      0.6885
+    ],
+    "sit_to_occ_steps": 27,
+    "stand_to_release_steps": 11,
+    "stand_release_seq": 235,
+    "end_body_y": 0.9798,
+    "end_occ": 0
+  },
+  "full": {
+    "session_id": "u2_20261218_022650_auto-full_real",
+    "script": "full",
+    "steps_ok": 1426,
+    "wall_s": 51.551,
+    "render_fps_mean": 120.482,
+    "late_steps": 9,
+    "rtt_ms": {
+      "n": 1429,
+      "mean": 2.56477,
+      "median": 2.0543,
+      "p95": 4.63748,
+      "max": 28.3955
+    },
+    "inference_ms": {
+      "n": 1429,
+      "mean": 2.17117,
+      "median": 1.6683,
+      "p95": 4.2006,
+      "max": 27.9441
+    },
+    "input_to_screen_ms": {
+      "n": 68,
+      "mean": 49.6811,
+      "median": 40.6069,
+      "p95": 132.813,
+      "max": 164.045
+    },
+    "gate": {
+      "sit_accepted": 0,
+      "sit_occupied": 0,
+      "sit_failed": 0,
+      "stand_accepted": 0,
+      "stand_released": 0,
+      "stand_failed": 0,
+      "stand_rejected_settling": 0,
+      "stand_rejected_spontaneous": 0,
+      "spontaneous_occupancies": 0,
+      "occupancy_lost_without_stand": 0
+    },
+    "script_result": "approach FAILED: sit not available within 900 steps",
+    "protocol_errors": 0,
+    "server_errors": 0,
+    "timeouts": 0,
+    "occ_step_count": 0,
+    "segments": {
+      "idle_1_30": {
+        "dist_m": 0.003,
+        "speed_mps": 0.007,
+        "yaw_deg": 0.1
+      },
+      "walk_31_120": {
+        "dist_m": 1.808,
+        "speed_mps": 0.609,
+        "yaw_deg": 0.4
+      },
+      "stop_121_165": {
+        "dist_m": 0.007,
+        "speed_mps": 0.005,
+        "yaw_deg": 0.4
+      },
+      "turn_no_fwd_166_195": {
+        "dist_m": 0.016,
+        "speed_mps": 0.016,
+        "yaw_deg": 0.3
+      },
+      "left_196_255": {
+        "dist_m": 0.767,
+        "speed_mps": 0.39,
+        "yaw_deg": -161.8
+      },
+      "right_256_315": {
+        "dist_m": 0.89,
+        "speed_mps": 0.452,
+        "yaw_deg": 162.2
+      },
+      "run_316_375": {
+        "dist_m": 4.535,
+        "speed_mps": 2.306,
+        "yaw_deg": -0.4
+      },
+      "stop_376_420": {
+        "dist_m": 0.074,
+        "speed_mps": 0.05,
+        "yaw_deg": 0.9
+      }
+    },
+    "approach_min_dist_m": 0.088,
+    "approach_at_min_dist": {
+      "seq": 801,
+      "dist": 0.0878163,
+      "angle": 112.904,
+      "front": 1
+    }
+  },
+  "keys_sit": {
+    "session_id": "u2_20261218_022819_auto-keys_sit_real",
+    "script": "keys_sit",
+    "steps_ok": 249,
+    "wall_s": 10.919,
+    "render_fps_mean": 102.573,
+    "late_steps": 3,
+    "rtt_ms": {
+      "n": 250,
+      "mean": 2.24824,
+      "median": 2.0827,
+      "p95": 3.07516,
+      "max": 10.6124
+    },
+    "inference_ms": {
+      "n": 250,
+      "mean": 1.83531,
+      "median": 1.68955,
+      "p95": 2.56218,
+      "max": 9.693
+    },
+    "input_to_screen_ms": {
+      "n": 7,
+      "mean": 56.9062,
+      "median": 39.6481,
+      "p95": 122.547,
+      "max": 153.278
+    },
+    "gate": {
+      "sit_accepted": 1,
+      "sit_occupied": 1,
+      "sit_failed": 0,
+      "stand_accepted": 1,
+      "stand_released": 1,
+      "stand_failed": 0,
+      "stand_rejected_settling": 0,
+      "stand_rejected_spontaneous": 0,
+      "spontaneous_occupancies": 0,
+      "occupancy_lost_without_stand": 0
+    },
+    "script_result": "keys_sit: at seq 47 sit available=True (0.56 m, 47 deg) | keys: seated (sit occupied after 27 steps) | keys: after stand phase Free (stand released after 11 steps)",
+    "protocol_errors": 0,
+    "server_errors": 0,
+    "timeouts": 0,
+    "occ_step_count": 120,
+    "occ_first_seq": 74,
+    "occ_last_seq": 193,
+    "sit_seqs": [
+      48
+    ],
+    "stand_seqs": [
+      184
+    ],
+    "seated_hold_steps": 120,
+    "seated_hold_s": 4.0,
+    "seated_drift_end_m": 0.3274,
+    "seated_drift_max_m": 0.3782,
+    "seated_body_y_min_max": [
+      0.6562,
+      0.6885
+    ],
+    "sit_to_occ_steps": 27,
+    "stand_to_release_steps": 11,
+    "stand_release_seq": 194,
+    "end_body_y": 0.9854,
+    "end_occ": 0
+  },
+  "ref_nostand": {
+    "session_id": "u2_20261218_022854_auto-ref_nostand_real",
+    "script": "ref_nostand",
+    "steps_ok": 200,
+    "wall_s": 9.275,
+    "render_fps_mean": 95.7364,
+    "late_steps": 3,
+    "rtt_ms": {
+      "n": 201,
+      "mean": 4.47277,
+      "median": 2.224,
+      "p95": 15.848,
+      "max": 42.5994
+    },
+    "inference_ms": {
+      "n": 201,
+      "mean": 4.04573,
+      "median": 1.8284,
+      "p95": 15.3171,
+      "max": 42.1874
+    },
+    "input_to_screen_ms": {
+      "n": 3,
+      "mean": 38.1457,
+      "median": 41.3928,
+      "p95": 42.5675,
+      "max": 42.698
+    },
+    "gate": {
+      "sit_accepted": 1,
+      "sit_occupied": 1,
+      "sit_failed": 0,
+      "stand_accepted": 0,
+      "stand_released": 0,
+      "stand_failed": 0,
+      "stand_rejected_settling": 0,
+      "stand_rejected_spontaneous": 0,
+      "spontaneous_occupancies": 0,
+      "occupancy_lost_without_stand": 0
+    },
+    "script_result": "rnostand p2_cmu_v1_8288.json (seq 1..48 ref, no stand control) | rnostand: seated at seq 74 (sit occupied after 27 steps) | rnostand: end seq 200 phase=Seated occ=1 outcome=sit occupied after 27 steps",
+    "protocol_errors": 0,
+    "server_errors": 0,
+    "timeouts": 0,
+    "occ_step_count": 127,
+    "occ_first_seq": 74,
+    "occ_last_seq": 200,
+    "sit_seqs": [
+      48
+    ],
+    "stand_seqs": [],
+    "seated_hold_steps": 127,
+    "seated_hold_s": 4.23,
+    "seated_drift_end_m": 0.3906,
+    "seated_drift_max_m": 0.3906,
+    "seated_body_y_min_max": [
+      0.6557,
+      0.6879
+    ],
+    "sit_to_occ_steps": 27
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "first": {
+  "recon": 0.9642364382743835,
+  "recon/root_position": 1.0882445573806763,
+  "recon/root_velocity": 1.075621247291565,
+  "recon/root_yaw": 1.0119601488113403,
+  "recon/body_position": 1.0930004119873047,
+  "recon/body_rotation_6d": 0.9073737859725952,
+  "recon/muscles": 0.9054803848266602,
+  "recon/chair_occupied": 0.6679738759994507,
+  "single": 0.7257269620895386,
+  "single/root_position": 0.0001410387922078371,
+  "single/root_velocity": 1.5155866146087646,
+  "single/root_yaw": 0.0004061166546307504,
+  "single/body_position": 1.0882359743118286,
+  "single/body_rotation_6d": 0.9028446078300476,
+  "single/muscles": 0.907440185546875,
+  "single/chair_occupied": 0.665433943271637,
+  "single/delta_pos": 0.04012805595993996,
+  "single/delta_yaw": 0.16221480071544647,
+  "total": 1.8923063278198242
+ },
+ "last": {
+  "recon": 0.013930875808000565,
+  "recon/root_position": 0.0026953991036862135,
+  "recon/root_velocity": 0.005050864070653915,
+  "recon/root_yaw": 0.004373760428279638,
+  "recon/body_position": 0.0075826882384717464,
+  "recon/body_rotation_6d": 0.01577707566320896,
+  "recon/muscles": 0.06119145080447197,
+  "recon/chair_occupied": 0.0008448917651548982,
+  "single": 0.011375414207577705,
+  "single/root_position": 1.5954188370415068e-07,
+  "single/root_velocity": 0.0016839534509927034,
+  "single/root_yaw": 6.349335990307736e-07,
+  "single/body_position": 0.006321627646684647,
+  "single/body_rotation_6d": 0.013239624910056591,
+  "single/muscles": 0.056668758392333984,
+  "single/chair_occupied": 0.001713131321594119,
+  "single/delta_pos": 4.5809909352101386e-05,
+  "single/delta_yaw": 0.0002535087405703962,
+  "total": 0.02560560777783394
+ },
+ "ratio_total": 0.013531428501502097,
+ "run_id": "p5t1_B_overfit_s0",
+ "kind": "B",
+ "stage": "overfit",
+ "param_count": 130676,
+ "meter": {
+  "train_time_s": 50.99427139999898,
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6988.0,
+  "gpu_total_mib": 8150.6,
+  "peak_vram_allocated_mib": 96.96630859375,
+  "peak_vram_reserved_mib": 100.0
+ },
+ "finished_at": "2026-12-17T15:04:53+09:00",
+ "checkpoint_bytes": {
+  "last.pt": 1607146
+ }
+}

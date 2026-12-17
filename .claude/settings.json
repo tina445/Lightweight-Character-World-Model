@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/TrainWorld/Library/**)",
+      "Read(/TrainWorld/Temp/**)",
+      "Read(/TrainWorld/UserSettings/**)",
+      "Read(/TrainWorld/*.csproj)",
+      "Edit(/TrainWorld/Packages/com.vrmc.*/**)",
+      "Edit(/TrainWorld/Assets/Furniture_ges1/**)",
+      "Edit(/TrainWorld/Assets/Tables and Chairs/**)"
+    ],
+    "ask": [
+      "Edit(/PROJECT_SPEC.md)"
+    ]
+  }
+}

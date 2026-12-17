@@ -1,0 +1,66 @@
+{
+ "dataset": "p2_cmu_v1",
+ "splits": {
+  "train": "data/processed/p2_cmu_v1/train.npz",
+  "val": "data/processed/p2_cmu_v1/val.npz"
+ },
+ "normalization": "data/normalization/p2_cmu_v1.json",
+ "run_prefix": "p5cap",
+ "seed": 0,
+ "context": 8,
+ "horizon": 8,
+ "batch_size": 64,
+ "optimizer": "adam",
+ "lr": 0.001,
+ "precision": "fp32",
+ "max_epochs": 50,
+ "early_stopping": {
+  "monitor": "val_own_total",
+  "patience": 8,
+  "min_delta": 0.0
+ },
+ "grad_clip_norm": null,
+ "loss_overrides": {
+  "w_delta": 1.0
+ },
+ "model_overrides": {
+  "C": {
+   "hidden_dim": 512
+  }
+ },
+ "stages": {
+  "overfit": {
+   "_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val",
+   "steps": 500,
+   "batch_seed": 42
+  },
+  "small": {
+   "_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch",
+   "episode_fraction": 0.2,
+   "max_epochs": 5,
+   "subset_seed": 1
+  },
+  "full": {
+   "_rule": "all train windows, max_epochs with early stopping on val"
+  }
+ },
+ "outputs": {
+  "checkpoints_dir": "checkpoints",
+  "history_csv": "results/p5cap/history/{run_id}.csv",
+  "merged_history_csv": "results/p5cap/training_history_p5cap.csv",
+  "runs_dir": "results/p5cap/train_runs"
+ },
+ "param_limit": 1100000,
+ "_note": "P5-T2 variant H512: GRU hidden 128 -> 512 (960,116 params, > 500k). Base: python/configs/train_p5_base.json (P5-T1 training config for A/B/C (lcwm-lead P5-T1 brief). Identical to P3 (train_...). Resolved by python/train_p5_capacity.py from python/configs/train_p5cap.json.",
+ "p5cap": {
+  "variant": "H512",
+  "overrides": {
+   "model_overrides": {
+    "C": {
+     "hidden_dim": 512
+    }
+   }
+  },
+  "stage": "probe"
+ }
+}

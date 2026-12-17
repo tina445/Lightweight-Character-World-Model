@@ -1,0 +1,58 @@
+{
+  "scene": "Assets/LCWM/Scenes/SimulationScene.unity",
+  "renderer": "LCWM.VRMPoseRenderer (HumanoidPoseAdapter / HumanPoseHandler.SetHumanPose)",
+  "verified_at": "2026-12-17T14:36:39+09:00",
+  "episodes": [
+    {
+      "episode_id": "p2_cmu_v1_7200",
+      "frames": 96,
+      "teacher_ref_matched_frames": 96,
+      "mapped_bones": 54,
+      "animator_controller_null": true,
+      "animator_enabled": false,
+      "root_pos_max_m": 0,
+      "root_yaw_max_deg": 0,
+      "hips_vs_json_max_mm": 0.000133280046,
+      "hips_vs_teacher_ref_max_mm": 0.000133280046,
+      "all_bones_pos_mean_mm": 0.0144063216,
+      "all_bones_pos_max_mm": 0.676732659,
+      "all_bones_rot_mean_deg": 0.00600056397,
+      "all_bones_rot_max_deg": 0.492576718,
+      "reread_muscle_max_abs": 0.0148398578
+    },
+    {
+      "episode_id": "p2_cmu_v1_7201",
+      "frames": 149,
+      "teacher_ref_matched_frames": 149,
+      "mapped_bones": 54,
+      "animator_controller_null": true,
+      "animator_enabled": false,
+      "root_pos_max_m": 0,
+      "root_yaw_max_deg": 0,
+      "hips_vs_json_max_mm": 0.000133280046,
+      "hips_vs_teacher_ref_max_mm": 0.000133280046,
+      "all_bones_pos_mean_mm": 0.0139421616,
+      "all_bones_pos_max_mm": 0.722189248,
+      "all_bones_rot_mean_deg": 0.0056723305,
+      "all_bones_rot_max_deg": 0.543924928,
+      "reread_muscle_max_abs": 0.0164439678
+    },
+    {
+      "episode_id": "p2_cmu_v1_7202",
+      "frames": 210,
+      "teacher_ref_matched_frames": 210,
+      "mapped_bones": 54,
+      "animator_controller_null": true,
+      "animator_enabled": false,
+      "root_pos_max_m": 0,
+      "root_yaw_max_deg": 0,
+      "hips_vs_json_max_mm": 0.000477767579,
+      "hips_vs_teacher_ref_max_mm": 0.000477767579,
+      "all_bones_pos_mean_mm": 0.0112528186,
+      "all_bones_pos_max_mm": 1.02434146,
+      "all_bones_rot_mean_deg": 0.00485467911,
+      "all_bones_rot_max_deg": 1.17501628,
+      "reread_muscle_max_abs": 0.0254211724
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "batch": "p5_focus_v1",
+  "pilot": false,
+  "verified_at": "2026-12-18T01:14:24+09:00",
+  "pass": true,
+  "error_count": 0,
+  "errors": [],
+  "episodes": 210,
+  "layouts": 141,
+  "groups": 141,
+  "states": {"train": 41062, "val": 4658, "total": 45720},
+  "train_by_scenario_eps": {"long_idle": 34, "chair_front_no_sit": 27, "sit_early_stand": 36, "sit_varied_long": 27, "sit_repeat": 18, "loco_repeat": 23, "obstacle_stop": 23},
+  "val_by_scenario_eps": {"long_idle": 4, "chair_front_no_sit": 3, "sit_early_stand": 4, "sit_varied_long": 3, "sit_repeat": 2, "loco_repeat": 3, "obstacle_stop": 3},
+  "train_by_scenario_states": {"long_idle": 8194, "chair_front_no_sit": 5193, "sit_early_stand": 7103, "sit_varied_long": 6476, "sit_repeat": 5762, "loco_repeat": 4623, "obstacle_stop": 3711},
+  "val_by_scenario_states": {"long_idle": 964, "chair_front_no_sit": 532, "sit_early_stand": 794, "sit_varied_long": 719, "sit_repeat": 607, "loco_repeat": 587, "obstacle_stop": 455},
+  "qc": {
+    "sit_accepted_total": 110,
+    "stand_accepted_total": 110,
+    "occupied_steps_total": 6901,
+    "sit_to_stand_delta_53_60_count": 60,
+    "sit_to_stand_delta_61_180_count": 50,
+    "sit_to_stand_delta_min": 53,
+    "sit_to_stand_delta_max": 180,
+    "max_idle_run_observed": 300,
+    "min_obstacle_clearance_m": 0.320389599,
+    "max_idle_drift_m": 0.000714141177,
+    "max_seated_drift_m": 0,
+    "rejected_action_episodes": 0
+  }
+}

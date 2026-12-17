@@ -1,0 +1,3 @@
+# P5-V2a 실시간 환경 1차 독립 점검
+CLAUDE.md, verifier 역할 지침, P5-U2, M2 브리프 및 state_contract 0.1 기준. 기존 results/p5/interactive/unity의 자동 실서버 6건과 mock 1건, scene_audit.json, server 결과와 Python/C# 소스, DEVELOPMENT_LOG를 읽기 전용 대조한다. Unity 조작, 포트 사용, 저장소 수정, 학습, git, test 접근 금지.
+통신 및 순번, 입력→표시 지연의 실제 측정 구간, 입력 게이트와 예측 출처, 초기화·재연결, seed 8288 점유 이탈과 후속 E 처리, 무입력 행동·벽 통과를 독립 집계한다. 기준 행동 재생과 실제 전송 차이 및 모델/게이트 원인을 명시한다. 자동 입력·사람 수동 구분. 명시적 기립은 U2 추가 시험 중, 확장 모델 비교와 최종 게이트는 별도. collaboration 6절에 따라 항목별 판정, 미검증, 차단 여부와 근거 회신.
