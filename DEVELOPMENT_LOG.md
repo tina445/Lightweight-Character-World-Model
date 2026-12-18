@@ -2001,3 +2001,263 @@
     - p5focus 수치는 val 집합이 달라 results/p5·p5cap과 직접 비교하지 않는다 (long analysis의 p2 val 실행은 예외).
     - evaluate_p5 efficiency 파트는 config대로 cuda를 잰다. 학습이 끝난 뒤에 실행해야 한다.
 - 2026-12-18 02:49 · docs-recorder · P6-D1 · 참고문헌 `State World Models`(Ki et al., arXiv:2610.26811 v2, 동료 심사 전 preprint) 채택 및 Related Work 보강: `docs/references/state_world_models_2610.26811.md` 신규 작성, `docs/references/{README.md,references.bib}` 갱신, `docs/report_draft.md` I절 동기 연결·II.B 상태 기반 World Model 단락 추가·IEEE 본문 첫 인용 순 `[1]`–`[6]` 재정렬 및 preprint 표기 반영(정량 우위 미주장, 코드·데이터·git 미변경).
+
+### 2026-12-18 02:51 · unity-teacher · P5-U6 · Unity InteractiveScene 벽·장애물 배치와 FocusC 서버 레이아웃 대조
+- 상태: [검증됨] 읽기 전용 수치 대조 완료 (장면·코드·체크포인트·학습 산출물·git 미변경; GPU·test 미사용; CPU `torch.set_num_threads(1)`).
+- 한 일:
+  - `TrainWorld/Assets/LCWM/Scenes/InteractiveScene.unity`를 Unity MCP 읽기 전용 Additive로 열어 `InteractiveDirector.PlaceRoom("p2_cmu_v1_8288")`·`PlaceChair`·`InteractiveRoomBounds.RebuildFromScene` 결과와 `Box066` 실제 내측 벽면 평면을 실측했다 (`results/realtime/p5u6_layout_audit/unity_scene_measure.json`).
+  - `data/metadata/p5_focus_v1_layouts.json`(`sha256: 5dfdc797...`) 및 `python/realtime_p5.py` CPU `Engine` + `Session.handle(reset)`(임시 복사본 `checkpoints/p5focus_C_H128h16e21_full_s0/best.pt` ep6, `env_mode="focus21"`, 종료 후 임시 복사본 삭제)의 `environment.layout`과 항목별 수치 대조 및 16방향 레이 센서 영향 계산을 수행했다 (`results/realtime/p5u6_layout_audit/{layout_comparison.json,README.md}`).
+- 검증 결과 (판정: **학습 분포 일치 PASS, 서브밀리미터 정합**):
+  - **방 내벽 경계 (`[xmin, zmin, xmax, zmax]`):** 서버 `[-5.752563, -5.782439, +5.711513, +5.782439]` vs Unity `InteractiveRoomBounds` 원시 내벽 차이 `[0.0, -2e-7, -4e-7, +2e-7] m` (`≤ 0.4 μm`, 일치). 보행 클램프(`RoomMin/Max`)는 의도된 `CharacterRadius=0.250000 m` 안쪽 축소(기본 OFF, 표시 전용). 참고로 실제 렌더 벽면 `Box066` 내측 주평면은 서 `-6.17 m`·남 `-6.10 m`(`Plane002 -6.051 m`)·북 `+6.03 m`·동 `+6.10 m`(창틀 `Box065.min.x = +5.711513 m` 일치)이나, 학습 전처리(`P5FocusSpec.cs`)와 Unity가 동일한 `Plane001 ± 0.45 m / Box065` 규약을 공유하므로 학습 분포와 일치.
+  - **장애물 8개:** 고정 가구 7개(`sek1`~`sek4`, `bed1`, `bed2`, `tumba_fur`) 전부 위치 `0.000000 m`·반폭 `0.000000 m`·yaw `0.000000°` 완전 일치. `Table`(scale `0.78`)만 로컬 중심/반폭 반올림 차이로 위치 `0.000144 m` (`0.14 mm`), `Δhalf_x -0.000084 m`, `Δhalf_z +0.000168 m`, `Δyaw 0.000000°`. yaw 회전 부호 규약 3곳(`model_p5_focus.py`, `P5FocusSpec.cs`, `InteractiveRoomBounds.cs`) 동일.
+  - **의자 및 `SitAnchor`:** `SitAnchor` 위치 `0.000000 m`·회전 `0.000000°` 일치. 대상 의자는 서버에서 제외(`target_chair_excluded=true`, 장애물 8개)되고 Unity `InteractiveRoomBounds`에만 표시용으로 포함(`Chair`, `is_chair=true`, 총 9개, 접근·착석·기립 면제)되어 서버 21채널 입력에 영향 없음.
+  - **16방향 레이 센서 영향 (`model_p5_focus.ranges`, 5개 포즈):** 서버 vs Unity 원시 내벽+장애물(의자 제외) 최대 차이 `0.000657 m` (`0.66 mm`), 평균 `≤ 0.000066 m` (`0.07 mm`).
+- 제안 (미수정):
+  - `p2_cmu_v1_8288` 실시간 운용에 즉시 수정은 불필요하며, 서버 레이아웃은 학습 분포 보존을 위해 변경하지 않는다.
+  - 선택 개선: (1) Unity `InteractiveRoomBounds`의 `Table` 상수를 `P5FocusSpec`과 맞춰 0.14 mm 제거, (2) 향후 비기본 레이아웃을 실시간으로 쓸 경우 Unity `LiveProtocol`/`InteractiveDirector`가 `reset.environment.layout`을 직접 소비하도록 확장.
+- 다음: `lcwm-lead` 확인 (P5-T3 학습 완료 후 FocusC 실시간 평가 시 `p2_cmu_v1_8288` 그대로 사용 가능).
+- 2026-12-18 02:53 · model-dev · P5-M7 착석 중 위치 밀림 원인 분석 (lead handoff msg_b49e7bf08ed7, CPU 1스레드, 코드 수정 없음)
+  - 새 파일:
+    - `python/tools/p5_sit_drift_analysis.py`: 분석 스크립트. "r 고정" 개입은 메모리 인스턴스의 rel_env만 덮어쓴다.
+    - `results/p5m7_sit_drift/{README.md, sit_drift_report.json}`
+  - GT: 모든 착석(p2 train 80·val 10, focus 전용 train 81·val 9)에서 점유 시작 뒤 root가 의자 뒤쪽으로 0.1447 m 이동한다.
+    - 20스텝 안에 끝나고, 26스텝 뒤로는 완전히 정지한다.
+    - 점유 시작부터 기립 입력까지 길이: p2 train 최대 88스텝, focus 최대 153스텝.
+  - p5cap H128h16 (p2 val 중앙값):
+    - 기록 행동 착석 중 이동 0.269 m (GT 0.145), 오차 증가 +0.116 m
+    - no-stand 이동: 60스텝 0.275 m, 150스텝 0.472 m
+    - 착석 중 헤드 dz: 평균 −4.4 mm/스텝, no-stand 60~150스텝 2.4 mm/스텝 (GT는 정착 뒤 0). train 표본도 같다.
+  - 실시간 재현: U5 4세션의 송신 행동을 오프라인에 넣었다.
+    - 로그와의 차이: 위치 ≤6e-6 m, yaw ≤5e-4°. 점유 열도 동일하다.
+    - sit_hold150 0.386 m, idle 0.273 m·+13.1°가 그대로 재현됐다. 통신·게이트 영향은 배제된다.
+  - r_t 고정 개입: 밀림이 커진다 (no-stand 150스텝 0.47→0.71 m, yaw −2°→−30°, 재생 0.386→0.633 m). r_t 피드백은 원인이 아니라 약한 복원 방향이다.
+  - p5focus 복사본 (도중 스냅샷 e5 epoch 11, e21 epoch 6):
+    - no-stand 150스텝: e5 0.194 m, e21 0.161 m. 늦은 구간 헤드 0.84~0.87 mm/스텝.
+    - sit_hold150 재생: e5 0.201 m, e21 0.091 m.
+    - 초기 신호는 개선이지만, 스냅샷·정규화·epoch이 섞여 원인을 분리할 수 없다.
+  - 원인 순위:
+    1. 정지 착석 중 이동 헤드의 잔여 후진 속도
+    2. Teacher 정착 이동 0.145 m (정상 몫)
+    3. 학습 착석 유지 길이 부족 (늦은 누적을 키움)
+    4. r_t 복원력 약함 (원인 아님)
+    5. 통신·게이트 배제
+  - 개선 후보:
+    - 데이터: 긴 착석·정지 구간 추가
+    - 손실: 긴 창 누적 변위 손실, 또는 정지 스텝 변화량 가중
+    - 평가: val에 no-stand 150 이동량 지표 추가
+    - 재생 단계 보정은 제안하지 않는다.
+  - 한계: 이벤트 수가 적고(10/19/20) 단일 시드다. p5focus는 스냅샷이다. idle에는 r 고정 개입을 적용하지 않았다. 학습·GPU·test·git은 쓰지 않았다.
+
+- 2026-12-18 02:55:49 +09:00 P5 최종 모델 선정 규칙·test 절차 v2 고정 (lcwm-lead): `docs/agents/briefs/P5/lead_P5-test-protocol.md` sha256 3bdb0c6c2ec74648e38774f8400b7d284a716fd8b1b7b6ff10db23ff69e553b7
+  - verifier P5-V3b(msg_5500becb90f5)와 재확인(msg_3e3214369af2) 반영: 2절 선정 규칙(산출 열·식·CPU 2스레드·best.pt·실시간 판정 정의), 4.2 test 레이아웃 별도 파일, 4.2b test split 도구 변경(별도 승인), 4.3 sha 목록에 2절 결과 포함.
+  - 고정 시점 상태: P5-T3 학습 2개 진행 중, results/p5focus에 eval·long_analysis·idle_probe 산출물 없음(eval=False, long_analysis=False). 학습 도중 스냅샷을 읽은 M6·V3b·M7 수치는 선정 근거로 쓰지 않는다.
+
+- 2026-12-18 03:35 · train-eval(Orca 워커 대행) · P6-F1 보고서 그림 검수·마무리
+  - 생성: 02:56 `lcwm-train-eval`이 `python/tools/make_report_figures.py`로 `results/figures/report/` 7종(PNG 300 dpi + PDF), `captions.md`, `figures_manifest.json`을 만들었다. Antigravity 사용량 한도로 검수와 보고 전에 멈췄다.
+  - 재현: lcwm env의 CPU 전용(`CUDA_VISIBLE_DEVICES=''`, torch 미사용) 재실행 결과를 임시 폴더에 출력해 02:56 PNG 7개와 픽셀 단위로 같음을 확인했다(PIL `ImageChops.difference` bbox=None). 수정 후에도 두 번 실행한 결과가 픽셀 단위로 같았다.
+  - 값 대조 (그림별 2~3개, 모두 일치):
+    - Fig.1: best epoch와 `val_own_total`이 `p3t1_C` 47/0.005846, `p5t1_A` 42/0.000359, `H128h16` 50/0.003287로 같다.
+    - Fig.2: `metrics_p5*.csv` val의 H128h16 h60 root 0.02957 m, yaw 0.4134°, active muscle 0.00899와 hold h1 root 0.01357 m가 같다.
+    - Fig.3: P3-C ratio 0.396/0.242/0.396, P5-C run 1.039, H128h16 run_fwd 2.190 m가 같다.
+    - Fig.4: params 130,676/960,116, h60_root 0.0296, growth 22.95→71.32가 같다.
+    - Fig.5: IoU 0.753/0.999/0.995, drop_before 7/0, mid_drop 10/0/8, 기립 해제 7/9·9/9·6/9가 같다.
+    - Fig.6: 2.654/1.373, 0.770/0.385, 자발 점유 13회(1,172스텝)가 같다.
+    - Fig.7: runs JSON의 CPU roll60 10.64~29.05 ms, CUDA roll60 34.78~94.31 ms, step 평균 최대 1.49 ms, warm-up 50·iters 200·cpu_threads 6이 같다.
+  - 캡션 오류 수정 (출처 값으로 교체):
+    - Fig.2: "고정 324윈도우"를 고쳤다. n_windows는 h=1 324개에서 h=120 91개로 준다. 출처 없는 "2자릿수 이상 감소"는 h=1 root 값(P3-B/C 0.057/0.082 m → P5-A/C 0.00033/0.00051 m)으로 바꿨다.
+    - Fig.3: 0.99~1.04를 0.998~1.039로 고쳤다.
+    - Fig.4: "500k 예산을 초과하면서도"는 H384·H512만 맞으므로, 성장비 23.0→71.3과 함께 서술했다.
+    - Fig.5·6: 기립 해제 9건과 무입력 900스텝 프로브는 `p5_idle_probe.py`의 **train** 고정 프로브인데 val로 적혀 있었다. split을 명시했다. 중간 끊김은 '이벤트'가 아니라 '중간 끊김이 있는 에피소드 수'다.
+    - Fig.7: CUDA 34.8~94.8 ms를 34.8~94.3 ms로 고쳤다. "1.7 ms 이하"는 평균 최대 1.49 ms로 바꿨다. "추가 지연 없음"은 CPU rollout 25.7 vs. 26.3 ms로 바꿨다.
+  - 규격 수정:
+    - 그림 안 글자를 8 pt 이상으로 했다(tick·legend·주석 6.4~7.5 → 8 pt, `FS_ANNOT`).
+    - 겹침을 고쳤다: Fig.3(b)·5·7 범례가 막대나 수치를 가리던 것, Fig.5(a) 수치 라벨 충돌, Fig.7 x 라벨 충돌(35° 회전), Fig.4 라벨이 선에 걸리던 것.
+    - `P3-B (Single)` 표기를 `P3-B (Latent)`로 통일했다.
+    - manifest 출력 경로를 저장소 상대 경로로 바꾸고 실제 저장 크기(`saved_size_in`)를 기록했다. tight bbox 때문에 실제 폭은 2단 6.93~7.01 in, 1단 3.32 in이고, 단 폭 이하라 단 폭으로 배치하면 된다.
+  - 범위: 새 그림은 만들지 않았다. P5-T3(pid 10388·29180), `checkpoints/p5focus_*`, `results/p5focus/`, GPU, test, git은 건드리지 않았다. 02:56 원본 스크립트·출력 백업은 세션 scratchpad에만 있다(git 미추적).
+  - 남은 TODO:
+    - P5-T3 확정 뒤 `DEFAULT_SPEC`에 run id를 추가하고 다시 그린다.
+    - 실시간 최종 그림과 test 그림은 승인 후 만든다.
+    - `docs/report_draft.md` 부록 A에 그림 경로와 캡션을 반영한다(docs-recorder).
+    - Fig.4(a)에서 P5-A와 H128 h=8 마커가 x≈131~139k에서 일부 겹친다. 마커 모양이 달라 구분은 된다.
+
+- **04:16 (`docs-recorder` / `P6-D2·D3` 통합, 이전 `msg_40ac73f0f3f9` 부록 그림 반영 포함 — Phase 전환 없음):**
+  - `docs/report_draft.md` 본문(Section IV.B·D·E)과 부록 A(A.1~A.4)에 `results/figures/report/` 검수 그림 7종(`fig01`~`fig07`)과 `captions.md` 원문 캡션을 본문 첫 인용 순 IEEE 번호(`Fig. 2`~`Fig. 8`, `Fig. 1` 아키텍처 유지)로 반영하고 `P5-T3`·실시간 최종·최종 `test` 자리는 `[TODO]`로 유지했다.
+  - 한국어 IEEE 2단 논문 형식 Word 초안 `docs/report/LCWM_state_based_world_model_draft.docx`(1,238,124 B, 10페이지, 편집 가능 표 6개 `TABLE I`–`VI`, 검수 그림 7종 300 dpi 내장 `Fig. 1`–`7`, `Malgun Gothic`+`Times New Roman`, 참고문헌 `[1]`–`[6]` 대조)를 State-Based World Model 중심으로 생성했다. 미확정 `P5-T3`·최종 실시간·미실행 Phase 5 `test`·`TODO`·빈 섹션·내부 작업명·영상 계획은 제외했다(문자열 감사 0건).
+  - 도구 제약 및 렌더링 검수: `python-docx`·`fitz`·LibreOffice 미설치로 Python 표준 라이브러리(`zipfile`)+`PIL` OOXML 생성 후 Microsoft Word 16 COM(`SaveAs2` PDF) + Windows WinRT `PdfDocument`로 10페이지 전체를 PNG 렌더링해 전 페이지 육안 검수했다(초기 검수에서 `TABLE II` 헤더 분리, `Fig. 2` 캡션 분할, `Fig. 6` 선행 배치, 참고문헌 URL 양쪽정렬 간격 4건을 발견·수정 후 재렌더링 PASS 확인; 임시 파일은 삭제).
+  - `docs/report/video_shotlist.md`를 확정 장면 Part A(`S1`~`S6`, 2분 35초~3분 05초, 순서·시간·구도·조작·내레이션·자막·필수 크레딧 전문)와 미확정 대기 Part B(`P1`~`P3`)로 분리·구체화하고 금지 컷 목록을 유지했다. 코드·데이터·체크포인트·`P5-T3`·GPU·Unity·`test`·git은 건드리지 않았다.
+
+### 2026-12-18 04:21 KST · lead · P5-L4 평가 전 실행 절차 점검
+- 03:30:54 4.2절 test 레이아웃 승인과 입력·출력·연결 규칙 추가(이력 사후 보완). 해당 추가분만 메모리에서 제외하니 02:55:49 원본 SHA256 3bdb0c6c2ec74648e38774f8400b7d284a716fd8b1b7b6ff10db23ff69e553b7 일치. 현재 파일 35c362b7747039cd8f4ee03413d1d52d86f54ce2de17ab9ea33c1c132a29e267. 2절 변경 없음. 2절 헤더부터 3절 직전까지 UTF-8 SHA256 03e33cb95e481c869a39f10cd36c473f44b08f6ae85494545df9d51bdd1f074a.
+- 평가 결과 생성 전 lead_P5-T3-eval.md 보완 SHA256 ac15fcca1c75cda6fd1731a7daa68f0e7c3078690ad36c72efb498d518c7e0ff. CPU 명시, JSON 대응, 기립 후 이른 해제 포함 mid_drop ≤1 유지. idle 도구 강제 1스레드 편차는 최종 선정 전 검토. T3 평가 미실행. P5-V4/U7/T4, P6-D4/D5 병렬 요청.
+- 04:22 KST P5-L4 무입력 검사만 사용자 결정 전 보류하는 시작 조건 추가. 실행 브리프 SHA256 1043563780BAA7BC81E14DB0E7CCFA625C90784000D9872CCF364D8BC2B3F524. 선정식 유지.
+- 04:22 KST P5-L4 e466 승인으로 e5/e21 무입력·기립 검사에만 CPU 1스레드 적용. 대기 해제. 나머지 판정 지표 2스레드, 선정식·임계값 유지. 실행 브리프 SHA256 7CFD9DF4299EB479660A333217D49DDB3233F722D0D82B44128D7086B6B1BFFA.
+
+### 2026-12-18 04:27 KST · lead · P5-U7 및 P6-D5 통합 점검
+- unity-teacher 정적 점검 및 기존 이미지 12장 확인. 기존 720p 키프레임은 본편용 연속 프레임이 아님. 1080p OBS 녹화 미실시.
+- lcwm-docs README 및 docs/report/reproducibility_guide.md 초안 수신. 예정 명령의 CPU 지정과 경로, video_shotlist.md의 촬영 원천 불일치 발견. P6-D5a 수정 요청. 신규 평가와 녹화 없음.
+
+### 2026-12-18 04:27 KST · lead · P5-T4 기존 모델 실패 사례 통합
+- results/p5_failure_cases/README.md에 F1~F10과 비교 한계 기록. T3 중간본 제외. P5-C CUDA roll60은 p5 원측정 94.8011 ms, 그림 7은 p5cap 재측정 92.9289 ms 사용. 두 측정군을 구별한다.
+
+### 2026-12-18 04:28 KST · lead · P5-V4 Word 독립 검수
+- 조건부 통과(msg_7c6c2f975041). P6-D6 수정본 요청. 선택 분할 및 비교 범위 우선 수정.
+- 접근 범위 이탈 기록. verifier는 test 접근 금지 요청에도 validate_recording.py --require-eligible data/raw/p2_cmu_v1로 300건 전체(기존 test 포함) 형식·시간 정렬을 재검사했다고 보고. 신규 모델 추론·성능 평가는 보고되지 않음. 해당 재검사 결과를 모델 선정에 쓰지 않음.
+
+### 2026-12-18 04:31 KST · lead · P6-D5a 제출 문서 정합성 확인
+- README.md, docs/report/reproducibility_guide.md, docs/report/video_shotlist.md 반영. 승인 브리프 명령 및 환경 설정 13줄 대조 일치. 기존 키프레임은 참고용. 예정 평가·1080p OBS 촬영은 미실행.
+
+### 2026-12-18 04:33 KST · lead · P6-D4 구조도 및 데이터 흐름도
+- lcwm-docs msg_9954506b5c71. docs/report/figures/ 7개 파일 해시 접두어 대조 일치. 흑백은 변환본 검수, 물리 출력 미검증. Word 삽입 전 모델 선정 표기 및 그림 번호 재확인 필요.
+
+### 2026-12-18 04:41 KST · lead · P6-D6 Word 개정 초안
+- docs/report/LCWM_state_based_world_model_draft_v2.docx SHA256 DE955439C43599A5298DA14AD4D85BD7369B48F16E7A05A7F47444B3E0BFE153. 원본 해시 불변. P5-V4 H1~2·M1~5·L1~7 조치 보고 msg_d8b25308153b. docs가 11쪽 렌더링 검수, lead가 표 6개·그림 7개와 분할·지연 회차 등 정정 문구 확인. 신규 도식·미확정 실험 제외.
+
+### 2026-12-18 05:28 KST · lead · 시연 영상 범위 조정
+- 사용자 요청으로 본편은 동일 사례의 행동 유형별 GT와 예측 렌더링 비교, 사용자 직접 조작 시연으로 축소. 기존 영상 대본은 참고용. 녹화·추가 작업 배정 없음.
+
+### 2026-12-18 05:31 KST · lead · 시연 영상 분기 컷 추가
+- 최신 편집안. 상황마다 동일 행동의 GT·모델 예측 동기 비교 → 같은 시작점으로 되감기 → 행동별 0.5·1·2초 미래 예측을 보여준다. 직진·달리기, 방향 전환, 착석·기립을 후보로 하고 마지막에 사용자 직접 조작과 크레딧을 유지한다. 기존 P4 두 자료 공통 시작점은 7202__s052 한 건. 다른 상황은 최종 모델 확정 후 동일 에피소드·시작 프레임·모델로 확보하며 별도 test 재평가 금지. 기존 대본보다 이 구성이 우선.
+
+### 2026-12-18 05:34 KST · lead · 영상 주제·구조·성능 화면 편집안
+- 시작·마지막 화면에 같은 연구 주제(캐릭터를 위한 상태 기반 월드 모델)를 배치. 구조는 현재 상태·행동·환경 → 월드 모델 → 다음 상태를 큰 글씨로 1장. 상황별 GT·예측 비교와 동일 시작점 분기 클립 반복, 사용자 직접 입력 시연 유지. 성능은 검증 후 2초 뒤 위치 오차와 착석 유지 등 1~2개 수치만 단위·평가 분할과 함께 표시. 크레딧은 마지막 주제 화면 직전 별도 배치. 내레이션 없이 화면당 핵심 하나. 기존 사례 확보 조건 유지.
+- 2026-12-18 05:35 KST · 영상 편집안 변경. 시작 타이틀 유지. 성능 지표 다음에 연구 제목(상단)과 필수 크레딧(하단)을 한 화면에 11초간 함께 표시. 별도 종료 타이틀 없음. 총 8장면, 예상 1분 56초.
+- 2026-12-18 05:38 KST · P6-D7 · lcwm-docs에 시연 영상 8장면 116초 계획과 문서 동기화 요청. 촬영 및 추가 평가 없음.
+- 2026-12-18 05:42 KST · P6-D7 완료(msg_9098e5acbe79). video_shotlist.md 및 report_draft.md 부록 B의 8개 구간 00:00~01:56 대조 일치. README 반영 확인. 촬영·평가 미실시.
+
+### 2026-12-18 08:40 KST · train-eval(Claude 대행) · P5-T3 val 평가와 최종 모델 선정
+- 학습 종료 확인. e5와 e21 모두 epochs_run 50(max_epochs)이고 best_epoch는 각각 45와 46이다. out.log 마지막 줄은 `done`이고 err.log는 0 B다. pid 10388과 29180은 종료되었다. 분리 실행이라 종료 코드는 미기록이다.
+- 평가 전에 코드·설정·데이터·체크포인트·프로토콜·브리프의 sha256을 `results/p5focus/eval_frozen.json`에 기록했다. 평가 후에도 해시가 같았다. test.npz는 열지 않았다.
+- 실행 환경은 lcwm env다 (Python 3.13.18, torch 2.14.1+cu130). OMP와 MKL을 2로 두었고 `torch.get_num_threads()==2`를 확인했다. 정확도·반응성·장기·착석은 CPU 2스레드로 쟀다. idle_probe는 도구가 1스레드로 강제하며, 사용자 승인 e466 예외에 따른 것이다. 명령·종료 코드·시각은 `results/p5focus/eval_logs/steps.tsv`에 있다.
+- 2.2 판정 결과 두 모델 모두 네 조건을 통과했다.
+  - 조건 1·2: idle_spont_onsets 0, 기립 해제 9/9 (두 모델 모두).
+  - 조건 3: p2 val에서 drop_before_stand 0, mid_drop 0 (n=10).
+  - 조건 4: dir agree 1, speed order 1.
+- 2.3 선택은 h60_root_m 기준이다. e5 0.0141587, e21 0.0170582이고 |a−b|/min은 0.2048로 0.05 이상이라 동률이 아니다. 따라서 **`p5focus_C_H128h16e5_full_s0`(e5, params 130,676)를 선정**했다. 근거 파일은 `results/p5focus/p5t3_selection.json`과 `.md`이며 산출 파일 sha256을 함께 담았다.
+- 보고만 (p2 val, 세 모델 같은 조건):
+  - h120 root(m): e5 0.0236, e21 0.0361, p5cap_C_H128h16 0.0827.
+  - no-stand 150스텝 착석 밀림 평균(m): 0.177, 0.149, 0.464.
+  - 학습 데이터와 정규화가 달라 보강 데이터만의 효과로 단정하지 않는다. 단일 시드다.
+- 보고만 (지연, CPU 2스레드 roll60): e5 23.1 ms, e21 47.7 ms. CUDA 값은 Unity Editor가 동시에 실행 중일 때 잰 것이다.
+- 도구 문제 (코드 수정 없음):
+  - `p5_idle_probe.py`에 상대 경로 `--out`을 주면 결과를 쓴 뒤 stdout 요약의 relative_to에서 종료 코드 1로 끝난다. 절대 경로로 `idle_probe_absout/`에 다시 실행했고, 지연 필드를 빼면 결과가 동일하다.
+  - 브리프의 `recorded_stand_110` 키는 도구에서 프로브별로 `_61`·`_111`이다. 9개가 모두 존재한다.
+  - sit_drift의 `snapshot_mid_training: true`는 도구에 하드코딩된 값이며, 실제로 읽은 것은 학습 종료 후의 best.pt다 (sha가 같다).
+- 남은 절차는 2.4 실시간 재검증, verifier 판정, 4절 test 준비다. git 작업은 하지 않았다.
+
+### 2026-12-18 08:36 KST · lead · P5-U8 결과 통합 및 V2 요청
+- results/realtime/p5u8/ 세션 5개와 e5 best.pt SHA256 051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3 확인. unity-teacher 보고 3045스텝 자발 점유·해제 0. full 접근 각도 112.09도 타임아웃으로 해당 착석 미실행. 별도 3세션 착석 3/3, 기립 2/2. 실제 키보드 미검증. 독립 판정 전 코드 보존.
+
+### 2026-12-18 08:38 KST · lead · P5-V2 판정 및 M8 착수
+- verifier msg_d3fc10b75342 선정 PASS, e5 유지. 자동 5세션 조건부 PASS. full 접근 타임아웃으로 착석 기회 누락, 실제 키보드 미검증, 서버 스레드 기록 부재. SitAnchor 거리 재현 미확인. README의 bounds.csv 표기는 실제 파일과 다름.
+- 승인 e344·e383 범위만 model-dev 착수 요청. sit_drift 하드코딩 변경 제외. test 실행 및 다음 Phase 전환 미승인.
+
+### 2026-12-18 08:54 KST · model-dev · P5-M8 · 결함 2건 수정, test 레이아웃 생성, 평가 도구 split 설정화
+- 상태: [검증됨] (val 회귀·단위 테스트). test 데이터는 열지 않았고 test 실행도 하지 않았다.
+- 한 일 (결함, 승인 e344):
+  - `python/model_p5_focus.py`: load_checkpoint를 weights_only=False로 바꿨다. 신뢰 경계 주석을 달았다 (이 저장소 학습이 쓴 체크포인트와 그 사본만).
+  - `python/tools/p5_idle_probe.py`: 출력 경로 표시 함수 display_path를 추가했다. `--out`이 상대 경로이거나 저장소 밖이어도 결과를 저장한 뒤 정상 종료한다.
+  - 테스트 추가: test_p5_focus_model에 TorchVersion이 든 체크포인트 로드, test_p5_idle_probe에 상대·외부 경로 표시.
+  - sit_drift의 하드코딩 표기는 승인 범위 밖이라 건드리지 않았다.
+- 한 일 (test 준비, 승인 e383):
+  - `python/tools/p5_test_layouts.py`(신규)로 `data/metadata/p2_cmu_v1_test_layouts.json`을 생성했다.
+    - 30개, sha256 9d40a3947b6ee0b95292c45d5a53f0f9d540b36703f24a2985a34240531b943c.
+    - 입력은 4.2 목록뿐이다. 승인된 sha가 다르면 거부한다. manifest는 accepted 행 7200~7229의 6개 필드만 쓴다.
+    - test.npz와 raw 72xx 파일은 읽지 않았다.
+    - 생성 전에 같은 코드로 p2 train·val 270개를 다시 만들었고, `p5_focus_v1_layouts.json`(sha 5dfdc797…, 변경 없음)과 정확히 같았다.
+    - 필드: dataset p5_focus_v1, source_dataset p2_cmu_v1, split test, target_chair_excluded true, 입력 sha.
+    - 연결 규칙: layout_id = episode_id = p2_cmu_v1_<seed>.
+  - `python/evaluate_p5.py`: split을 설정 `eval_split` 또는 `--split`으로 받는다 (기본 val). test는 `--allow-test`가 없으면 데이터를 읽기 전에 거부한다. 설정에 `layouts`·`layouts_sha256`·`layout_link`가 있으면 FocusC에만 그 레이아웃을 쓴다. val 설정에는 영향이 없다.
+  - `python/p5_long_analysis.py`: `--split test`(p2_cmu_v1 한정, `--allow-test` 필요)와 `--layouts`를 추가했다. 기본값은 val 그대로다.
+  - 설정 3개를 추가했다. 규칙 절은 val 설정에서 그대로 복사했다.
+    - `eval_p5_test_p2norm.json` (f50e01e8…): 정확도 창은 기존 `eval_p2_cmu_v1.json` test를 쓴다.
+    - `eval_p5_test_focusnorm.json` (29a84f51…).
+    - `eval_p5_test_focusnorm_accuracy.json` (44140237…): p3e1-v1 창 규칙으로 p2 test에 focus 정규화를 적용한다.
+- 검증:
+  - 단위 테스트 92건 통과: runtime 11, focus_model 15, idle 6, test_prep 5(신규), evaluate_p5 18, p5cap 6, realtime 8, preprocess_p5_focus 23.
+  - FocusC 로더: e21 best.pt 사본이 새 load_checkpoint로 로드되고, p5_focus_runtime.load와 state_dict가 같다. e5 best.pt는 LatentDeltaModel이라 load_checkpoint가 거부하고 load_any_checkpoint는 정상 로드한다 (기존 동작).
+  - idle_probe 실행(p5t1_C 기본값): 원본 코드는 외부·상대 `--out`에서 rc 1, 수정 코드는 외부·상대·절대 모두 rc 0이다. 결과 JSON은 지연 필드를 빼면 원본 실행, 수정 실행, 저장본 `results/p5/idle_probe`가 모두 같고, fixed_probes.json도 같다.
+  - val 회귀 (새 코드, CPU, OMP 2, 체크포인트 사본, 임시 출력은 삭제):
+    - evaluate_p5 run(e5·e21, 정확도·반응성·장기·착석)과 정확도 상세가 저장본 `results/p5focus/runs`·`eval`과 같다 (시각·경로 메타 제외).
+    - probes 두 설정은 probes와 train_reference가 저장 manifest와 같다.
+    - p5_long_analysis p2 val(3모델)과 focus val(2모델)은 저장본 JSON 7개와 바이트 단위로 같다.
+    - `--layouts p5_focus_v1_layouts.json`로 episode_id 연결 경로를 탄 e21 p2 val 결과도 저장본과 같다.
+  - 차이 1건 (변경 무관): p5cap_C_H128h16 run은 `results/p5cap/runs` 저장본(01:53 생성)과 약 1e-8 차이가 있다. 원본 코드 사본으로 같은 조건에서 다시 돌리면 새 코드와 완전히 같으므로, 이 차이는 이전 측정 환경에서 온 것이다.
+  - test 거부 확인: `evaluate_p5 run --config eval_p5_test_focusnorm.json`은 rc 1, `p5_long_analysis --split test`는 rc 2로 끝났고 데이터를 읽지 않았다.
+  - `results/p5focus/eval_frozen.json`과 기존 결과는 수정하지 않았다. frozen 42항목 중 바뀐 것은 의도한 4개뿐이다.
+- 4.3용 해시 (변경 전 → 후):
+  - evaluate_p5.py 742c15d6… → cce21593…
+  - model_p5_focus.py 4082a859… → ce921969…
+  - p5_long_analysis.py 2381c044… → 7bf2eec4…
+  - tools/p5_idle_probe.py 85d1655f… → dcbba186…
+  - 신규: tools/p5_test_layouts.py 557a2328…
+  - 변경 없음: evaluate.py, evaluate_p5_adapters.py, p5_focus_runtime.py, model_p5.py, rollout_p5.py.
+- 문제/한계:
+  - 미생성: `results/eval_windows/p5_reactivity_test_p2norm.json`, `p5_reactivity_test_focusnorm.json`, `p2_cmu_v1_focusnorm_test.json`, `results/test_final/frozen.json`.
+  - p2norm 정확도 창은 P3-T1의 기존 `results/eval_windows/p2_cmu_v1_test.json`(863a68d1…)을 가리킨다. 이 파일이 현재 test.npz와 맞는지는 test.npz를 해시해야 확인할 수 있어서 확인하지 않았다.
+  - 4.1의 "두 설정이 같은 manifest 파일"은 현재 도구로는 불가능하다. 창·프로브 manifest에 normalization_sha256(프로브는 train_npz_sha256도)가 들어 있고 로드할 때 검사하기 때문이다. 창·프로브 목록 자체는 규칙상 정규화와 무관하므로, 생성 후 두 파일의 windows·probes 배열이 같은지 확인하는 방식을 제안한다.
+  - 선정 모델 e5는 5채널 모델이라 test 레이아웃은 e21에만 쓰인다.
+  - p5_long_analysis의 test 실행은 착석 라벨용으로 raw 72xx를 읽는다. 실행 승인 범위에 포함되어야 한다.
+  - p5_focus_runtime.load의 설명문("model_p5_focus.py는 그대로 둔다")은 이제 맞지 않지만, 범위 밖이라 고치지 않았다.
+- 다음: lead가 4.3 frozen.json을 작성하고 verifier가 확인한다. test 1회 실행은 별도 승인 후에 한다.
+
+### 2026-12-18 08:55 KST · lead · M8 결과 및 V5 사전 검토
+- M8 설정 3개 및 별도 레이아웃 해시 일치. 4.1의 단일 파일 공유와 정규화별 해시 검사가 충돌해 별도 파일의 평가 목록·순서 동일성 검토를 요청. 프로토콜 미변경. P5-V5 브리프에 사전 해시 목록 기록. test 데이터 접근·평가·최종 동결 미실시.
+
+### 2026-12-18 09:00 KST · lead · V5 사전 검토 후속
+- msg_471c19926ef5. 정규화 대응 및 val 근거 보존 M9 요청. 사전 해시 25개에 10개 보완. 공통 Teacher 기준·별도 목록 동등성·test 접근 범위 승인 대기. 원 프로토콜과 설정 유지, test 미실행.
+
+### 2026-12-18 09:15 KST · model-dev · P5-M9 · 정규화 대응 확인과 M8 val 회귀 증거 보존
+- 상태: [검증됨]. train/val 전용, CPU, OMP/MKL 2. test.npz, raw 72xx, test manifest는 열지 않았다. 코드·설정·기존 산출물은 변경하지 않았고 frozen.json도 만들지 않았다.
+- 한 일: `results/test_final/logs/M9_20261218_normcheck_valregress/`에 증거를 모았다. 요약은 README.md다.
+- B1: best.pt 6개의 norm_sha256이 배정된 설정의 normalization과 accuracy 설정 normalization의 SHA256과 모두 같다.
+  - e5·e21은 p5_focus_v1(3d3c0a9d…), p5cap H128h16과 p5t1 A/B/C는 p2_cmu_v1(f085a5e3…)이다.
+  - hold는 p2norm 설정과 eval_p2_cmu_v1이 같은 정규화를 쓴다.
+  - lead가 준 10개 해시도 현재 파일과 같다.
+- 회귀 재생성: 새 코드와 원본 코드(백업본, sha가 eval_frozen.json과 같음)를 독립 경로로 각각 실행했다. 주 증거는 run2이고 16단계 모두 rc 0이다.
+  - e5·e21 evaluate_p5, probes, long_analysis 7개, episode_id 연결 경로는 저장본과 같다.
+  - p5cap_C_H128h16은 새 코드와 원본 코드가 완전히 같다. 저장본과는 부동소수 차이만 있다(최대 6.1e-05, 정수·불리언 차이 없음). 저장본은 기본값 cuda로 실행되었기 때문이다.
+  - 1차 실행 기록은 지우지 않고 남겼다. 빈 CUDA_VISIBLE_DEVICES로는 GPU가 가려지지 않았고, 일부 단계는 경로 공백 때문에 계산 전에 실패했다.
+- B2 (정적 확인): train_reference는 원값 train과 state names만 사용한다. 따라서 p2 train을 공통 기준으로 쓸 수 있다. 다만 constant_channels가 1개 달라서(Right Shoulder Front-Back) muscle_mae_active와 muscle_oor_frac이 설정마다 다르다. 공통 95채널 muscle_mae를 권한다.
+- B3: 동결 체크리스트 보완안 10개와 중단 조건을 README에 적었다.
+- 다음: lead와 verifier가 보완안을 검토한다. test 1회 실행은 별도 승인 후에 한다.
+
+### 2026-12-18 12:15 KST · lead · P5-M10 입력 동결 요청
+- e558 승인 반영. 4.1·4.3 보완은 model-dev_P5-M10-freeze.md 참조. p2 train 공통 기준 및 별도 목록 동일성 대조, raw 30건 해시만. 독립 검토 및 별도 승인 전 test 추론 금지.
+- 2026-12-18 12:20 KST · 사용자 요청으로 4번 종료 판정 이후 5번 수동 키보드 점검 브리프 준비. 서버·Unity 미실행, Phase 전환 없음.
+
+### 2026-12-18 12:22 KST · model-dev · P5-M10 · test 입력 동결 (e558)
+- 상태: [검증됨]. 모델 추론·성능 산출·baseline·export·재학습·구현 변경·git·Unity 없음. raw 72xx는 sha만.
+- 설정 변경: `python/configs/eval_p5_test_focusnorm.json` splits.train → p2_cmu_v1 train, _note 한 문장. normalization 유지. sha 29a84f51… → 3f854c8c….
+- 생성: `results/eval_windows/p2_cmu_v1_focusnorm_test.json` (c35a7af1…), `p5_reactivity_test_p2norm.json` (a5373b88…), `p5_reactivity_test_focusnorm.json` (09668163…), `results/test_final/frozen.json` (3bc49d34…).
+- 검사: 35개 사전 해시 35/35 일치. B1 6종·hold 일치. test.npz ce7cbfdd…, ID 7200~7229 순서, train/val 4개와 겹침 0. 레이아웃 30개 = test ID. 기존 p2 창 863a68d1… 재생성 없이 확인.
+- 동일성: 창 326개, probes 106개 배열·순서 동일. train_reference 동일. 차이는 정규화·설정 식별자뿐. 공식 로더 4개 통과.
+- 미해결: `tools/test_p5_test_prep.py` 1건이 옛 규칙(test train = val train)을 단언해 실패한다(22/23 통과). 범위 밖이라 고치지 않았다.
+- 증거: `results/test_final/logs/M10_20261218_freeze/` (README.md).
+- 다음: lead가 독립 검토를 위임한다. test 평가는 별도 승인 뒤.
+- 2026-12-18 12:23 KST · P5-M10 동결 3bc49d34… 확인. 기존 train 경로 단언 실패 영향 포함 V6 요청. e567로 독립 통과 후 test 1회 및 종료 판정 승인. 미실행.
+- 2026-12-18 12:27 KST · P5-M11 e577 승인 단위 테스트 정정 ed5b446a… 및 CPU 회귀 23/23 통과 보고(msg_d9eed53f3954). lead가 frozen.json 3bc49d34… 및 동결 35항목 해시 재대조 일치. V6 판정에 반영 요청.
+- 2026-12-18 12:30 KST · V6 독립 PASS, e558 착석 진단 원본 접근 및 e567 최종 1회 실행 조건 충족. C1~C6 실행 조건을 lead_P5-T5-final.md에 기록.
+- 2026-12-18 12:45 KST · P5-T5 ctx_3d0dc1dd9e5d 단일 실행 완료. results/test_final/logs/P5_T5_once/steps.tsv 35행 rc=0(사전 대조 19, 평가 7, 장기 1, 효율 6, 표 2), 해시 전후 106/106. test_final_results.csv h60 root 207창 e5 0.0131462 m, e21 0.0180066 m. Unity Editor 동시 실행으로 효율 해석 제한. V7 msg_d6d9f3fe1ba0에 V6 107건과의 집계 차이, 보고 21단계와 로그 대조 및 독립 판정 의뢰. U9는 판정 후 준비.
+- 2026-12-18 12:48 KST · P5-V7 msg_43943377c3f5 test PASS. 저장 결과 391/391 일치, 입력 107/107 일치. T5와 집계 차이는 설정 사본·중복·frozen 자체 포함 범위. REPORT 21단계 표기는 대조 19+명령 16으로 정정. e5 4f는 보행 중 직진/정지 분기, 정지 출발 7f. 효율은 Unity Editor 3개 실행 중 참고치. MD 자체 해시 미수록, 원시각은 pre_efficiency 참조. Phase 5 종료 조건부. #27 P5-U9 준비 요청 msg_e75e1bdd61ee. 촬영·Phase 전환 없음.
+- 2026-12-18 12:56 KST · P5-U9 e601 results/realtime/p5u9/sessions/u2_20261218_125219_manual_real. summary·events·steps 대조. e5 수동 5174/5174, 착석 수락 7 중 성공 4·60스텝 초과 3, 별도 각도 거절 1, 기립 4/4. 종료 시각 음수로 세션 FPS 제외. msg_de9bdb1d972e 정리 및 분석 요청. Phase 전환 보류.
+- 2026-12-18 12:59 KST · V7 조건부 종료 판정 후 U9 수동 관찰 완료. 사용자 체감상 큰 문제 없음, 다음 단계 진행 지시로 Phase 6 착수. 착석 실패 3건은 한계로 보존. R 재설정 미관찰. 18765 리스너 및 기존 PID 45748 없음, 씬 복구 회신 대기. P6-D8 msg_111ee50bb35b, P6-M1 msg_931834780af0 위임.
+- 2026-12-18 12:59 KST · U9 msg_ffec97727f5c 서버 종료·포트 해제·TeacherScene 원복 확인. results/realtime/p5u9/README.md. 수동 R 미수행, Play 종료 시각 오류로 FPS 제외. U9 관찰 조건 충족.
+- 2026-12-18 13:03 KST · P6-M1 msg_39f6b4e0cdb5. 예측 확인 전 p2 val 8400 s020, 8404 s026, 8402 s061 고정. 분기 전진 0.9. 학습 미사용·선정 사용 표기. #67 신규 도구·생성·촬영 범위 승인 대기.
+- 2026-12-18 13:04 KST · #67 e616 승인. M2 msg_47f7568b5563 e5 val 3사례 전용 도구 작성 및 생성·검증, U1 msg_826ba6354a06 Unity 촬영 준비 요청. M2 검증과 U1 준비 확인 후 Game 화면만 1080p 무음 로컬 촬영. 직접 조작·외부 게시 제외.
+- 2026-12-18 13:07 KST · U1 사전 점검 msg_3edb26df4359. M2 미완료로 녹화 전. OBS 전용 설정·창 단독 캡처, 1:1 우선 및 필요 시 확대율 기록 지침 준비.
+- 2026-12-18 13:10 KST · P6-M2 msg_f1795c3569c7. 25건 회귀 통과 보고. lead가 manifest f298d590 및 JSON 24개 해시 대조. U1 본 촬영과 D9 촬영표 반영 의뢰. 8400·8404의 게이트 밖 착석 예측을 유지하고 편집 자막으로 명시.
+- 2026-12-18 13:14 KST · D8 Word v3 9b751bdc… 및 내장 그림 9개 확인. #67 사용자 최소 자막 지시를 D9a·U1에 전달. 8400·8404 sit 분기만 착석 조건 미충족 표시.
+- 2026-12-18 13:17 KST · P6-D9/D9a 통합 완료 msg_13859e99f0ab. video_shotlist.md 46cba6c4… 및 8장면 116초 대조. U1 촬영 검수 대기.
+- 2026-12-18 13:44 KST · #70 P6-U2 사용자 직접 녹화 준비 위임 msg_3a8007d85cdf. 수동 시작 전 녹화 금지.
+- 2026-12-18 13:58 KST · P6-U1 msg_818e3d0e0bed. 최종 비교 3개와 분기 3개 shoot_manifest.json SHA 6/6 대조. 1080p 60fps. 오디오 입력 제외, AAC 디코딩 미검증. 전용 OBS와 Game 창은 U2에 인계.
+- 2026-12-18 14:07 KST · P6-U2 e651. lcwm_p6_20261218_140503.mp4 1920×1080 60fps 57.233초. OBS 종료 확인. TrainWorld PID 10320 연결 잔존으로 msg_6022beab0deb 검수·정리 요청.
+- 2026-12-18 14:12 KST · 사용자 요청으로 P6-E1 #72 Codex ctx_6388ddf6379e 착수. 수동 원본 SHA 66d6fa06… mp4_verify.json 대조 일치. 7개 원본 디코딩·화면 검수 선행 후 116초 무음 1080p60 MP4 편집과 최종 검수. U2 환경 정리는 별도 진행.
+- 2026-12-18 14:14 KST · P6-U2 msg_0913bc0b0873. 영상 검수 및 원복 완료. 서버 포트 해제와 원래 OBS 유지 재확인. 녹화 종료 뒤 Unity OnDestroy 예외로 세션 로그 미생성. E1에 실제 화면 근거만 사용하도록 전달.
+- 2026-12-18 14:18 KST · P6-D10 #73 msg_c274177657cd. 사용자 참고 PDF 0793eac9… Letter 두 단 실측. 원래 docs 봇에 제출용 DOCX·PDF와 실제 시연 캡처 지시. 저자 정보 별도 확인 중.
+- 2026-12-18 14:19 KST · #73 e664 저자 정보 및 과제 안내 565b7bdc… 2쪽·9~13쪽을 D10a msg_28399bbda354로 전달. 실제 구동 영상 YouTube 링크 보고서 내 포함 필수. #74 별도 업로드 승인 대기.
+- 2026-12-18 14:19 KST · #74 e671 사용자 직접 업로드 확정. URL 전달 후 Word·PDF 반영. 봇 업로드 없음.
+- 2026-12-18 14:20 KST · #72 Codex E1 완료. LCWM_Demo_1080p60.mp4 SHA a8dce865… 일치. 116초 6960프레임 전체 디코딩·22컷 검수 보고. #73 실제 컷 대조 요청. #74 사용자 직접 업로드 URL 대기.
+- 2026-12-18 14:25 KST · #74 사용자 업로드 링크 https://youtu.be/ABetXsWo13Q 수신. D10b msg_bd53bdca8b59 제출본 반영·링크 검수 요청.
+- 2026-12-18 14:59 KST · D10 docs 사용량 한도 중단 확인. v3 및 시연 그림 2개 보존. 최종 DOCX·PDF와 URL 삽입 미완료. #73 담당 변경 여부 확인 요청.
+- 2026-12-18 15:01 KST · #73 e682 Codex ctx_e6935360a1ed 최종 Word·PDF 작성과 URL·전 페이지 검수 인계.

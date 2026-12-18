@@ -1,0 +1,5 @@
+# P5-M10 e558 승인 범위 내 입력 동결 전용
+CLAUDE.md, docs/state_contract.md 0.1, lead_P5-test-protocol.md, V5·M9 브리프 준수. 동일 지시가 다른 채팅에서 왔다면 한 번만 수행하고 기존 결과를 보고한다. 사용자 e558은 두 그룹 Teacher 기준을 p2 train으로 통일하는 설정 변경, test 30건 입력 준비와 목록 동일성 검사·해시 동결 및 독립 검토, raw 72xx 30건 해시만 승인했다. raw 내용 파싱 및 착석 진단은 추후 평가 승인 뒤에만. 모델 추론·성능 산출·baseline·export·재학습·구현 변경·git·Unity 금지.
+4.1 보충. focusnorm의 Teacher 참조만 p2 train으로 수정하고 고유 정규화는 유지. 두 그룹 규칙 대조와 B1 대응 6종 및 hold 재확인. test.npz sha·ID 7200~7229·두 train/val과 불겹침·레이아웃 대응 검사. 기존 p2 test 창 863a68d1…의 npz와 norm sha 확인, 재생성 금지. focusnorm 전용 정확도 창과 두 그룹의 test probes만 생성. 기존 출력 발견 시 덮어쓰지 말고 중지.
+windows·probes 배열 전체와 순서, 원천 NPZ·분할·규칙·개수·공통 train_reference가 동일해야 한다. 정규화·설정 식별자 등 예상된 메타데이터 차이만 허용. 하나라도 불일치하거나 승인 외 변경이 필요하면 동결하지 말고 보고.
+4.3 보충. results/test_final/frozen.json 신규 생성. verifier_P5-V5.md와 model-dev_P5-M9.md 목록 35개 실제 해시(설정 변경 전후 구별), test.npz·raw 30개 해시·manifest 4개·레이아웃·선정 판정값과 근거·모델 대응표·실행 조건·명령·향후 평가 계획을 기록. logs 고유 하위 폴더에 실행 로그·동등성 증거 보존. collaboration.md 6절 형식으로 경로·sha·검증·제약을 lead에 회신. 독립 검토는 lead가 별도 위임.

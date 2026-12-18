@@ -1,7 +1,7 @@
 # TASK BOARD
 
 - 구조 관리: `lead`. 각 역할은 **자기 행의 상태 칸만** 수정한다. 표기 규칙은 [collaboration.md](collaboration.md)를 따른다.
-- 현재 단계: **Phase 5 반응성 개선·모델 A 비교 (#23 승인)**
+- 현재 단계: **Phase 6 논문 및 시연 영상 자료 정리 (V7·U9 관찰 후 사용자 승인)**
 - 상태: `[ ]` 대기 · `[~]` 진행 · `[x]` 완료(근거) · `[!]` 차단 · `[-]` 제외
 
 ## 사용자 조치 (Editor/GUI)
@@ -82,25 +82,59 @@ AC1 Mixamo 애니메이션 재생 · AC2 행동 벡터 입력 · AC3 Humanoid �
 | ID | 작업 | 담당 | 의존 | 상태 | 근거 |
 |---|---|---|---|---|---|
 | P5-M2 | [로컬 CPU 추론 서버](briefs/P5/model-dev_P5-M2.md) | model-dev | V1 | [x] 확장 C 예비본 5종 소켓 동등성 확인, Unity 통합은 U2 | 소켓·오프라인 예측 일치 |
-| P5-U2 | [InteractiveScene](briefs/P5/unity-teacher_P5-U2.md) | unity-teacher | V1, 통합 시 M2 | [~] 기립 경계·종료 송신 독립 PASS. test 원본 30개 포함 집계 오류, train·val 90건으로 정정. 기존 판정 유지, 수동 미검증 | 실제 입력·착석·복구·지연 |
+| P5-U2 | [InteractiveScene](briefs/P5/unity-teacher_P5-U2.md) | unity-teacher | V1, 통합 시 M2 | [x] 기립 경계·종료 송신 독립 PASS. test 원본 30개 포함 집계 오류, train·val 90건으로 정정. 기존 판정 유지, 수동 관찰은 U9 참조 | 실제 입력·착석·복구·지연 |
 | P5-M3 | [장기 자세·점유 오류 분석과 개선](briefs/P5/model-dev_P5-M2.md) | model-dev | V1 | [x] M2/M3 16/16, 기존 C 착석 10건 중 7건 기립 입력 전 이탈, 확장 비교는 T2 | H128 단일 변경 비교 |
 | P5-T2 | [C 확장·개선 병렬 학습](briefs/P5/train-eval_P5-T2.md) | train-eval | V1, 개선 시 M3 | [x] 5종 50 epoch 종료(01:00~01:32), val 비교 results/p5cap/p5cap_val_table.md, 선정 C H128h16 (DEVELOPMENT_LOG 01:56) | H256/384/512, val 및 비용 |
-| P5-V2 | 실시간 조작과 확장 실험 독립 검증 | verifier | M2,U2,M3,T2 | [ ] | 모델 출처·통신·재현·비용·한계 |
+| P5-V2 | 실시간 조작과 확장 실험 독립 검증 | verifier | M2,U2,M3,T2,T3,U8 | [x] e5 선정 PASS, 자동 5세션 조건부 PASS msg_d3fc10b75342 | 모델 출처·통신·재현·비용·한계 |
 | P5-V2a | [실시간 1차 독립 점검](briefs/P5/verifier_P5-V2a.md) | verifier | U2 자동 기록 | [!] 실시간 경로 통과, 자발 점유·해제로 의자 기능 차단 | 착석 유지·입력·통신 |
 | P5-M4 | [표류·착석 진단](briefs/P5/model-dev_P5-M4.md) | model-dev | M3 | [x] CPU 진단 5/5 통과 | #26 |
 | P5-U3 | [시연용 통과 방지](briefs/P5/unity-teacher_P5-U3.md) | unity-teacher | U2 | [x] 표시 전용 독립 검수 통과 | #27 |
 | P5-U4 | [취약 동작 생성기](briefs/P5/P5-focus.md) | unity-teacher | 파일럿 통과·추가 GPU 부하 실측 | [x] 본 생산 210/210 PASS(45,720상태, verification pass=true), GPU 최대 4,141 MiB | #29 |
 | P5-D4 | 전처리·분할 검증 | model-dev | U4 | [x] 480건 89,546상태(train 79,960/val 9,586), 검사 8종 true, 센서 정상 | #29 |
 | P5-M5 | 환경 5+16채널 | model-dev | CPU 작업 T2 병행 | [x] 21채널 CPU 회귀 14/14 통과(파라미터 136,820) | #29 |
-| P5-T3 | 우수 C 재학습 | train-eval | T2 평가·D4, 확장은 M5 | [~] 01:55 H128h16 기반 5채널(e5)·21채널(e21) 병렬 학습 시작, 오류 0 | #29 |
+| P5-T3 | 우수 C 재학습 | train-eval | T2 평가·D4, 확장은 M5 | [x] 01:55 e5·e21 병렬 학습 → 50 epoch 정상 종료. 08:40 val 평가(CPU 2스레드, idle_probe 1스레드 e466): 두 모델 2.2 네 조건 통과, h60_root e5 0.01416 < e21 0.01706 (차 20.5%, 동률 아님) → **e5 `p5focus_C_H128h16e5_full_s0` 선정** (`results/p5focus/p5t3_selection.{json,md}`, `eval_frozen.json`, `eval_logs/`). 다음: 2.4 실시간 재검증·verifier | #29 |
 | P5-V3a | [생성 전 연결 검수](briefs/P5/verifier_P5-focus-preflight.md) | verifier | U4·D4 준비 | [x] 코드 대조 통과 (msg_77bc97e3a63a). +53 기립 수락·장기 정지 경계·실산출물은 파일럿 확인 | #29 |
 | P5-V2b | T2 확장 실험·H128h16 선정 독립 검증 | verifier | T2 | [x] 2026-12-18 [검증됨] 5개 항목 PASS (동일 조건·val 재계산 일치·GT 누설 없음·선정 근거·T3 설정 승계), msg_fb38cf140c30. 비차단: idle_probe 외부 --out rc=1, 단일 시드 | #26 |
 | P5-M6 | 21채널 FocusC 평가·실시간 서버 어댑터 | model-dev | M5, M2 | [x] 02:37 [검증됨] FocusC 평가·서버·장기분석·idle 어댑터, 5채널 A/B 비트 동일, 신규 11/11·회귀 51/51, 복사본 스모크 통과 | #29 |
 | P5-U5 | H128h16 실시간 사전 점검·영상 녹화 수단 조사 | unity-teacher | T2, U2, M2 | [x] 02:30 [검증됨] H128h16 CPU 1스레드 실시간 5세션(3,045스텝) 자발 점유 0·자발 해제 0·착석 150스텝(5.37s) 유지·기립 +11스텝·RTT 중앙 2.0~2.2ms·96~120 FPS (남은 한계: 착석 중 0.39m·무입력 30초 0.27m 표류), P6 녹화 조사(OBS 설치됨, Unity Recorder/ffmpeg 미설치) 및 장면 초안 — `results/realtime/p5u5_H128h16/` | #27 |
 | P5-D5 / P6-D0 | Phase 5 문서화·Phase 6 보고서 초안 준비 | docs-recorder | T2, U4, D4 | [x] 2026-12-18 docs·README 반영, docs/report_draft.md 신규(T3·실시간·test·영상 TODO), asset_sources 재점검. Asset Store 2종 Publisher·버전 반영 완료(Gesta2 v1.1, Eight Corners v1.0.0). 남은 것: ffmpeg 미설치(MP4) | #30 |
-| P5-V3b | 21채널 어댑터 독립 검수·test 절차 검토 | verifier | M6 | [ ] 2026-12-18 handoff msg_15b624ec7031, 절차안 [lead_P5-test-protocol](briefs/P5/lead_P5-test-protocol.md) | #29 |
-| P5-U6 | Unity 벽 배치·서버 레이아웃 대조 | unity-teacher | M6 | [ ] 2026-12-18 handoff msg_b430bbcc03f6 (읽기 전용) | #27 |
-| P5-M7 | 착석 중 위치 밀림 원인 분석 | model-dev | U5 | [ ] 2026-12-18 handoff msg_b49e7bf08ed7 (CPU 분석만) | #27 |
-| P6-F1 | 보고서 그림(확정 결과분, IEEE) | train-eval | T2 | [ ] 2026-12-18 handoff msg_be27eccfcb96 (CPU, T3 평가 우선) | #41 |
+| P5-V3b | 21채널 어댑터 독립 검수·test 절차 검토 | verifier | M6 | [x] 2026-12-18 [검증됨] 어댑터 4/4 PASS(msg_5500becb90f5). test 절차 수정 4건 → v2 반영, 재확인 요청 msg_ae890491c761. 절차안 [lead_P5-test-protocol](briefs/P5/lead_P5-test-protocol.md) | #29 |
+| P5-U6 | Unity 벽 배치·서버 레이아웃 대조 | unity-teacher | M6 | [x] 02:51 PASS: 방 경계·가구·의자 앵커 ≤0.4 μm 일치, Table 0.14 mm (results/realtime/p5u6_layout_audit) | #27 |
+| P5-M7 | 착석 중 위치 밀림 원인 분석 | model-dev | U5 | [x] 02:53 [검증됨] 주원인 착석 중 이동 헤드 잔여 후진 속도(GT 정착 0.145 m 뒤 정지), 실시간 오프라인 재현 일치, r_t 원인 아님 (results/p5m7_sit_drift) | #27 |
+| P6-F1 | 보고서 그림(확정 결과분, IEEE) | train-eval | T2 | [x] 2026-12-18 그림 7종 (train-eval 02:56 생성, Claude 작업자 검수·캡션 5건 수정, DEVELOPMENT_LOG 03:35). T3·실시간·test 그림은 이후 | #41 |
 | P6-D1 | 참고문헌 State World Models·Related Work | docs-recorder | D0 | [x] 2026-12-18 docs/references 메모·bib, report_draft I.·II.B 반영, IEEE 번호 [1]~[6] 재정렬 (arXiv 2610.26811, preprint) | #41 |
-| G-1 | Phase 5 코드 스냅샷 커밋 | lead 작업자 | — | [~] 2026-12-18 사용자 승인, 브랜치 phase5-snapshot, 대용량·유료 에셋 제외 | #38 |
+| G-1 | Phase 5 코드 스냅샷 커밋 | lead 작업자 | — | [x] 2026-12-18 phase5-snapshot 5커밋(554ef32, 8720282, e400778, 6e9e920 UniVRM, 782b4be .gitignore), 푸시 없음, .gitattributes·LICENSE 복원 | #38 |
+| P5-V2b | 평가 명령·선정식 사전 점검과 실시간 판정표 | verifier | M6, U6 | [x] 사전 점검·판정표 수신 msg_d24ac823a97a, 평가 전 확인 사항 #29 | #45 |
+| P6-D2 | 확정 그림 7종 반영과 상태 기반 월드 모델 IEEE DOCX 초안 | docs-recorder | F1, D1 | [x] Word 10쪽·그림 7종 검수, DEVELOPMENT_LOG 04:16 | #43 |
+| P6-D3 | 영상 촬영 순서·내레이션·자막 | docs-recorder | D0 | [x] 기존 대본은 참고용. 12/18 사용자 최신 범위는 연구 주제 → 구조 → 상황별 GT·예측 비교와 동일 시작점 분기 반복 → 직접 조작 → 성능 → 연구 주제와 필수 크레딧 통합 엔딩. 큰 글씨·최소 문구 | #44 |
+| P5-L4 | 평가 실행 절차 및 이력 | lead | V2b | [x] 원본 해시 재현·실행 절차 보완, idle 1스레드 예외 승인 e466 | #47 |
+| P5-V4 | Word 논문 근거와 인용 독립 검수 | verifier | P5 | [x] 조건부 통과, H2건 M5건 L7건 수정본 요청 | #48 |
+| P6-D4 | 상태 기반 월드 모델 구조도와 데이터 흐름도 | docs | P5 | [x] 구조도·흐름도 SVG/PNG 및 흑백 검수본·캡션 docs/report/figures/ | #49 |
+| P5-U7 | Unity 촬영 환경과 카메라 구도 사전 점검 | unity-teacher | P5 | [x] 정적 점검 완료, 실제 녹화 미검증 msg_ef8f6c8fccf6 | #50 |
+| P5-T4 | 기존 모델 실패 사례와 한계 분석 | train-eval | P5 | [x] 실패 유형 10종·한계 정리 results/p5_failure_cases/README.md | #51 |
+| P6-D5 | 제출용 README와 실행 재현 가이드 | docs | P5 | [x] P6-D5a README·재현 가이드·촬영 대본 정합성 확인 msg_8e1bffe5b35b | #52 |
+| P6-D6 | Word 논문 검수 반영본 | docs | V4 | [x] Word v2 검수 14건 반영·원본 보존·11쪽 검수 msg_d8b25308153b | #54 |
+| P6-D7 | 시연 영상 8장면 편집안·부록 B 동기화 | docs | D3,U7 | [x] 무내레이션 116초, 통합 엔딩·부록 B 대조 완료 | #55 |
+| P5-U8 | e5 실시간 자동 5세션 재검증 | unity-teacher | T3,M6 | [x] 자동 5세션 PASS, full 접근 각도 타임아웃·수동 미검증 msg_5d801f4c87eb | #27 #29 |
+| P5-M8 | 승인된 로더·idle 경로 결함 수정 및 평가 split·배치 준비 | model-dev | V2 | [x] 92건 통과 보고, test 미실행 msg_ecb4c32689b3 | #29 |
+| P5-V5 | M8 및 두 정규화의 평가 목록 동등성 검토 | verifier | M8 | [x] 정적 검토 완료, 동결 전 B1~B3 조치 필요 | #29 |
+| P5-M9 | 정규화 대조·val 회귀 증거 보존 | model-dev | V5 | [x] 정규화 대응 일치·run2 16단계 정상 종료, test 미접근 | #29 |
+| P5-M10 | 공통 Teacher 기준 및 test 입력 동결 | model-dev | V5,M9 | [x] 입력 동결 3bc49d34, 추론 미실행 | #29 |
+| P5-U9 | 실제 키보드 조작 준비·관찰 | unity-teacher | 최종 평가 독립 검증·종료 판정 후 | [x] results/realtime/p5u9/README.md 수동 관찰·원복 완료, R 수동 미검증·FPS 제외 | #27 |
+| P5-V6 | 동결 입력 및 실행 전 독립 검토 | verifier | M10 | [x] 독립 PASS msg_d9bd18a2b3e9 | #29 |
+| P5-M11 | 공통 Teacher 경로 단위 테스트 정정 | model-dev | M10 | [x] 회귀 23/23 보고·동결 35/35 재대조 일치 | #61 |
+| P5-T5 | 최종 test 단일 실행 | Claude | V6 | [x] 평가 7개·장기 6개·C6 58/58 보고 | #29 |
+| P5-V7 | test 독립 재계산·Phase 5 종료 판정 | verifier | T5 | [x] msg_43943377c3f5 test PASS, Phase 5 조건부, U9 가능 | #29 |
+
+## Phase 6 논문 및 시연 영상 자료 정리
+
+| ID | 작업 | 담당 | 의존 | 상태 | 항목 |
+|---|---|---|---|---|---|
+| P6-D8 | IEEE Word v3·재현 문서 | docs | V7,U9 | [x] Word v3 9b751bdc, 14쪽 검수 msg_b8b76f2b906a | #65 |
+| P6-M1 | e5 비교·분기 영상 소스 점검 | model-dev | V7,D7 | [x] msg_39f6b4e0cdb5 val 3개 후보 확인 | #66 |
+| P6-M2 | e5 시연용 export 및 누설 검증 | model-dev | M1 | [x] msg_f1795c3569c7 manifest f298d590, 24/24 해시 일치 | #67 |
+| P6-U1 | Unity 비교·분기 촬영 | unity-teacher | M2 검증 후 촬영 | [x] shoot_manifest.json 6/6 SHA 일치 msg_818e3d0e0bed | #67 |
+| P6-D9 | 시연 사례 및 한계 자막 반영 | docs | M2 | [x] D9·D9a 통합 video_shotlist.md 46cba6c4 | #67 |
+| P6-U2 | 사용자 직접 조작 녹화 준비 | unity-teacher | U1 촬영 후 | [x] results/realtime/p6u2/README.md 영상 검수·원복 완료, 종료 예외로 CSV 미생성 | #70 |
+| P6-E1 | 시연 원본 검수 후 116초 마스터 편집·검증 | Codex | U1·U2 녹화본 | [x] 116초 1080p60 a8dce865… QA.md | #72 |
+| P6-D10 | 사용자 IEEE 참고 PDF 적용·시연 화면 포함 최종 Word/PDF | Codex | D8,U1,U2 | [~] e682 승인 ctx_e6935360a1ed | #73 |
