@@ -1,0 +1,1913 @@
+{
+ "split": "val",
+ "test_used": false,
+ "sit_to_stand_steps": {
+  "train": {
+   "n": 80,
+   "min": 61,
+   "median": 90.0,
+   "max": 115
+  },
+  "val": {
+   "n": 10,
+   "min": 66,
+   "median": 86.5,
+   "max": 115
+  }
+ },
+ "runs": {
+  "p5focus_C_H128h16e5_full_s0": {
+   "longterm": {
+    "h1_30": {
+     "n": 900,
+     "all": {
+      "root_m": 0.001441448624059678,
+      "yaw_deg": 0.04390118624030925,
+      "muscle_mae": 0.0011011632449197282,
+      "body_pos_m": 0.0006365837728706363,
+      "pelvis_deg": 0.11940537448532841,
+      "pelvis_world_deg": 0.13386798829926386
+     },
+     "horizon_mean": {
+      "root_m": 0.001441448624059678,
+      "yaw_deg": 0.043901186240309246,
+      "muscle_mae": 0.0011011632449197284,
+      "body_pos_m": 0.0006365837728706364,
+      "pelvis_deg": 0.11940537448532842,
+      "pelvis_world_deg": 0.13386798829926383
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 900,
+       "root_m": 0.001441448624059678,
+       "yaw_deg": 0.04390118624030925,
+       "muscle_mae": 0.0011011632449197282,
+       "body_pos_m": 0.0006365837728706363,
+       "pelvis_deg": 0.11940537448532841,
+       "pelvis_world_deg": 0.13386798829926386,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 532,
+       "root_m": 0.0006482727297915313,
+       "yaw_deg": 0.02476130462239081,
+       "muscle_mae": 0.000961063663766477,
+       "body_pos_m": 0.0006047572854242646,
+       "pelvis_deg": 0.1119059361330995,
+       "pelvis_world_deg": 0.1195745610784493,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 368,
+       "root_m": 0.002588105079903847,
+       "yaw_deg": 0.07157079770969134,
+       "muscle_mae": 0.0013036985089782329,
+       "body_pos_m": 0.0006825938036354998,
+       "pelvis_deg": 0.130246953842355,
+       "pelvis_world_deg": 0.15453131243370227,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 300,
+       "root_m": 0.0011985071692621682,
+       "yaw_deg": 0.041652167242856586,
+       "muscle_mae": 0.0010864202683920276,
+       "body_pos_m": 0.0006655339652369738,
+       "pelvis_deg": 0.12791662269199885,
+       "pelvis_world_deg": 0.1435582017317241,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 300,
+       "root_m": 0.0015886420389282134,
+       "yaw_deg": 0.046356183711866686,
+       "muscle_mae": 0.0011478076698012499,
+       "body_pos_m": 0.0006082219845033553,
+       "pelvis_deg": 0.11046992164075906,
+       "pelvis_world_deg": 0.12425910259484918,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 150,
+       "root_m": 0.0018276322327057037,
+       "yaw_deg": 0.03415947498123177,
+       "muscle_mae": 0.0010977912980326314,
+       "body_pos_m": 0.0006437993196838811,
+       "pelvis_deg": 0.1260430995026545,
+       "pelvis_world_deg": 0.13549359879301975,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 150,
+       "root_m": 0.0012467610952716021,
+       "yaw_deg": 0.053230940551177185,
+       "muscle_mae": 0.001040732295099183,
+       "body_pos_m": 0.0006281914180592783,
+       "pelvis_deg": 0.11361605874380022,
+       "pelvis_world_deg": 0.13207972234941687,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 1.0
+      },
+      "pelvis_deg": {
+       "Locomotion": 1.0
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 1.0
+      },
+      "root_m": {
+       "Locomotion": 1.0
+      }
+     }
+    },
+    "h91_120": {
+     "n": 797,
+     "all": {
+      "root_m": 0.023915586398073823,
+      "yaw_deg": 0.4593532308828457,
+      "muscle_mae": 0.0030108660427906756,
+      "body_pos_m": 0.0025998960055578896,
+      "pelvis_deg": 0.8467198418486674,
+      "pelvis_world_deg": 1.0282968844404674
+     },
+     "horizon_mean": {
+      "root_m": 0.0240703420358106,
+      "yaw_deg": 0.46587268082826355,
+      "muscle_mae": 0.0030116098424362876,
+      "body_pos_m": 0.0026302849013750277,
+      "pelvis_deg": 0.8504189266848395,
+      "pelvis_world_deg": 1.0351296206862528
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 497,
+       "root_m": 0.020113780208614745,
+       "yaw_deg": 0.33267933878596573,
+       "muscle_mae": 0.002953588296383313,
+       "body_pos_m": 0.0021509675248422163,
+       "pelvis_deg": 0.35126388521015317,
+       "pelvis_world_deg": 0.5340212234236417,
+       "chair_wrong": 0.0
+      },
+      "SittingDown": {
+       "n": 162,
+       "root_m": 0.03312392123149697,
+       "yaw_deg": 0.6092783658303595,
+       "muscle_mae": 0.003769509043085152,
+       "body_pos_m": 0.001986306396080424,
+       "pelvis_deg": 2.1837785294148904,
+       "pelvis_world_deg": 2.2972317740914625,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle": {
+       "n": 132,
+       "root_m": 0.02719124814429868,
+       "yaw_deg": 0.7541717133171859,
+       "muscle_mae": 0.0023107703117454443,
+       "body_pos_m": 0.0049966598886800615,
+       "pelvis_deg": 1.069020687499538,
+       "pelvis_world_deg": 1.33407643388284,
+       "chair_wrong": 0.0
+      },
+      "StandingUp": {
+       "n": 6,
+       "root_m": 0.01814226683889578,
+       "yaw_deg": 0.4181887024360327,
+       "muscle_mae": 0.0026741177785781067,
+       "body_pos_m": 0.003624252518709962,
+       "pelvis_deg": 0.895785081465077,
+       "pelvis_world_deg": 0.9824053636918165,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 196,
+       "root_m": 0.019757664061284555,
+       "yaw_deg": 0.29720047456815063,
+       "muscle_mae": 0.0032196743289024813,
+       "body_pos_m": 0.003405137888825954,
+       "pelvis_deg": 0.497694433632022,
+       "pelvis_world_deg": 0.6331434063056519,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Run": {
+       "n": 36,
+       "root_m": 0.026722488941999124,
+       "yaw_deg": 0.25556662684099196,
+       "muscle_mae": 0.003670562927246427,
+       "body_pos_m": 0.002334482438488256,
+       "pelvis_deg": 0.3178378784335975,
+       "pelvis_world_deg": 0.36117430513617704,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 265,
+       "root_m": 0.01947938492738787,
+       "yaw_deg": 0.369395999226384,
+       "muscle_mae": 0.002659384714931128,
+       "body_pos_m": 0.0011984243994381785,
+       "pelvis_deg": 0.24750142767532202,
+       "pelvis_world_deg": 0.4841893034744897,
+       "chair_wrong": 0.0
+      },
+      "SittingDown:SittingDown": {
+       "n": 162,
+       "root_m": 0.03312392123149697,
+       "yaw_deg": 0.6092783658303595,
+       "muscle_mae": 0.003769509043085152,
+       "body_pos_m": 0.001986306396080424,
+       "pelvis_deg": 2.1837785294148904,
+       "pelvis_world_deg": 2.2972317740914625,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle:SittingIdle": {
+       "n": 132,
+       "root_m": 0.02719124814429868,
+       "yaw_deg": 0.7541717133171859,
+       "muscle_mae": 0.0023107703117454443,
+       "body_pos_m": 0.0049966598886800615,
+       "pelvis_deg": 1.069020687499538,
+       "pelvis_world_deg": 1.33407643388284,
+       "chair_wrong": 0.0
+      },
+      "StandingUp:StandingUp": {
+       "n": 6,
+       "root_m": 0.01814226683889578,
+       "yaw_deg": 0.4181887024360327,
+       "muscle_mae": 0.0026741177785781067,
+       "body_pos_m": 0.003624252518709962,
+       "pelvis_deg": 0.895785081465077,
+       "pelvis_world_deg": 0.9824053636918165,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 224,
+       "root_m": 0.027536605316876833,
+       "yaw_deg": 0.22099930686667707,
+       "muscle_mae": 0.0035880394924259107,
+       "body_pos_m": 0.0030183286886052937,
+       "pelvis_deg": 0.44326006258882034,
+       "pelvis_world_deg": 0.4940583030128548,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 300,
+       "root_m": 0.030213911985277696,
+       "yaw_deg": 0.6692096454566767,
+       "muscle_mae": 0.00310575617600554,
+       "body_pos_m": 0.003343620855276855,
+       "pelvis_deg": 1.6675252100131392,
+       "pelvis_world_deg": 1.8471468961916757,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 139,
+       "root_m": 0.01549700352801568,
+       "yaw_deg": 0.2959952074499959,
+       "muscle_mae": 0.00225091701002124,
+       "body_pos_m": 0.0013734752434187891,
+       "pelvis_deg": 0.2552439236219679,
+       "pelvis_world_deg": 0.4438187237849902,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 134,
+       "root_m": 0.01249452001721595,
+       "yaw_deg": 0.5574212895741782,
+       "muscle_mae": 0.0026219035269115683,
+       "body_pos_m": 0.001507553543013314,
+       "pelvis_deg": 0.2970820264634094,
+       "pelvis_world_deg": 0.6943931758250504,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 0.611725510643826,
+       "SittingDown": 0.25447788640745145,
+       "SittingIdle": 0.127110361942572,
+       "StandingUp": 0.006686241006150564
+      },
+      "pelvis_deg": {
+       "Locomotion": 0.2586972611848231,
+       "SittingDown": 0.5242344387683784,
+       "SittingIdle": 0.20910382754236656,
+       "StandingUp": 0.007964472504431951
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 0.323845647697128,
+       "SittingDown": 0.45409109766610173,
+       "SittingIdle": 0.2148709986905277,
+       "StandingUp": 0.007192255946242606
+      },
+      "root_m": {
+       "Locomotion": 0.5244580229050191,
+       "SittingDown": 0.28152528211472655,
+       "SittingIdle": 0.18830580958033852,
+       "StandingUp": 0.005710885399915825
+      }
+     }
+    },
+    "h121_180": {
+     "n": 829,
+     "all": {
+      "root_m": 0.027744456352152055,
+      "yaw_deg": 0.7251285858843582,
+      "muscle_mae": 0.002740695966226242,
+      "body_pos_m": 0.0031289014183113243,
+      "pelvis_deg": 0.6931837403318982,
+      "pelvis_world_deg": 1.0958094745446982
+     },
+     "horizon_mean": {
+      "root_m": 0.02860180266713317,
+      "yaw_deg": 0.7536092971807359,
+      "muscle_mae": 0.0027201169411541024,
+      "body_pos_m": 0.0030232926819638577,
+      "pelvis_deg": 0.6708412264923186,
+      "pelvis_world_deg": 1.1108250669080901
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 283,
+       "root_m": 0.02142128299788132,
+       "yaw_deg": 0.4398061074071401,
+       "muscle_mae": 0.0026922968324859455,
+       "body_pos_m": 0.002420172519797707,
+       "pelvis_deg": 0.43492524584864106,
+       "pelvis_world_deg": 0.6763436008671282,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle": {
+       "n": 256,
+       "root_m": 0.02993960342996067,
+       "yaw_deg": 0.9003646205647561,
+       "muscle_mae": 0.003133421536413592,
+       "body_pos_m": 0.004446681097122387,
+       "pelvis_deg": 1.1577847511655681,
+       "pelvis_world_deg": 1.5561863812796197,
+       "chair_wrong": 0.0
+      },
+      "StandingUp": {
+       "n": 290,
+       "root_m": 0.031977216377461065,
+       "yaw_deg": 0.8488728497839126,
+       "muscle_mae": 0.002441244962366044,
+       "body_pos_m": 0.002657241695910364,
+       "pelvis_deg": 0.5350778615916995,
+       "pelvis_world_deg": 1.098748626705431,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 263,
+       "root_m": 0.02132226980256426,
+       "yaw_deg": 0.4421669809487907,
+       "muscle_mae": 0.002707064424704043,
+       "body_pos_m": 0.0025310233083728133,
+       "pelvis_deg": 0.4423631283303791,
+       "pelvis_world_deg": 0.6863550086771996,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 20,
+       "root_m": 0.02272330651630062,
+       "yaw_deg": 0.40876062033443483,
+       "muscle_mae": 0.002498102994817958,
+       "body_pos_m": 0.0009624846500350664,
+       "pelvis_deg": 0.3371170912137855,
+       "pelvis_world_deg": 0.5446935881646889,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle:SittingIdle": {
+       "n": 256,
+       "root_m": 0.02993960342996067,
+       "yaw_deg": 0.9003646205647561,
+       "muscle_mae": 0.003133421536413592,
+       "body_pos_m": 0.004446681097122387,
+       "pelvis_deg": 1.1577847511655681,
+       "pelvis_world_deg": 1.5561863812796197,
+       "chair_wrong": 0.0
+      },
+      "StandingUp:StandingUp": {
+       "n": 290,
+       "root_m": 0.031977216377461065,
+       "yaw_deg": 0.8488728497839126,
+       "muscle_mae": 0.002441244962366044,
+       "body_pos_m": 0.002657241695910364,
+       "pelvis_deg": 0.5350778615916995,
+       "pelvis_world_deg": 1.098748626705431,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 64,
+       "root_m": 0.03371287435632508,
+       "yaw_deg": 0.3432355812083403,
+       "muscle_mae": 0.002964866343893576,
+       "body_pos_m": 0.002367894605871232,
+       "pelvis_deg": 0.5627101561230646,
+       "pelvis_world_deg": 0.7289422580084339,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 600,
+       "root_m": 0.030225085236876493,
+       "yaw_deg": 0.8464448475456218,
+       "muscle_mae": 0.002676399362866431,
+       "body_pos_m": 0.0032956322407304,
+       "pelvis_deg": 0.7809405824377653,
+       "pelvis_world_deg": 1.2598449572210093,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 84,
+       "root_m": 0.01643146661094347,
+       "yaw_deg": 0.17437426064809056,
+       "muscle_mae": 0.0022758781135062034,
+       "body_pos_m": 0.001982091975805784,
+       "pelvis_deg": 0.3478002252220164,
+       "pelvis_world_deg": 0.3899120651057972,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 81,
+       "root_m": 0.01638562987264319,
+       "yaw_deg": 0.6993848651726722,
+       "muscle_mae": 0.003521878157259094,
+       "body_pos_m": 0.003684431488869174,
+       "pelvis_deg": 0.5043987945920866,
+       "pelvis_world_deg": 0.9026439763397831,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 0.3353466595606736,
+       "SittingIdle": 0.3530558388159117,
+       "StandingUp": 0.3115975016234147
+      },
+      "pelvis_deg": {
+       "Locomotion": 0.21418948937015247,
+       "SittingIdle": 0.5157804692420286,
+       "StandingUp": 0.27003004138781883
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 0.2106998562170615,
+       "SittingIdle": 0.43854280893757563,
+       "StandingUp": 0.35075733484536287
+      },
+      "root_m": {
+       "Locomotion": 0.2635731484723398,
+       "SittingIdle": 0.33323856756735276,
+       "StandingUp": 0.40318828396030737
+      }
+     }
+    }
+   },
+   "accuracy_h120": {
+    "n": 91,
+    "all": {
+     "root_m": 0.0236411385514533,
+     "yaw_deg": 0.6750617065640561,
+     "muscle_mae": 0.0025285055099537462,
+     "body_pos_m": 0.0026178773783454555,
+     "pelvis_deg": 0.5751780827209605,
+     "pelvis_world_deg": 0.9434220613416043,
+     "chair_acc": 1.0
+    },
+    "by_phase": {
+     "Locomotion": {
+      "n": 45,
+      "root_m": 0.017087431890603754,
+      "yaw_deg": 0.42715508559087284,
+      "muscle_mae": 0.0023507450165520627,
+      "body_pos_m": 0.002009347305592162,
+      "pelvis_deg": 0.3443886426759525,
+      "pelvis_world_deg": 0.574336658221206,
+      "chair_acc": 1.0
+     },
+     "SittingIdle": {
+      "n": 21,
+      "root_m": 0.03058416976097909,
+      "yaw_deg": 0.9201069777516528,
+      "muscle_mae": 0.0029444461635923036,
+      "body_pos_m": 0.0042063268627380475,
+      "pelvis_deg": 1.1185058239007475,
+      "pelvis_world_deg": 1.477444659768573,
+      "chair_acc": 1.0
+     },
+     "StandingUp": {
+      "n": 25,
+      "root_m": 0.029605664324980817,
+      "yaw_deg": 0.9154555965182047,
+      "muscle_mae": 0.0024990842490203893,
+      "body_pos_m": 0.002378933942411607,
+      "pelvis_deg": 0.5342037722109542,
+      "pelvis_world_deg": 1.1591968042796668,
+      "chair_acc": 1.0
+     }
+    },
+    "share_of_error": {
+     "muscle_mae": {
+      "Locomotion": 0.45974047605997476,
+      "SittingIdle": 0.2687309058804615,
+      "StandingUp": 0.2715286180595638
+     },
+     "pelvis_deg": {
+      "Locomotion": 0.2960858230948406,
+      "SittingIdle": 0.4487596734761221,
+      "StandingUp": 0.2551545034290373
+     },
+     "pelvis_world_deg": {
+      "Locomotion": 0.3010451470494842,
+      "SittingIdle": 0.3613957968653515,
+      "StandingUp": 0.33755905608516434
+     },
+     "root_m": {
+      "Locomotion": 0.3574205590184034,
+      "SittingIdle": 0.29854253060171837,
+      "StandingUp": 0.3440369103798781
+     }
+    }
+   },
+   "sit": {
+    "n": 10,
+    "occupancy_iou_mean": 1.0,
+    "occupancy_acc_mean": 1.0,
+    "onset_err": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "release_err": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pred_occupied_len": [
+     91,
+     71,
+     67,
+     65,
+     72,
+     99,
+     73,
+     50,
+     70,
+     70
+    ],
+    "events_with_mid_drop": 0,
+    "events_drop_before_stand": 0,
+    "late_onset_release_artifact_count": 0,
+    "first_drop_after_onset": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "first_drop_before_stand": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "first_drop_phase": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "pred_root_drift_52_to_drop_m": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "prob_min_in_gt_occupied": [
+     0.9756195545196533,
+     0.9977176189422607,
+     0.9214985966682434,
+     0.9945070147514343,
+     0.8524680733680725,
+     0.9862514138221741,
+     0.9773980975151062,
+     0.99741530418396,
+     0.9648947715759277,
+     0.9880680441856384
+    ]
+   }
+  },
+  "p5focus_C_H128h16e21_full_s0": {
+   "longterm": {
+    "h1_30": {
+     "n": 900,
+     "all": {
+      "root_m": 0.001591003127306618,
+      "yaw_deg": 0.10086418294428363,
+      "muscle_mae": 0.0012012250682396114,
+      "body_pos_m": 0.0009838840160120996,
+      "pelvis_deg": 0.11792999229254962,
+      "pelvis_world_deg": 0.17221643379863374
+     },
+     "horizon_mean": {
+      "root_m": 0.001591003127306618,
+      "yaw_deg": 0.10086418294428366,
+      "muscle_mae": 0.0012012250682396114,
+      "body_pos_m": 0.0009838840160120996,
+      "pelvis_deg": 0.11792999229254962,
+      "pelvis_world_deg": 0.1722164337986338
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 900,
+       "root_m": 0.001591003127306618,
+       "yaw_deg": 0.10086418294428363,
+       "muscle_mae": 0.0012012250682396114,
+       "body_pos_m": 0.0009838840160120996,
+       "pelvis_deg": 0.11792999229254962,
+       "pelvis_world_deg": 0.17221643379863374,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 532,
+       "root_m": 0.0008013064808740369,
+       "yaw_deg": 0.08722983879161259,
+       "muscle_mae": 0.001035764865529274,
+       "body_pos_m": 0.0010177036789267857,
+       "pelvis_deg": 0.11158434343643021,
+       "pelvis_world_deg": 0.1623663444077618,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 368,
+       "root_m": 0.0027326298009537186,
+       "yaw_deg": 0.12057470220847114,
+       "muscle_mae": 0.0014404229699839038,
+       "body_pos_m": 0.0009349925467984774,
+       "pelvis_deg": 0.12710359335628746,
+       "pelvis_world_deg": 0.18645623693978564,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 300,
+       "root_m": 0.0016453877292684983,
+       "yaw_deg": 0.1076399272428754,
+       "muscle_mae": 0.0012066547607030894,
+       "body_pos_m": 0.0011033907980874935,
+       "pelvis_deg": 0.12057248664381061,
+       "pelvis_world_deg": 0.17967395467609623,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 300,
+       "root_m": 0.001899184093497234,
+       "yaw_deg": 0.0937602399962202,
+       "muscle_mae": 0.001238750843324288,
+       "body_pos_m": 0.0009173798274733735,
+       "pelvis_deg": 0.12284168921506913,
+       "pelvis_world_deg": 0.16907388017711097,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 150,
+       "root_m": 0.0012740696842607525,
+       "yaw_deg": 0.10224301106497023,
+       "muscle_mae": 0.0011866502781028992,
+       "body_pos_m": 0.0009439105975215992,
+       "pelvis_deg": 0.11584776262793005,
+       "pelvis_world_deg": 0.17428261705128065,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 150,
+       "root_m": 0.0011828054340474908,
+       "yaw_deg": 0.10014175212254035,
+       "muscle_mae": 0.0011298889232800148,
+       "body_pos_m": 0.0009178522474292639,
+       "pelvis_deg": 0.10490383940960826,
+       "pelvis_world_deg": 0.16152031603410757,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 1.0
+      },
+      "pelvis_deg": {
+       "Locomotion": 1.0
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 1.0
+      },
+      "root_m": {
+       "Locomotion": 1.0
+      }
+     }
+    },
+    "h91_120": {
+     "n": 797,
+     "all": {
+      "root_m": 0.028821658687633752,
+      "yaw_deg": 0.4257046869376728,
+      "muscle_mae": 0.0023060913656320603,
+      "body_pos_m": 0.0015997997847591494,
+      "pelvis_deg": 0.4054250451127142,
+      "pelvis_world_deg": 0.6205797847862666
+     },
+     "horizon_mean": {
+      "root_m": 0.02908706187346814,
+      "yaw_deg": 0.4278752336163976,
+      "muscle_mae": 0.0022868482461927213,
+      "body_pos_m": 0.0016140264150996148,
+      "pelvis_deg": 0.4017953300892476,
+      "pelvis_world_deg": 0.6178537283136477
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 497,
+       "root_m": 0.0201762159472842,
+       "yaw_deg": 0.2883654149458281,
+       "muscle_mae": 0.002425726999688887,
+       "body_pos_m": 0.001642712715677547,
+       "pelvis_deg": 0.29584572294343203,
+       "pelvis_world_deg": 0.4435229263422563,
+       "chair_wrong": 0.0
+      },
+      "SittingDown": {
+       "n": 162,
+       "root_m": 0.044741635341792235,
+       "yaw_deg": 0.602002524830283,
+       "muscle_mae": 0.0025795057108007114,
+       "body_pos_m": 0.001325631985983832,
+       "pelvis_deg": 0.7761295697722789,
+       "pelvis_world_deg": 0.9987328213818403,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle": {
+       "n": 132,
+       "root_m": 0.04011212617732694,
+       "yaw_deg": 0.7035614874315329,
+       "muscle_mae": 0.0015441641892939653,
+       "body_pos_m": 0.001804650685046583,
+       "pelvis_deg": 0.360644450707939,
+       "pelvis_world_deg": 0.8066626814561663,
+       "chair_wrong": 0.0
+      },
+      "StandingUp": {
+       "n": 6,
+       "root_m": 0.06672284457772577,
+       "yaw_deg": 0.9290831496300744,
+       "muscle_mae": 0.0017764835711427368,
+       "body_pos_m": 0.0009409894342952411,
+       "pelvis_deg": 0.458396475898394,
+       "pelvis_world_deg": 0.9828338444135009,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 196,
+       "root_m": 0.01929071192740897,
+       "yaw_deg": 0.2298714476358074,
+       "muscle_mae": 0.002365856847661304,
+       "body_pos_m": 0.0021290628592033315,
+       "pelvis_deg": 0.38449791175359616,
+       "pelvis_world_deg": 0.4475446656961932,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Run": {
+       "n": 36,
+       "root_m": 0.0335640605350942,
+       "yaw_deg": 0.2031918379065388,
+       "muscle_mae": 0.0038502734086355386,
+       "body_pos_m": 0.0017264929999336691,
+       "pelvis_deg": 0.34361792592063967,
+       "pelvis_world_deg": 0.47096959985121944,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 265,
+       "root_m": 0.01901242871231961,
+       "yaw_deg": 0.3431996276483884,
+       "muscle_mae": 0.002276485033935403,
+       "body_pos_m": 0.0012716156652463238,
+       "pelvis_deg": 0.22378674817372782,
+       "pelvis_world_deg": 0.4368197521547306,
+       "chair_wrong": 0.0
+      },
+      "SittingDown:SittingDown": {
+       "n": 162,
+       "root_m": 0.044741635341792235,
+       "yaw_deg": 0.602002524830283,
+       "muscle_mae": 0.0025795057108007114,
+       "body_pos_m": 0.001325631985983832,
+       "pelvis_deg": 0.7761295697722789,
+       "pelvis_world_deg": 0.9987328213818403,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle:SittingIdle": {
+       "n": 132,
+       "root_m": 0.04011212617732694,
+       "yaw_deg": 0.7035614874315329,
+       "muscle_mae": 0.0015441641892939653,
+       "body_pos_m": 0.001804650685046583,
+       "pelvis_deg": 0.360644450707939,
+       "pelvis_world_deg": 0.8066626814561663,
+       "chair_wrong": 0.0
+      },
+      "StandingUp:StandingUp": {
+       "n": 6,
+       "root_m": 0.06672284457772577,
+       "yaw_deg": 0.9290831496300744,
+       "muscle_mae": 0.0017764835711427368,
+       "body_pos_m": 0.0009409894342952411,
+       "pelvis_deg": 0.458396475898394,
+       "pelvis_world_deg": 0.9828338444135009,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 224,
+       "root_m": 0.028886999152721332,
+       "yaw_deg": 0.23560000198588438,
+       "muscle_mae": 0.0027049458978386934,
+       "body_pos_m": 0.001863161757661457,
+       "pelvis_deg": 0.3098863094709571,
+       "pelvis_world_deg": 0.4196781867225453,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 300,
+       "root_m": 0.043144275494146185,
+       "yaw_deg": 0.6532300808708288,
+       "muscle_mae": 0.0021078949985445837,
+       "body_pos_m": 0.0015287073625376705,
+       "pelvis_deg": 0.5869614555064916,
+       "pelvis_world_deg": 0.9139039802751767,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 139,
+       "root_m": 0.012276697930375714,
+       "yaw_deg": 0.22943894820648053,
+       "muscle_mae": 0.0019717902020929758,
+       "body_pos_m": 0.0013004474508342457,
+       "pelvis_deg": 0.25544918230234004,
+       "pelvis_world_deg": 0.3697375949019538,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 134,
+       "root_m": 0.013809182860212267,
+       "yaw_deg": 0.4376954998696842,
+       "muscle_mae": 0.002429847758496909,
+       "body_pos_m": 0.001629237241116524,
+       "pelvis_deg": 0.3142787659803438,
+       "pelvis_world_deg": 0.5599213050364154,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 0.655939039834036,
+       "SittingDown": 0.2273613698031509,
+       "SittingIdle": 0.11090026313229681,
+       "StandingUp": 0.0057993272305162475
+      },
+      "pelvis_deg": {
+       "Locomotion": 0.4550433674960802,
+       "SittingDown": 0.3891171293982442,
+       "SittingIdle": 0.1473276596953892,
+       "StandingUp": 0.008511843410286428
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 0.44567319776571707,
+       "SittingDown": 0.3271209742822369,
+       "SittingIdle": 0.21528310622503652,
+       "StandingUp": 0.011922721727009434
+      },
+      "root_m": {
+       "Locomotion": 0.43653474288996635,
+       "SittingDown": 0.3155364798047359,
+       "SittingIdle": 0.2305007387789805,
+       "StandingUp": 0.017428038526317167
+      }
+     }
+    },
+    "h121_180": {
+     "n": 829,
+     "all": {
+      "root_m": 0.04142742584790513,
+      "yaw_deg": 0.5979732848681966,
+      "muscle_mae": 0.0022050028272673724,
+      "body_pos_m": 0.0026688283383008906,
+      "pelvis_deg": 0.40229288704279653,
+      "pelvis_world_deg": 0.7336966595951405
+     },
+     "horizon_mean": {
+      "root_m": 0.04414302974958631,
+      "yaw_deg": 0.6355247796133431,
+      "muscle_mae": 0.002221497957285479,
+      "body_pos_m": 0.0026513253220922617,
+      "pelvis_deg": 0.39118743482943097,
+      "pelvis_world_deg": 0.7691217874328082
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 283,
+       "root_m": 0.02770075986964111,
+       "yaw_deg": 0.5231081627817662,
+       "muscle_mae": 0.0022558316884001145,
+       "body_pos_m": 0.0022117876537989267,
+       "pelvis_deg": 0.36652731777459496,
+       "pelvis_world_deg": 0.6162968285884766,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle": {
+       "n": 256,
+       "root_m": 0.04743293024173617,
+       "yaw_deg": 0.5507206946897525,
+       "muscle_mae": 0.001852776128228759,
+       "body_pos_m": 0.0030319250041170366,
+       "pelvis_deg": 0.49123242575286347,
+       "pelvis_world_deg": 0.7665687415909845,
+       "chair_wrong": 0.0
+      },
+      "StandingUp": {
+       "n": 290,
+       "root_m": 0.04952134773420848,
+       "yaw_deg": 0.7127439491307537,
+       "muscle_mae": 0.0024663320246926094,
+       "body_pos_m": 0.00279431029438752,
+       "pelvis_deg": 0.35868300495012023,
+       "pelvis_world_deg": 0.8192445878156569,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 263,
+       "root_m": 0.02874807907840679,
+       "yaw_deg": 0.5388123907213068,
+       "muscle_mae": 0.002233563028344651,
+       "body_pos_m": 0.0023015057286764726,
+       "pelvis_deg": 0.37515559294925893,
+       "pelvis_world_deg": 0.6365999659592921,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 20,
+       "root_m": 0.01392851227437245,
+       "yaw_deg": 0.31659756537680595,
+       "muscle_mae": 0.0025486645681294536,
+       "body_pos_m": 0.001031994969159193,
+       "pelvis_deg": 0.25306549922776334,
+       "pelvis_world_deg": 0.34931057216225253,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle:SittingIdle": {
+       "n": 256,
+       "root_m": 0.04743293024173617,
+       "yaw_deg": 0.5507206946897525,
+       "muscle_mae": 0.001852776128228759,
+       "body_pos_m": 0.0030319250041170366,
+       "pelvis_deg": 0.49123242575286347,
+       "pelvis_world_deg": 0.7665687415909845,
+       "chair_wrong": 0.0
+      },
+      "StandingUp:StandingUp": {
+       "n": 290,
+       "root_m": 0.04952134773420848,
+       "yaw_deg": 0.7127439491307537,
+       "muscle_mae": 0.0024663320246926094,
+       "body_pos_m": 0.00279431029438752,
+       "pelvis_deg": 0.35868300495012023,
+       "pelvis_world_deg": 0.8192445878156569,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 64,
+       "root_m": 0.02708729730598796,
+       "yaw_deg": 0.22343802761373838,
+       "muscle_mae": 0.002833990015454582,
+       "body_pos_m": 0.002233744811791273,
+       "pelvis_deg": 0.4697566065219693,
+       "pelvis_world_deg": 0.38460601026968155,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 600,
+       "root_m": 0.05045898136364073,
+       "yaw_deg": 0.6767603595048041,
+       "muscle_mae": 0.0020788637506991615,
+       "body_pos_m": 0.002722799149175217,
+       "pelvis_deg": 0.39944469182660414,
+       "pelvis_world_deg": 0.8237495101783456,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 84,
+       "root_m": 0.01382830613295729,
+       "yaw_deg": 0.29578398600255784,
+       "muscle_mae": 0.0021349166061408664,
+       "body_pos_m": 0.0024341665529933323,
+       "pelvis_deg": 0.34091623830067513,
+       "pelvis_world_deg": 0.4650749930362672,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 81,
+       "root_m": 0.014478795888608323,
+       "yaw_deg": 0.6236759118686227,
+       "muscle_mae": 0.0027150708330892425,
+       "body_pos_m": 0.0028561672165460087,
+       "pelvis_deg": 0.43373582009695205,
+       "pelvis_world_deg": 0.6210338348772586,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 0.3492443969903855,
+       "SittingIdle": 0.259477216580726,
+       "StandingUp": 0.39127838642888857
+      },
+      "pelvis_deg": {
+       "Locomotion": 0.3110254304806412,
+       "SittingIdle": 0.37707705566621713,
+       "StandingUp": 0.3118975138531417
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 0.2867512343633045,
+       "SittingIdle": 0.32264132979718957,
+       "StandingUp": 0.39060743583950597
+      },
+      "root_m": {
+       "Locomotion": 0.22826306206062355,
+       "SittingIdle": 0.35357165454209477,
+       "StandingUp": 0.41816528339728165
+      }
+     }
+    }
+   },
+   "accuracy_h120": {
+    "n": 91,
+    "all": {
+     "root_m": 0.03607188925018897,
+     "yaw_deg": 0.5266608196753313,
+     "muscle_mae": 0.0019988854293475295,
+     "body_pos_m": 0.0022515505128611565,
+     "pelvis_deg": 0.34966142510996506,
+     "pelvis_world_deg": 0.6324102834032831,
+     "chair_acc": 1.0
+    },
+    "by_phase": {
+     "Locomotion": {
+      "n": 45,
+      "root_m": 0.025334697783564418,
+      "yaw_deg": 0.4531878587864905,
+      "muscle_mae": 0.0018348178841964837,
+      "body_pos_m": 0.0016334132546647398,
+      "pelvis_deg": 0.2554387883577076,
+      "pelvis_world_deg": 0.49620699448396227,
+      "chair_acc": 1.0
+     },
+     "SittingIdle": {
+      "n": 21,
+      "root_m": 0.04593208057412571,
+      "yaw_deg": 0.5212130765238194,
+      "muscle_mae": 0.0016167262427558703,
+      "body_pos_m": 0.002469382005874637,
+      "pelvis_deg": 0.4793302065472155,
+      "pelvis_world_deg": 0.7502774944060139,
+      "chair_acc": 1.0
+     },
+     "StandingUp": {
+      "n": 25,
+      "root_m": 0.04711627317800628,
+      "yaw_deg": 0.6634882535225148,
+      "muscle_mae": 0.0026152207273564044,
+      "body_pos_m": 0.0031812191234833827,
+      "pelvis_deg": 0.4103403948567382,
+      "pelvis_world_deg": 0.7785677462157671,
+      "chair_acc": 1.0
+     }
+    },
+    "share_of_error": {
+     "muscle_mae": {
+      "Locomotion": 0.4539167237055076,
+      "SittingIdle": 0.1866493526479824,
+      "StandingUp": 0.35943392364650995
+     },
+     "pelvis_deg": {
+      "Locomotion": 0.36125198629785216,
+      "SittingIdle": 0.3163479157432656,
+      "StandingUp": 0.3224000979588822
+     },
+     "pelvis_world_deg": {
+      "Locomotion": 0.3880029968265109,
+      "SittingIdle": 0.27377948270510805,
+      "StandingUp": 0.33821752046838105
+     },
+     "root_m": {
+      "Locomotion": 0.34731053781839694,
+      "SittingIdle": 0.2938496186934758,
+      "StandingUp": 0.35883984348812725
+     }
+    }
+   },
+   "sit": {
+    "n": 10,
+    "occupancy_iou_mean": 1.0,
+    "occupancy_acc_mean": 1.0,
+    "onset_err": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "release_err": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pred_occupied_len": [
+     91,
+     71,
+     67,
+     65,
+     72,
+     99,
+     73,
+     50,
+     70,
+     70
+    ],
+    "events_with_mid_drop": 0,
+    "events_drop_before_stand": 0,
+    "late_onset_release_artifact_count": 0,
+    "first_drop_after_onset": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "first_drop_before_stand": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "first_drop_phase": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "pred_root_drift_52_to_drop_m": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "prob_min_in_gt_occupied": [
+     0.9988677501678467,
+     0.9987542629241943,
+     0.9988170862197876,
+     0.9983526468276978,
+     0.9982911944389343,
+     0.9990004897117615,
+     0.9986661672592163,
+     0.9995229244232178,
+     0.9993756413459778,
+     0.9995005130767822
+    ]
+   }
+  },
+  "p5cap_C_H128h16_full_s0": {
+   "longterm": {
+    "h1_30": {
+     "n": 900,
+     "all": {
+      "root_m": 0.0038116747941359863,
+      "yaw_deg": 0.1315337101195458,
+      "muscle_mae": 0.0016035612669477936,
+      "body_pos_m": 0.0009086629570919213,
+      "pelvis_deg": 0.15490022465402717,
+      "pelvis_world_deg": 0.24091372698289953
+     },
+     "horizon_mean": {
+      "root_m": 0.0038116747941359863,
+      "yaw_deg": 0.1315337101195458,
+      "muscle_mae": 0.0016035612669477936,
+      "body_pos_m": 0.0009086629570919213,
+      "pelvis_deg": 0.15490022465402714,
+      "pelvis_world_deg": 0.24091372698289953
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 900,
+       "root_m": 0.0038116747941359863,
+       "yaw_deg": 0.1315337101195458,
+       "muscle_mae": 0.0016035612669477936,
+       "body_pos_m": 0.0009086629570919213,
+       "pelvis_deg": 0.15490022465402717,
+       "pelvis_world_deg": 0.24091372698289953,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 532,
+       "root_m": 0.0028049843785895616,
+       "yaw_deg": 0.11306411743022428,
+       "muscle_mae": 0.001188090184784686,
+       "body_pos_m": 0.0007831849721572013,
+       "pelvis_deg": 0.1359876369782774,
+       "pelvis_world_deg": 0.20766371597255912,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 368,
+       "root_m": 0.005266998981828101,
+       "yaw_deg": 0.15823431694215184,
+       "muscle_mae": 0.002204187940074895,
+       "body_pos_m": 0.0010900604787910273,
+       "pelvis_deg": 0.18224124814179585,
+       "pelvis_world_deg": 0.2889816776826308,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 300,
+       "root_m": 0.004391710594388731,
+       "yaw_deg": 0.13075204004503363,
+       "muscle_mae": 0.0015543138601425285,
+       "body_pos_m": 0.0009109172790725586,
+       "pelvis_deg": 0.15498176810636843,
+       "pelvis_world_deg": 0.23929043581435386,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 300,
+       "root_m": 0.0036399549944914375,
+       "yaw_deg": 0.13252833151697152,
+       "muscle_mae": 0.0017435175446937944,
+       "body_pos_m": 0.0008983711091064524,
+       "pelvis_deg": 0.15222783076885085,
+       "pelvis_world_deg": 0.24039768070826747,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 150,
+       "root_m": 0.0035248042348269195,
+       "yaw_deg": 0.12284672007210003,
+       "muscle_mae": 0.0016031564140633072,
+       "body_pos_m": 0.0009295973241444037,
+       "pelvis_deg": 0.1573597672801431,
+       "pelvis_world_deg": 0.23886165784325555,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 150,
+       "root_m": 0.003281913352228663,
+       "yaw_deg": 0.13979479752116433,
+       "muscle_mae": 0.0014225483779508083,
+       "body_pos_m": 0.0009038036420491025,
+       "pelvis_deg": 0.15762238289358138,
+       "pelvis_world_deg": 0.24724447100889899,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 1.0
+      },
+      "pelvis_deg": {
+       "Locomotion": 1.0
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 1.0
+      },
+      "root_m": {
+       "Locomotion": 1.0
+      }
+     }
+    },
+    "h91_120": {
+     "n": 797,
+     "all": {
+      "root_m": 0.04766526100676357,
+      "yaw_deg": 0.42362563283633625,
+      "muscle_mae": 0.006295340419546737,
+      "body_pos_m": 0.006902393168985261,
+      "pelvis_deg": 1.3698377856437265,
+      "pelvis_world_deg": 1.5111826801558506
+     },
+     "horizon_mean": {
+      "root_m": 0.048239629652933824,
+      "yaw_deg": 0.42802829290588984,
+      "muscle_mae": 0.006339417805856493,
+      "body_pos_m": 0.007068412739512523,
+      "pelvis_deg": 1.3776888055947025,
+      "pelvis_world_deg": 1.518911424351795
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 497,
+       "root_m": 0.04138068634369902,
+       "yaw_deg": 0.44756919677013624,
+       "muscle_mae": 0.006330826515411537,
+       "body_pos_m": 0.004143117577044802,
+       "pelvis_deg": 0.6725144156165114,
+       "pelvis_world_deg": 0.8582695562012386,
+       "chair_wrong": 0.0
+      },
+      "SittingDown": {
+       "n": 162,
+       "root_m": 0.043299374398079994,
+       "yaw_deg": 0.28681299598140486,
+       "muscle_mae": 0.005640362893733828,
+       "body_pos_m": 0.007939724954094061,
+       "pelvis_deg": 3.2115816921877207,
+       "pelvis_world_deg": 3.2590522570467764,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle": {
+       "n": 132,
+       "root_m": 0.07397708827691586,
+       "yaw_deg": 0.5063957043879946,
+       "muscle_mae": 0.006809821182493709,
+       "body_pos_m": 0.015371650729845344,
+       "pelvis_deg": 1.745024575885558,
+       "pelvis_world_deg": 1.8372764021449264,
+       "chair_wrong": 0.0
+      },
+      "StandingUp": {
+       "n": 6,
+       "root_m": 0.10725626742171675,
+       "yaw_deg": 0.31330004126657035,
+       "muscle_mae": 0.009721725224194126,
+       "body_pos_m": 0.02113076349786057,
+       "pelvis_deg": 1.1502620742232614,
+       "pelvis_world_deg": 1.227612654581612,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 196,
+       "root_m": 0.04529601375613018,
+       "yaw_deg": 0.45160710145044497,
+       "muscle_mae": 0.005835258288673026,
+       "body_pos_m": 0.006661883371257342,
+       "pelvis_deg": 0.8869788655154088,
+       "pelvis_world_deg": 0.9506546391987627,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Run": {
+       "n": 36,
+       "root_m": 0.058639415897876086,
+       "yaw_deg": 0.25845173072526384,
+       "muscle_mae": 0.009222706878117536,
+       "body_pos_m": 0.005158559837197126,
+       "pelvis_deg": 0.9050072375731221,
+       "pelvis_world_deg": 1.0460024732184645,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 265,
+       "root_m": 0.03614023941242778,
+       "yaw_deg": 0.470274100393815,
+       "muscle_mae": 0.006304500777235433,
+       "body_pos_m": 0.0021422344939084205,
+       "pelvis_deg": 0.4823077221424663,
+       "pelvis_world_deg": 0.7644361174082768,
+       "chair_wrong": 0.0
+      },
+      "SittingDown:SittingDown": {
+       "n": 162,
+       "root_m": 0.043299374398079994,
+       "yaw_deg": 0.28681299598140486,
+       "muscle_mae": 0.005640362893733828,
+       "body_pos_m": 0.007939724954094061,
+       "pelvis_deg": 3.2115816921877207,
+       "pelvis_world_deg": 3.2590522570467764,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle:SittingIdle": {
+       "n": 132,
+       "root_m": 0.07397708827691586,
+       "yaw_deg": 0.5063957043879946,
+       "muscle_mae": 0.006809821182493709,
+       "body_pos_m": 0.015371650729845344,
+       "pelvis_deg": 1.745024575885558,
+       "pelvis_world_deg": 1.8372764021449264,
+       "chair_wrong": 0.0
+      },
+      "StandingUp:StandingUp": {
+       "n": 6,
+       "root_m": 0.10725626742171675,
+       "yaw_deg": 0.31330004126657035,
+       "muscle_mae": 0.009721725224194126,
+       "body_pos_m": 0.02113076349786057,
+       "pelvis_deg": 1.1502620742232614,
+       "pelvis_world_deg": 1.227612654581612,
+       "chair_wrong": 0.0
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 224,
+       "root_m": 0.05565804193229057,
+       "yaw_deg": 0.30859289691451547,
+       "muscle_mae": 0.00673194380723186,
+       "body_pos_m": 0.004936507486309915,
+       "pelvis_deg": 0.7825242026040735,
+       "pelvis_world_deg": 0.852694985149973,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 300,
+       "root_m": 0.05807670636524051,
+       "yaw_deg": 0.3839591285860077,
+       "muscle_mae": 0.006236551787397382,
+       "body_pos_m": 0.011473593066299956,
+       "pelvis_deg": 2.5250701686554797,
+       "pelvis_world_deg": 2.5928420888406585,
+       "chair_wrong": 0.0
+      },
+      "WalkLeftWalkStop": {
+       "n": 139,
+       "root_m": 0.027827235537250774,
+       "yaw_deg": 0.3784340525683993,
+       "muscle_mae": 0.008020530209858937,
+       "body_pos_m": 0.004134140728010551,
+       "pelvis_deg": 0.7256965330693009,
+       "pelvis_world_deg": 0.9362707696664635,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 134,
+       "root_m": 0.031573238659010947,
+       "yaw_deg": 0.751602601335065,
+       "muscle_mae": 0.003907549747531382,
+       "body_pos_m": 0.0028261656542117883,
+       "pelvis_deg": 0.4334509334437373,
+       "pelvis_world_deg": 0.7866765356327104,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 0.6271035517322175,
+       "SittingDown": 0.18211449777472818,
+       "SittingIdle": 0.17915630564725027,
+       "StandingUp": 0.011625644845803985
+      },
+      "pelvis_deg": {
+       "Locomotion": 0.3061473635392894,
+       "SittingDown": 0.4765478615514136,
+       "SittingIdle": 0.2109832684202671,
+       "StandingUp": 0.006321506489029928
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 0.35416432111292057,
+       "SittingDown": 0.438360132863192,
+       "SittingIdle": 0.20135997072067574,
+       "StandingUp": 0.006115575303211675
+      },
+      "root_m": {
+       "Locomotion": 0.541369496143467,
+       "SittingDown": 0.1846444844317955,
+       "SittingIdle": 0.2570460105819377,
+       "StandingUp": 0.016940008842799777
+      }
+     }
+    },
+    "h121_180": {
+     "n": 829,
+     "all": {
+      "root_m": 0.09448715755904254,
+      "yaw_deg": 0.9629823517644472,
+      "muscle_mae": 0.009865389868010749,
+      "body_pos_m": 0.01340381059917522,
+      "pelvis_deg": 2.1667649436834395,
+      "pelvis_world_deg": 2.491125773272982
+     },
+     "horizon_mean": {
+      "root_m": 0.10165833325298267,
+      "yaw_deg": 1.0754374296317437,
+      "muscle_mae": 0.01036756772758926,
+      "body_pos_m": 0.013908460161384445,
+      "pelvis_deg": 2.217078273614916,
+      "pelvis_world_deg": 2.6169746455787473
+     },
+     "by_phase": {
+      "Locomotion": {
+       "n": 283,
+       "root_m": 0.046344849936820254,
+       "yaw_deg": 0.9068749227106329,
+       "muscle_mae": 0.007022623562039383,
+       "body_pos_m": 0.0072417620262922216,
+       "pelvis_deg": 1.2164006630407111,
+       "pelvis_world_deg": 1.5566245208009253,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle": {
+       "n": 256,
+       "root_m": 0.11430403775854682,
+       "yaw_deg": 0.4925349849075286,
+       "muscle_mae": 0.009848831037802572,
+       "body_pos_m": 0.016255700834740348,
+       "pelvis_deg": 2.8542326987783477,
+       "pelvis_world_deg": 2.9392967235212804,
+       "chair_wrong": 0.0
+      },
+      "StandingUp": {
+       "n": 290,
+       "root_m": 0.12397388764875217,
+       "yaw_deg": 1.4330269322389324,
+       "muscle_mae": 0.012654155127056232,
+       "body_pos_m": 0.01689958937786907,
+       "pelvis_deg": 2.487321309606183,
+       "pelvis_world_deg": 3.00744332908687,
+       "chair_wrong": 0.010344827586206896
+      }
+     },
+     "by_phase_clip": {
+      "Locomotion:Idle": {
+       "n": 263,
+       "root_m": 0.04689805549679132,
+       "yaw_deg": 0.9287613157734378,
+       "muscle_mae": 0.007051603776523032,
+       "body_pos_m": 0.007589073402560334,
+       "pelvis_deg": 1.2645830217122178,
+       "pelvis_world_deg": 1.6222467965615996,
+       "chair_wrong": 0.0
+      },
+      "Locomotion:Walk": {
+       "n": 20,
+       "root_m": 0.03907019682320078,
+       "yaw_deg": 0.6190688539347464,
+       "muscle_mae": 0.006641533741579396,
+       "body_pos_m": 0.0026746174283665248,
+       "pelvis_deg": 0.5828026465104001,
+       "pelvis_world_deg": 0.6936915945480521,
+       "chair_wrong": 0.0
+      },
+      "SittingIdle:SittingIdle": {
+       "n": 256,
+       "root_m": 0.11430403775854682,
+       "yaw_deg": 0.4925349849075286,
+       "muscle_mae": 0.009848831037802572,
+       "body_pos_m": 0.016255700834740348,
+       "pelvis_deg": 2.8542326987783477,
+       "pelvis_world_deg": 2.9392967235212804,
+       "chair_wrong": 0.0
+      },
+      "StandingUp:StandingUp": {
+       "n": 290,
+       "root_m": 0.12397388764875217,
+       "yaw_deg": 1.4330269322389324,
+       "muscle_mae": 0.012654155127056232,
+       "body_pos_m": 0.01689958937786907,
+       "pelvis_deg": 2.487321309606183,
+       "pelvis_world_deg": 3.00744332908687,
+       "chair_wrong": 0.010344827586206896
+      }
+     },
+     "by_sequence": {
+      "IdleWalkRunStop": {
+       "n": 64,
+       "root_m": 0.06314726119607188,
+       "yaw_deg": 0.6844568778725583,
+       "muscle_mae": 0.007150117462177386,
+       "body_pos_m": 0.006751281249684393,
+       "pelvis_deg": 1.446990701984311,
+       "pelvis_world_deg": 1.412099256123994,
+       "chair_wrong": 0.0
+      },
+      "WalkApproachSitStand": {
+       "n": 600,
+       "root_m": 0.11505380946164143,
+       "yaw_deg": 1.061722738721624,
+       "muscle_mae": 0.011029440964858559,
+       "body_pos_m": 0.015535993269586846,
+       "pelvis_deg": 2.580970546940063,
+       "pelvis_world_deg": 2.972355174416554,
+       "chair_wrong": 0.005
+      },
+      "WalkLeftWalkStop": {
+       "n": 84,
+       "root_m": 0.03171406067967131,
+       "yaw_deg": 0.6286037858339005,
+       "muscle_mae": 0.007796800719439978,
+       "body_pos_m": 0.010318306366879514,
+       "pelvis_deg": 1.1332295809898776,
+       "pelvis_world_deg": 1.0895269827553031,
+       "chair_wrong": 0.0
+      },
+      "WalkRightWalkStop": {
+       "n": 81,
+       "root_m": 0.032002001553338245,
+       "yaw_deg": 0.7984045455044592,
+       "muscle_mae": 0.005533393131524266,
+       "body_pos_m": 0.0060659665452650465,
+       "pelvis_deg": 0.7391002520912108,
+       "pelvis_world_deg": 1.2325375611109697,
+       "chair_wrong": 0.0
+      }
+     },
+     "share_of_error": {
+      "muscle_mae": {
+       "Locomotion": 0.2430060250497133,
+       "SittingIdle": 0.3082874666855551,
+       "StandingUp": 0.44870650826473163
+      },
+      "pelvis_deg": {
+       "Locomotion": 0.19164467330427762,
+       "SittingIdle": 0.40678320288936687,
+       "StandingUp": 0.4015721238063555
+      },
+      "pelvis_world_deg": {
+       "Locomotion": 0.21331437224240735,
+       "SittingIdle": 0.3643621116239158,
+       "StandingUp": 0.4223235161336768
+      },
+      "root_m": {
+       "Locomotion": 0.16744053418435553,
+       "SittingIdle": 0.3735719181791517,
+       "StandingUp": 0.4589875476364928
+      }
+     }
+    }
+   },
+   "accuracy_h120": {
+    "n": 91,
+    "all": {
+     "root_m": 0.08274430941145734,
+     "yaw_deg": 1.1313215504193306,
+     "muscle_mae": 0.007951012205321887,
+     "body_pos_m": 0.010161514689662924,
+     "pelvis_deg": 1.6003952556569299,
+     "pelvis_world_deg": 2.1603553083065052,
+     "chair_acc": 1.0
+    },
+    "by_phase": {
+     "Locomotion": {
+      "n": 45,
+      "root_m": 0.051541105975523006,
+      "yaw_deg": 1.2223370997538892,
+      "muscle_mae": 0.005087913137847181,
+      "body_pos_m": 0.004565162774743845,
+      "pelvis_deg": 0.861689279502601,
+      "pelvis_world_deg": 1.633997572610036,
+      "chair_acc": 1.0
+     },
+     "SittingIdle": {
+      "n": 21,
+      "root_m": 0.10077296795923076,
+      "yaw_deg": 0.5195899358905921,
+      "muscle_mae": 0.008892030871257402,
+      "body_pos_m": 0.015077984795252417,
+      "pelvis_deg": 2.2384969047598156,
+      "pelvis_world_deg": 2.2753813190605685,
+      "chair_acc": 1.0
+     },
+     "StandingUp": {
+      "n": 25,
+      "root_m": 0.1237660024160095,
+      "yaw_deg": 1.4813481178212649,
+      "muscle_mae": 0.012314134847390516,
+      "body_pos_m": 0.0161051132478221,
+      "pelvis_deg": 2.394060627488298,
+      "pelvis_world_deg": 3.0111773835267366,
+      "chair_acc": 1.0
+     }
+    },
+    "share_of_error": {
+     "muscle_mae": {
+      "Locomotion": 0.3164378241738928,
+      "SittingIdle": 0.2580812443933673,
+      "StandingUp": 0.4254809314327398
+     },
+     "pelvis_deg": {
+      "Locomotion": 0.26625302828432057,
+      "SittingIdle": 0.32278039250915086,
+      "StandingUp": 0.41096657920652857
+     },
+     "pelvis_world_deg": {
+      "Locomotion": 0.3740221687411726,
+      "SittingIdle": 0.2430563133237095,
+      "StandingUp": 0.3829215179351179
+     },
+     "root_m": {
+      "Locomotion": 0.30802553407082944,
+      "SittingIdle": 0.28105014669521106,
+      "StandingUp": 0.4109243192339595
+     }
+    }
+   },
+   "sit": {
+    "n": 10,
+    "occupancy_iou_mean": 0.9947942097026603,
+    "occupancy_acc_mean": 0.9975929687329668,
+    "onset_err": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "release_err": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "pred_occupied_len": [
+     91,
+     72,
+     67,
+     65,
+     72,
+     100,
+     73,
+     50,
+     71,
+     71
+    ],
+    "events_with_mid_drop": 0,
+    "events_drop_before_stand": 0,
+    "late_onset_release_artifact_count": 0,
+    "first_drop_after_onset": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "first_drop_before_stand": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "first_drop_phase": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "pred_root_drift_52_to_drop_m": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "prob_min_in_gt_occupied": [
+     0.9994609951972961,
+     0.9974853992462158,
+     0.9972617626190186,
+     0.9978172779083252,
+     0.9958504438400269,
+     0.9990763664245605,
+     0.9984217882156372,
+     0.9997504353523254,
+     0.9991000890731812,
+     0.9993711113929749
+    ]
+   }
+  }
+ }
+}

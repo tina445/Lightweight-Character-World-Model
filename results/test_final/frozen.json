@@ -1,0 +1,760 @@
+{
+ "format": "lcwm-test-frozen-1",
+ "task": "P5-M10 (lead handoff msg_91e8c9ba3cf8, user approval e558)",
+ "created_at": "2026-12-18T12:20:53+09:00",
+ "created_by": "lcwm-model-dev",
+ "status": "inputs frozen; test NOT evaluated (no model inference, no metrics). Independent review: lead delegates separately. Test evaluation needs its own approval.",
+ "approval_scope": {
+  "approved": [
+   "focusnorm Teacher reference -> p2_cmu_v1 train (own normalization kept)",
+   "test 30-episode input preparation, list identity checks, hash freeze, independent review",
+   "raw 72xx 30 files: sha256 only"
+  ],
+  "not_done": [
+   "raw content parsing / sit diagnosis (after evaluation approval)",
+   "model inference, metrics, baselines",
+   "export, retraining, code changes, git, Unity"
+  ]
+ },
+ "config_change": {
+  "file": "python/configs/eval_p5_test_focusnorm.json",
+  "sha256_before": "29a84f514a0c38d73e2014f457a164bf858c50c315c5b427688d8622810d7260",
+  "sha256_after": "3f854c8c0f026d42d46c3d03b38d61179605a544404f32ef043c0399aa19b42d",
+  "changed_keys": [
+   "_note",
+   "splits"
+  ],
+  "splits.train": [
+   "data/processed/p5_focus_v1/train.npz",
+   "data/processed/p2_cmu_v1/train.npz"
+  ],
+  "normalization_kept": "data/normalization/p5_focus_v1.json",
+  "orig_copy": "results/test_final/logs/M10_20261218_freeze/orig_config/eval_p5_test_focusnorm.json",
+  "note": "The '_note' sentence about the train reference was updated. Both test configs still say manifests are 'NOT created yet'; that sentence is stale since P5-M10 and was left unchanged (eval_p5_test_p2norm.json was not to be edited)."
+ },
+ "files_35": {
+  "source": [
+   "docs/agents/briefs/P5/verifier_P5-V5.md (25)",
+   "docs/agents/briefs/P5/model-dev_P5-M9.md (10)"
+  ],
+  "n_match_brief_before_change": 35,
+  "changed_in_M10": [
+   "python/configs/eval_p5_test_focusnorm.json"
+  ],
+  "files": {
+   "python/configs/eval_p5_test_focusnorm.json": {
+    "sha256_before_change": "29a84f514a0c38d73e2014f457a164bf858c50c315c5b427688d8622810d7260",
+    "sha256_frozen": "3f854c8c0f026d42d46c3d03b38d61179605a544404f32ef043c0399aa19b42d",
+    "changed_in_M10": true,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/configs/eval_p5_test_focusnorm_accuracy.json": {
+    "sha256_before_change": "441402376109b827ec5a05e1e430f5afd09a06a30e58a2c4d3db0550a6e39cd0",
+    "sha256_frozen": "441402376109b827ec5a05e1e430f5afd09a06a30e58a2c4d3db0550a6e39cd0",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/configs/eval_p5_test_p2norm.json": {
+    "sha256_before_change": "f50e01e89ea1889f43abba184745ef128fdde10fb6437cedcdca1b1165ae69da",
+    "sha256_frozen": "f50e01e89ea1889f43abba184745ef128fdde10fb6437cedcdca1b1165ae69da",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "data/metadata/p2_cmu_v1_test_layouts.json": {
+    "sha256_before_change": "9d40a3947b6ee0b95292c45d5a53f0f9d540b36703f24a2985a34240531b943c",
+    "sha256_frozen": "9d40a3947b6ee0b95292c45d5a53f0f9d540b36703f24a2985a34240531b943c",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/tools/p5_test_layouts.py": {
+    "sha256_before_change": "557a23288b76c9ec1af88ad3e0dfd227d959c7daa8a014973ef13dcda8442531",
+    "sha256_frozen": "557a23288b76c9ec1af88ad3e0dfd227d959c7daa8a014973ef13dcda8442531",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/tools/p5_idle_probe.py": {
+    "sha256_before_change": "dcbba186985811522e25282f1561170881ad404aa0f131f3180eb51fa2e8e047",
+    "sha256_frozen": "dcbba186985811522e25282f1561170881ad404aa0f131f3180eb51fa2e8e047",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/evaluate.py": {
+    "sha256_before_change": "f5d7d81f1fb2ba2e97b88a63e60d8b6f4070786e20341ef013e429cf82f2943d",
+    "sha256_frozen": "f5d7d81f1fb2ba2e97b88a63e60d8b6f4070786e20341ef013e429cf82f2943d",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/evaluate_p5.py": {
+    "sha256_before_change": "cce215932c2d6a6767f59537a572de6b0e52f2bd3fa25d2bbef949e17254b3aa",
+    "sha256_frozen": "cce215932c2d6a6767f59537a572de6b0e52f2bd3fa25d2bbef949e17254b3aa",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/evaluate_p5cap_tests.py": {
+    "sha256_before_change": "e1f2c166a431ece01f83b260d326d0a2802de6a2a049430a58c9b113b1e207e6",
+    "sha256_frozen": "e1f2c166a431ece01f83b260d326d0a2802de6a2a049430a58c9b113b1e207e6",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/evaluate_p5_adapters.py": {
+    "sha256_before_change": "8cf443c0a7bec3d6fe231207b082e53bf52b0a4a809888a0b16c6216c1e479c3",
+    "sha256_frozen": "8cf443c0a7bec3d6fe231207b082e53bf52b0a4a809888a0b16c6216c1e479c3",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/evaluate_p5_tests.py": {
+    "sha256_before_change": "2d5e7129d039bc6c5edec1ac047fa19177405a0bef0a8c41453ff66fa8fa903e",
+    "sha256_frozen": "2d5e7129d039bc6c5edec1ac047fa19177405a0bef0a8c41453ff66fa8fa903e",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/model_p5.py": {
+    "sha256_before_change": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+    "sha256_frozen": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/model_p5_focus.py": {
+    "sha256_before_change": "ce921969460b78c045969d9282d13831f9775fb0642110be9fe5bd8b585ad806",
+    "sha256_frozen": "ce921969460b78c045969d9282d13831f9775fb0642110be9fe5bd8b585ad806",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/p5_focus_runtime.py": {
+    "sha256_before_change": "d3a9f2b5aff09423eb8d9869f1c92dd371492c45aeb6c4103f4c1d38a864b921",
+    "sha256_frozen": "d3a9f2b5aff09423eb8d9869f1c92dd371492c45aeb6c4103f4c1d38a864b921",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/rollout_p5.py": {
+    "sha256_before_change": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+    "sha256_frozen": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/p5_long_analysis.py": {
+    "sha256_before_change": "7bf2eec4266beae395bf92cee83888b1782f80b15e387aed3743b917a5c7ede2",
+    "sha256_frozen": "7bf2eec4266beae395bf92cee83888b1782f80b15e387aed3743b917a5c7ede2",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "results/p5focus/p5t3_selection.json": {
+    "sha256_before_change": "418a0440e296228fc0b4870a54c07aeff2d155114114beb4bf0452341b1389a7",
+    "sha256_frozen": "418a0440e296228fc0b4870a54c07aeff2d155114114beb4bf0452341b1389a7",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "results/p5focus/eval_frozen.json": {
+    "sha256_before_change": "f1db6e5c726c7d0e2cf8538e45b4ccd16672cde7c7cdf3e35c7408c95faba45e",
+    "sha256_frozen": "f1db6e5c726c7d0e2cf8538e45b4ccd16672cde7c7cdf3e35c7408c95faba45e",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "docs/agents/briefs/P5/lead_P5-test-protocol.md": {
+    "sha256_before_change": "35c362b7747039cd8f4ee03413d1d52d86f54ce2de17ab9ea33c1c132a29e267",
+    "sha256_frozen": "35c362b7747039cd8f4ee03413d1d52d86f54ce2de17ab9ea33c1c132a29e267",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "checkpoints/p5cap_C_H128h16_full_s0/best.pt": {
+    "sha256_before_change": "2dd49b676488a11d4fcce752ac24c96ef6294139cefaf6f126a69de4e9d8e9e8",
+    "sha256_frozen": "2dd49b676488a11d4fcce752ac24c96ef6294139cefaf6f126a69de4e9d8e9e8",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "checkpoints/p5focus_C_H128h16e21_full_s0/best.pt": {
+    "sha256_before_change": "f3d2b05533bc7964aaa6dd66330846e94d9756d806cae979b4fce5948c9b6faf",
+    "sha256_frozen": "f3d2b05533bc7964aaa6dd66330846e94d9756d806cae979b4fce5948c9b6faf",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "checkpoints/p5focus_C_H128h16e5_full_s0/best.pt": {
+    "sha256_before_change": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+    "sha256_frozen": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "checkpoints/p5t1_A_full_s0/best.pt": {
+    "sha256_before_change": "72aade65892a1eef34f6534ade42e4af49b425c925947954ae3fec865f703cb9",
+    "sha256_frozen": "72aade65892a1eef34f6534ade42e4af49b425c925947954ae3fec865f703cb9",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "checkpoints/p5t1_B_full_s0/best.pt": {
+    "sha256_before_change": "07a133b9d6516832dee20b51a8fa863cf94b177a1aedbe0245285cff7fcab559",
+    "sha256_frozen": "07a133b9d6516832dee20b51a8fa863cf94b177a1aedbe0245285cff7fcab559",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "checkpoints/p5t1_C_full_s0/best.pt": {
+    "sha256_before_change": "1e58850ce3454e186a55856474e63f12dd2666759bf741e4bb7b7507189cd744",
+    "sha256_frozen": "1e58850ce3454e186a55856474e63f12dd2666759bf741e4bb7b7507189cd744",
+    "changed_in_M10": false,
+    "listed_in": "verifier_P5-V5.md"
+   },
+   "python/configs/eval_p2_cmu_v1.json": {
+    "sha256_before_change": "0daa27c8a496f10cc030948a6f9ea25419fb825a284efe1ba291a494d2ab342d",
+    "sha256_frozen": "0daa27c8a496f10cc030948a6f9ea25419fb825a284efe1ba291a494d2ab342d",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "python/dataset.py": {
+    "sha256_before_change": "9d7b8056f7439b4f32f0a74a0ffc9f14667ab8474f0cd0b6aa9c575f79cee280",
+    "sha256_frozen": "9d7b8056f7439b4f32f0a74a0ffc9f14667ab8474f0cd0b6aa9c575f79cee280",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "python/evaluate_efficiency.py": {
+    "sha256_before_change": "013e05dccdea36c9925441190abfefa7a235c3432866eb8f5620b0ea70e50efe",
+    "sha256_frozen": "013e05dccdea36c9925441190abfefa7a235c3432866eb8f5620b0ea70e50efe",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "python/preprocess.py": {
+    "sha256_before_change": "84dc9a2ed55931b3fa5f50170ad34707ebfbbb6f498f7d7f9f5425d5df0f188e",
+    "sha256_frozen": "84dc9a2ed55931b3fa5f50170ad34707ebfbbb6f498f7d7f9f5425d5df0f188e",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "data/normalization/p2_cmu_v1.json": {
+    "sha256_before_change": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "sha256_frozen": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "data/metadata/p2_cmu_v1_preprocess.json": {
+    "sha256_before_change": "dc6b6510798950c43c284e04f38d84db390c50f2aaf5ecbc25fdd0c7ffb3167a",
+    "sha256_frozen": "dc6b6510798950c43c284e04f38d84db390c50f2aaf5ecbc25fdd0c7ffb3167a",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "data/processed/p2_cmu_v1/train.npz": {
+    "sha256_before_change": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+    "sha256_frozen": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "data/normalization/p5_focus_v1.json": {
+    "sha256_before_change": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "sha256_frozen": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "data/metadata/p5_focus_v1_preprocess.json": {
+    "sha256_before_change": "3981f26ee26802d65038b6a7c5e8723bc2678315a4a99a1b6a55ba9637eed0ca",
+    "sha256_frozen": "3981f26ee26802d65038b6a7c5e8723bc2678315a4a99a1b6a55ba9637eed0ca",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   },
+   "data/processed/p5_focus_v1/train.npz": {
+    "sha256_before_change": "91de8fd7c41238ee164788182e1d79a1c0f12fe6f6f89f49533cdd2096561900",
+    "sha256_frozen": "91de8fd7c41238ee164788182e1d79a1c0f12fe6f6f89f49533cdd2096561900",
+    "changed_in_M10": false,
+    "listed_in": "model-dev_P5-M9.md"
+   }
+  }
+ },
+ "test_data": {
+  "npz": {
+   "path": "data/processed/p2_cmu_v1/test.npz",
+   "sha256": "ce7cbfdde44522c3a39889196890c59e0aa11f2a2f83d5df8495e85ccf59e1f4",
+   "n_episodes": 30,
+   "episode_ids": "p2_cmu_v1_7200 .. p2_cmu_v1_7229 (in order, seeds 7200-7229)",
+   "has_layout_ids": false
+  },
+  "no_overlap_with": {
+   "data/processed/p2_cmu_v1/train.npz": {
+    "sha256": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+    "n_ids": 240,
+    "overlap": []
+   },
+   "data/processed/p2_cmu_v1/val.npz": {
+    "sha256": "bfe9a17ea5c37a3c29e36dde98d7533336813f41a2611ea263f72561700a75e8",
+    "n_ids": 30,
+    "overlap": []
+   },
+   "data/processed/p5_focus_v1/train.npz": {
+    "sha256": "91de8fd7c41238ee164788182e1d79a1c0f12fe6f6f89f49533cdd2096561900",
+    "n_ids": 554,
+    "overlap": []
+   },
+   "data/processed/p5_focus_v1/val.npz": {
+    "sha256": "2c3f20ef59796f19904ae5a570adc8b5ac4935c928cd7a8a8844a283d62b4261",
+    "n_ids": 67,
+    "overlap": []
+   }
+  },
+  "raw_72xx": {
+   "n": 30,
+   "parsed": false,
+   "sha256": {
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7200.json": "7d4be939c1349534c9c5cf93754494d9f58b98b06eb42402230fdc8d5cdfeb55",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7201.json": "c0e4aa2866c750ba3e8716b9ceeb519dff1877f555389fba67e9655472847e35",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7202.json": "acab8dae0ab719b356a60b2dc4e93d2afebff4376b60a6e64cef08771d29c06c",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7203.json": "d75c83896b9ed5d1e7091126d29f5fc868a54f6afa1345601ad6ffa6a5fae2bd",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7204.json": "6c600907584d7b3aa34d6dbf8e76cd23dd11dedbf3d5afe070cee2531b8d480a",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7205.json": "91e0ef3279fb73b44e7709cf9044c4a7330c0cfeb7baacf02de9bf9b99b4400f",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7206.json": "72eeb17fb8a47448b17d7b8ebe09b5596e441040fbb3b03c23fee2d8ac42bf5c",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7207.json": "bc3c82fdcb10e6bc220d7cd4e0a30aa3bb6eb0b15cc3abd8c6a5e36ce2ac0d03",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7208.json": "6562bdbf584da9af90726eb5a2ba080b587741f703c4c925570ec3d22d2a7973",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7209.json": "44964d877a34758d886983c2af1527e4889cc45c85b855d6006b8698820c7034",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7210.json": "bb31b951a6dd38f7dabf59263510afec41339d5bd910f8571fd14e72e50d789c",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7211.json": "3c12f0e17307a34d43dffbcec1136e7d49e49be842279d65d56ce55a4b0ac712",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7212.json": "008fdb98f82d91cc93ee51d876af10a4bc018dbfaae7b89e2efa920efdd92a21",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7213.json": "3de6b4a09d452177f1469b8b13d662432dd64c2c401a89dd9e9789e13c93fab1",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7214.json": "cd88ca781bc27fa338a5509a3733164a9f978001148695982fd424b07bbf2b6f",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7215.json": "62e651409dc4c3ac3f7b20ad444d6e4695f379bb9a16189062067a1567af5aa8",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7216.json": "9e3587cc607658e051d170c9c22dbb4974c088e453158e723b32a051acf77be7",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7217.json": "27ffed8c5c13265a84d900f788007f5124ae5d29b5e95a53d6bc8d6757f811b2",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7218.json": "cb58507f50103a4df23f3e9fd8148405b9264766da13d04a15a00ee648ab014d",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7219.json": "e640155f8cb200152e16be477677276aa75b82753d1a32307c949e2d7ff49909",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7220.json": "027a568174c7cfddb527b7dddea4f293360a993fa23ae2a440be278ef2dc8642",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7221.json": "dace1a8d7c25a303ab2a37b7cb8f1cea518c2987cd9bf40adfeba20ccacf1dca",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7222.json": "de44eb9b6ee5d2725cc3de07e56959e07772d467130786ac0eb40fde4c9711c7",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7223.json": "cedf88b69e82add80b690d4a7750f71bd8e353f57ff647f7b4412867ebabe85b",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7224.json": "69ed5af5169d5c5c30d898ff55851fb8b295668ed17cbde52b806605cc324844",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7225.json": "c8257f930a61198e470b2c3d95442fb6085c16dd74356f09d02cdab8f280b9e1",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7226.json": "720305f555ba80c2776bda7555816daee00a238d53adfe8236bed45870761405",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7227.json": "44b139a940d5065dedd097d1babcdd59db57467f91dbd321613fb90fc9dd56c9",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7228.json": "2a97242ec34afc3824f60a38c6bbfc17735487cff17d3f8f4d77095a5b0ffbd8",
+    "data/raw/p2_cmu_v1/p2_cmu_v1_7229.json": "8edd7fc72252f2933048494e6fb5fb69967437a310bbbab755dceba3b51be65e"
+   }
+  },
+  "scene_manifest": {
+   "path": "results/roundtrip/p2_cmu_v1/manifest.json",
+   "sha256": "01d3d737aa7f0698230ef11a33aae372947b0d99edd8af1e5500095da01685cd",
+   "note": "layouts input (P5-M8); not reread here"
+  },
+  "usage_history": "lead_P5-test-protocol section 3: used once in P3-T1 and for P4-X1/U1 visualisations; report as is."
+ },
+ "manifests": {
+  "p2norm_accuracy_windows": {
+   "path": "results/eval_windows/p2_cmu_v1_test.json",
+   "sha256": "863a68d17264307e816083799f98fd67346d07c28a7098421da619436e6a77cd",
+   "n_windows": 326,
+   "created": "P3-E1 2026-12-17 (existing, verified, not regenerated)",
+   "config": "python/configs/eval_p2_cmu_v1.json",
+   "protocol": "p3e1-v1"
+  },
+  "focusnorm_accuracy_windows": {
+   "path": "results/eval_windows/p2_cmu_v1_focusnorm_test.json",
+   "sha256": "c35a7af177a50c6ea61584eccd9a13e6f848c961172b49eea0402c2ecc385e56",
+   "n_windows": 326,
+   "created": "P5-M10",
+   "config": "python/configs/eval_p5_test_focusnorm_accuracy.json",
+   "protocol": "p3e1-v1"
+  },
+  "p2norm_reactivity_probes": {
+   "path": "results/eval_windows/p5_reactivity_test_p2norm.json",
+   "sha256": "a5373b88b2e76a12cca56c23623b296f7007bf875e3feafedb16f58e755a4ccf",
+   "n_probes": 106,
+   "created": "P5-M10",
+   "config": "python/configs/eval_p5_test_p2norm.json",
+   "protocol": "p5e1-v1"
+  },
+  "focusnorm_reactivity_probes": {
+   "path": "results/eval_windows/p5_reactivity_test_focusnorm.json",
+   "sha256": "0966816300d0d5066bd28c6738ef5f8ff340a0a9c2ec471b90671ca9631414e1",
+   "n_probes": 106,
+   "created": "P5-M10",
+   "config": "python/configs/eval_p5_test_focusnorm.json",
+   "protocol": "p5e1-v1"
+  }
+ },
+ "equivalence": {
+  "evidence": "results/test_final/logs/M10_20261218_freeze/03_equivalence.json",
+  "windows": {
+   "array_and_order_equal": true,
+   "differing_keys": [
+    "dataset",
+    "normalization_sha256"
+   ],
+   "values": {
+    "dataset": [
+     "p2_cmu_v1",
+     "p2_cmu_v1_focusnorm"
+    ],
+    "normalization_sha256": [
+     "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+     "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438"
+    ]
+   }
+  },
+  "probes": {
+   "array_and_order_equal": true,
+   "train_reference_equal": true,
+   "common_train_reference_npz": "data/processed/p2_cmu_v1/train.npz",
+   "differing_keys": [
+    "config",
+    "created_at",
+    "dataset",
+    "normalization_sha256"
+   ],
+   "values": {
+    "config": [
+     "python/configs/eval_p5_test_p2norm.json",
+     "python/configs/eval_p5_test_focusnorm.json"
+    ],
+    "dataset": [
+     "p2_cmu_v1",
+     "p5_focus_v1"
+    ],
+    "normalization_sha256": [
+     "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+     "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438"
+    ],
+    "created_at": [
+     "2026-12-18T12:19:21+09:00",
+     "2026-12-18T12:19:25+09:00"
+    ]
+   }
+  },
+  "official_loaders": {
+   "p2_windows": "ok",
+   "focus_windows": "ok",
+   "p2_probes": "ok",
+   "focus_probes": "ok"
+  },
+  "rule_comparison": {
+   "p5e1": [
+    "_note",
+    "accuracy_config",
+    "dataset",
+    "layout_link",
+    "layouts",
+    "layouts_sha256",
+    "normalization",
+    "outputs",
+    "preprocess_metadata"
+   ],
+   "p3e1_accuracy": [
+    "_note",
+    "dataset",
+    "normalization",
+    "outputs",
+    "preprocess_metadata",
+    "splits"
+   ]
+  },
+  "muscle_note": "constant_channels differ by 'muscles.Right Shoulder Front-Back' (constant in p2 only): compare groups on the common 95-channel muscle_mae, not muscle_mae_active / muscle_oor_frac."
+ },
+ "layouts": {
+  "test": {
+   "path": "data/metadata/p2_cmu_v1_test_layouts.json",
+   "sha256": "9d40a3947b6ee0b95292c45d5a53f0f9d540b36703f24a2985a34240531b943c",
+   "n": 30,
+   "link": "layout_id = episode_id",
+   "used_by": "p5focus_C_H128h16e21_full_s0 (FocusC, 21-ch env) only"
+  },
+  "train_unchanged": {
+   "path": "data/metadata/p5_focus_v1_layouts.json",
+   "sha256": "5dfdc79731a57108d1fdec5c3566e4140d2cdef1c8bce29a0908ec7ab8783919"
+  },
+  "check_mode": "python/tools/p5_test_layouts.py --check -> identical (logs/s01b_layouts_check.log)"
+ },
+ "selection": {
+  "source": "results/p5focus/p5t3_selection.json",
+  "source_sha256": "418a0440e296228fc0b4870a54c07aeff2d155114114beb4bf0452341b1389a7",
+  "protocol": "docs/agents/briefs/P5/lead_P5-test-protocol.md section 2 (v2, fixed 2026-12-18 02:55)",
+  "decided_at": "2026-12-18T08:25:22+09:00",
+  "split": "val (test not accessed)",
+  "selected": "p5focus_C_H128h16e5_full_s0",
+  "reason": "both pass, smaller h60_root_m",
+  "h60_root_m": {
+   "e5": 0.0141587,
+   "e21": 0.0170582
+  },
+  "tie_ratio": 0.20478575010417618,
+  "tie_threshold": 0.05,
+  "params_total": {
+   "e5": 130676,
+   "e21": 136820
+  },
+  "conditions": {
+   "e5": {
+    "1_idle_spont_onsets": {
+     "value": 0,
+     "rule": "== 0",
+     "pass": true,
+     "source": "results/p5focus/idle_probe/e5/p5focus_C_H128h16e5_full_s0.json idle_900[*].spontaneous_onset_count"
+    },
+    "2_stand_release": {
+     "value": "9/9",
+     "rule": "== n_stand (9/9)",
+     "pass": true,
+     "source": "results/p5focus/idle_probe/e5/p5focus_C_H128h16e5_full_s0.json sit_controls[*].controls.<early_stand_53|normal_stand_62|recorded_stand_<off>>.release_delay_after_stand"
+    },
+    "3_p2val_sit": {
+     "drop_before_stand": 0,
+     "mid_drop": 0,
+     "n": 10,
+     "rule": "drop_before_stand == 0 and mid_drop <= 1",
+     "pass": true,
+     "source": "results/p5focus/long_analysis_p2val/summary.json runs.<id>.sit.events_drop_before_stand / events_with_mid_drop"
+    },
+    "4_reactivity": {
+     "walk_dir_agree_rel_1s": "1",
+     "walk_speed_order_1s": "1",
+     "rule": "both == 1",
+     "pass": true,
+     "source": "results/p5focus/p5focus_val_summary.csv"
+    },
+    "all_pass": true
+   },
+   "e21": {
+    "1_idle_spont_onsets": {
+     "value": 0,
+     "rule": "== 0",
+     "pass": true,
+     "source": "results/p5focus/idle_probe/e21/p5focus_C_H128h16e21_full_s0.json idle_900[*].spontaneous_onset_count"
+    },
+    "2_stand_release": {
+     "value": "9/9",
+     "rule": "== n_stand (9/9)",
+     "pass": true,
+     "source": "results/p5focus/idle_probe/e21/p5focus_C_H128h16e21_full_s0.json sit_controls[*].controls.<early_stand_53|normal_stand_62|recorded_stand_<off>>.release_delay_after_stand"
+    },
+    "3_p2val_sit": {
+     "drop_before_stand": 0,
+     "mid_drop": 0,
+     "n": 10,
+     "rule": "drop_before_stand == 0 and mid_drop <= 1",
+     "pass": true,
+     "source": "results/p5focus/long_analysis_p2val/summary.json runs.<id>.sit.events_drop_before_stand / events_with_mid_drop"
+    },
+    "4_reactivity": {
+     "walk_dir_agree_rel_1s": "1",
+     "walk_speed_order_1s": "1",
+     "rule": "both == 1",
+     "pass": true,
+     "source": "results/p5focus/p5focus_val_summary.csv"
+    },
+    "all_pass": true
+   }
+  },
+  "evidence_outputs_sha256": {
+   "results/eval_windows/p5_focus_v1_val.json": "5ddeeb8664cb563e5500a9cfb10af5c021f27229df08ec1dc39af912e11484b4",
+   "results/eval_windows/p5focus_reactivity_val.json": "a7816f48d95a8a12e9dcae330517aaacf166821e956dddfa50d958e6ead24af2",
+   "results/p5focus/runs/p5focus_C_H128h16e5_full_s0.json": "07edc4192d14ca0d00abc44cf15ccae2b5659bcf5b775e611ca05af8b7657238",
+   "results/p5focus/runs/p5focus_C_H128h16e21_full_s0.json": "ae3c42fafa691e4d66da987620c1fa879bc3118e5d7f9d5572a526fb4d32a1e8",
+   "results/p5focus/eval/p5focus_C_H128h16e5_full_s0_val.json": "e33d0f6c1904f8407c9f179c5cce05d59597c5018e9cef51d866b9efe30ac90d",
+   "results/p5focus/eval/p5focus_C_H128h16e21_full_s0_val.json": "505b30239da87c17b067e08bd0f1f1ef81f19e0e8f58eb4a7b3101eb113cb0a3",
+   "results/p5focus/metrics_p5focus.csv": "b245667a44c4fe5899891710532e1a1311c70a495df31bda706c6b7c206e4d6c",
+   "results/p5focus/p5focus_val_summary.csv": "378c4d29c8d371462756761c4069a68dbe954935aa1fd3c72f79224d16c16f8f",
+   "results/p5focus/p5focus_val_table.md": "dc24a60be3469d436f3bb6d4bbe51ea3898c23e8667ed26fdc34766350b5f0cf",
+   "results/p5focus/long_analysis_p2val/summary.json": "360dfeed09ae9933de4637f76738c31d667d3f151e7eac09b67dfb6c4071e5b3",
+   "results/p5focus/long_analysis/summary.json": "6b723247a1e3bbdd1e8928804b5b388ceee2c88cf59aedabb576862ff4e19c66",
+   "results/p5focus/idle_probe/e5/p5focus_C_H128h16e5_full_s0.json": "9e871fb7e6e53484785b3c4472d18510e8e04fdf221cb2dc780430c07aacacbb",
+   "results/p5focus/idle_probe/e21/p5focus_C_H128h16e21_full_s0.json": "7e9633527064fbae557cc57d5105910de380ae32e5006450025895584dcb1ef9",
+   "results/p5focus/idle_probe/e5/fixed_probes.json": "28732f7b8f632e8b9cfcc5204c8087e9249ea21b7f78ed5eefd2c5c67f37088f",
+   "results/p5focus/idle_probe/e21/fixed_probes.json": "28732f7b8f632e8b9cfcc5204c8087e9249ea21b7f78ed5eefd2c5c67f37088f",
+   "results/p5focus/idle_probe_absout/e5/p5focus_C_H128h16e5_full_s0.json": "57c2a9f5a080e4b419296dbcad83f20cdb798d2034cbbcd85ec99081ffd784c0",
+   "results/p5focus/idle_probe_absout/e21/p5focus_C_H128h16e21_full_s0.json": "dd86963c55712d92fc06ceaa33ea93d8501bad6176f5e46520b10f4d0a823ca8",
+   "results/p5focus/sit_drift/sit_drift_report.json": "c1f763c012bee09e1368cb54bc26f0b9b481080a1a527b06d788e78cce85052f",
+   "results/p5focus/eval_frozen.json": "f1db6e5c726c7d0e2cf8538e45b4ccd16672cde7c7cdf3e35c7408c95faba45e",
+   "results/p5focus/eval_logs/steps.tsv": "8ad140243684b9a098db76c418d85eb0948b27bb1243fb13a5b86531e7ae3790",
+   "results/p5focus/eval_logs/run_t3_eval.ps1": "e2880c2ae63dfa5dd567416ec4b641183b64e1b4282f9581aa408302900bc815"
+  }
+ },
+ "model_map": {
+  "evidence": "results/test_final/logs/M10_20261218_freeze/01_checks.json",
+  "models": [
+   {
+    "model": "p5focus_C_H128h16e5_full_s0",
+    "config": "python/configs/eval_p5_test_focusnorm.json",
+    "best_pt_sha256": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+    "model_class": "LatentDeltaModel",
+    "kind": "C",
+    "env_dim": 5,
+    "ckpt_dataset": "p5_focus_v1",
+    "ckpt_norm_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "config_normalization": "data/normalization/p5_focus_v1.json",
+    "config_normalization_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "accuracy_config": "python/configs/eval_p5_test_focusnorm_accuracy.json",
+    "accuracy_normalization_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "state_names_equal_norm": true,
+    "uses_test_layouts": false,
+    "match": true
+   },
+   {
+    "model": "p5focus_C_H128h16e21_full_s0",
+    "config": "python/configs/eval_p5_test_focusnorm.json",
+    "best_pt_sha256": "f3d2b05533bc7964aaa6dd66330846e94d9756d806cae979b4fce5948c9b6faf",
+    "model_class": "FocusC",
+    "kind": "C",
+    "env_dim": 21,
+    "ckpt_dataset": "p5_focus_v1",
+    "ckpt_norm_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "config_normalization": "data/normalization/p5_focus_v1.json",
+    "config_normalization_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "accuracy_config": "python/configs/eval_p5_test_focusnorm_accuracy.json",
+    "accuracy_normalization_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+    "state_names_equal_norm": true,
+    "uses_test_layouts": true,
+    "match": true
+   },
+   {
+    "model": "p5cap_C_H128h16_full_s0",
+    "config": "python/configs/eval_p5_test_p2norm.json",
+    "best_pt_sha256": "2dd49b676488a11d4fcce752ac24c96ef6294139cefaf6f126a69de4e9d8e9e8",
+    "model_class": "LatentDeltaModel",
+    "kind": "C",
+    "env_dim": 5,
+    "ckpt_dataset": "p2_cmu_v1",
+    "ckpt_norm_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "config_normalization": "data/normalization/p2_cmu_v1.json",
+    "config_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "accuracy_config": "python/configs/eval_p2_cmu_v1.json",
+    "accuracy_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "state_names_equal_norm": true,
+    "uses_test_layouts": false,
+    "match": true
+   },
+   {
+    "model": "p5t1_A_full_s0",
+    "config": "python/configs/eval_p5_test_p2norm.json",
+    "best_pt_sha256": "72aade65892a1eef34f6534ade42e4af49b425c925947954ae3fec865f703cb9",
+    "model_class": "DirectStateModel",
+    "kind": "A",
+    "env_dim": 5,
+    "ckpt_dataset": "p2_cmu_v1",
+    "ckpt_norm_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "config_normalization": "data/normalization/p2_cmu_v1.json",
+    "config_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "accuracy_config": "python/configs/eval_p2_cmu_v1.json",
+    "accuracy_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "state_names_equal_norm": true,
+    "uses_test_layouts": false,
+    "match": true
+   },
+   {
+    "model": "p5t1_B_full_s0",
+    "config": "python/configs/eval_p5_test_p2norm.json",
+    "best_pt_sha256": "07a133b9d6516832dee20b51a8fa863cf94b177a1aedbe0245285cff7fcab559",
+    "model_class": "LatentDeltaModel",
+    "kind": "B",
+    "env_dim": 5,
+    "ckpt_dataset": "p2_cmu_v1",
+    "ckpt_norm_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "config_normalization": "data/normalization/p2_cmu_v1.json",
+    "config_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "accuracy_config": "python/configs/eval_p2_cmu_v1.json",
+    "accuracy_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "state_names_equal_norm": true,
+    "uses_test_layouts": false,
+    "match": true
+   },
+   {
+    "model": "p5t1_C_full_s0",
+    "config": "python/configs/eval_p5_test_p2norm.json",
+    "best_pt_sha256": "1e58850ce3454e186a55856474e63f12dd2666759bf741e4bb7b7507189cd744",
+    "model_class": "LatentDeltaModel",
+    "kind": "C",
+    "env_dim": 5,
+    "ckpt_dataset": "p2_cmu_v1",
+    "ckpt_norm_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "config_normalization": "data/normalization/p2_cmu_v1.json",
+    "config_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "accuracy_config": "python/configs/eval_p2_cmu_v1.json",
+    "accuracy_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+    "state_names_equal_norm": true,
+    "uses_test_layouts": false,
+    "match": true
+   }
+  ],
+  "hold": {
+   "model": "hold (no checkpoint)",
+   "config": "python/configs/eval_p5_test_p2norm.json",
+   "normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+   "accuracy_config": "python/configs/eval_p2_cmu_v1.json",
+   "accuracy_normalization_sha256": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9",
+   "match": true
+  },
+  "targets_order": [
+   "p5focus_C_H128h16e5_full_s0 (selected)",
+   "p5focus_C_H128h16e21_full_s0",
+   "p5cap_C_H128h16_full_s0",
+   "p5t1_C_full_s0",
+   "p5t1_A_full_s0",
+   "p5t1_B_full_s0",
+   "hold baseline"
+  ]
+ },
+ "run_conditions": {
+  "python": "C:/Users/user/miniforge3/envs/lcwm/python.exe",
+  "versions": {
+   "python": "3.13.18",
+   "torch": "2.14.1+cu130",
+   "numpy": "2.5.5"
+  },
+  "env": "CUDA_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2",
+  "device": "cpu for accuracy, longterm, sit, reactivity (--device cpu, 2 threads); CUDA only for efficiency (protocol 6)",
+  "cwd": "C:/Users/user/Projects/Lightweight Character World Model",
+  "note": "CUDA_VISIBLE_DEVICES must be -1; an empty value does not hide the GPU in Git Bash."
+ },
+ "commands_run_in_M10": [
+  {
+   "step": "s00_pre",
+   "rc": "0",
+   "at": "2026-12-18T12:17:47+09:00"
+  },
+  {
+   "step": "s01_checks",
+   "rc": "1",
+   "at": "2026-12-18T12:18:46+09:00"
+  },
+  {
+   "step": "s01b_layouts_check",
+   "rc": "0",
+   "at": "2026-12-18T12:18:46+09:00"
+  },
+  {
+   "step": "s01_checks_r2",
+   "rc": "0",
+   "at": "2026-12-18T12:19:08+09:00"
+  },
+  {
+   "step": "s02a_windows_focusnorm",
+   "rc": "0",
+   "at": "2026-12-18T12:19:17+09:00",
+   "cmd": "/c/Users/user/miniforge3/envs/lcwm/python.exe python/evaluate.py windows --config python/configs/eval_p5_test_focusnorm_accuracy.json"
+  },
+  {
+   "step": "s02b_probes_p2norm",
+   "rc": "0",
+   "at": "2026-12-18T12:19:21+09:00",
+   "cmd": "/c/Users/user/miniforge3/envs/lcwm/python.exe python/evaluate_p5.py probes --config python/configs/eval_p5_test_p2norm.json --split test --allow-test"
+  },
+  {
+   "step": "s02c_probes_focusnorm",
+   "rc": "0",
+   "at": "2026-12-18T12:19:25+09:00",
+   "cmd": "/c/Users/user/miniforge3/envs/lcwm/python.exe python/evaluate_p5.py probes --config python/configs/eval_p5_test_focusnorm.json --split test --allow-test"
+  },
+  {
+   "step": "s03_equiv",
+   "rc": "0",
+   "at": "2026-12-18T12:19:51+09:00"
+  }
+ ],
+ "future_evaluation_plan": {
+  "status": "proposal, not run; needs separate approval, then lead/verifier confirmation of these exact commands",
+  "order": [
+   "verifier independent review of this file",
+   "user approval of the single test run",
+   "re-hash every entry here; any mismatch -> stop before inference",
+   "output dirs results/test_final/p2norm and results/test_final/focusnorm must not exist -> else stop",
+   "run all targets once (protocol 6); on error rerun the same settings and keep partial outputs under results/test_final/logs/"
+  ],
+  "commands": [
+   "CUDA_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 C:/Users/user/miniforge3/envs/lcwm/python.exe python/evaluate_p5.py run --split test --allow-test --device cpu --parts reactivity,accuracy,longterm,sit --config python/configs/eval_p5_test_focusnorm.json --model p5:checkpoints/<e5|e21 run>/best.pt --run-id <run>",
+   "CUDA_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 C:/Users/user/miniforge3/envs/lcwm/python.exe python/evaluate_p5.py run --split test --allow-test --device cpu --parts reactivity,accuracy,longterm,sit --config python/configs/eval_p5_test_p2norm.json --model p5:checkpoints/<p5cap|p5t1_A|B|C run>/best.pt --run-id <run>",
+   "CUDA_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 C:/Users/user/miniforge3/envs/lcwm/python.exe python/evaluate_p5.py run --split test --allow-test --device cpu --parts reactivity,accuracy,longterm,sit --config python/configs/eval_p5_test_p2norm.json --model hold --run-id baseline_hold",
+   "CUDA_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 C:/Users/user/miniforge3/envs/lcwm/python.exe python/p5_long_analysis.py --split test --allow-test --threads 2 --runs <runs> --layouts data/metadata/p2_cmu_v1_test_layouts.json --out results/test_final/long_analysis",
+   "efficiency: separate step on CUDA with warm-up/sync when no other GPU job runs (protocol 6)",
+   "tables: evaluate_p5.py table per config; muscle comparison across groups on the common 95-channel muscle_mae"
+  ],
+  "report_metrics": "lead_P5-test-protocol section 7; idle probe is a train probe and stays out of the test table"
+ },
+ "evidence_dir": "results/test_final/logs/M10_20261218_freeze"
+}

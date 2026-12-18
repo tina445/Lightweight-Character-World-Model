@@ -1,0 +1,19 @@
+{
+  "scene": "Assets/LCWM/Scenes/InteractiveScene.unity",
+  "audited_at": "2026-12-18T14:00:47+09:00",
+  "pass": true,
+  "animator_count": 1,
+  "animators_with_controller": 0,
+  "enabled_animators": 0,
+  "vrm_pose_renderer_count": 1,
+  "interactive_director_count": 1,
+  "default_enableRoomBounds": false,
+  "default_useMockServer": false,
+  "default_source": "Keyboard",
+  "launchKey_name": "LCWM.U2.Launch",
+  "launchKey_value": "keyboard|real|raw|results/realtime/p6u2",
+  "playModeStartScene": "Assets/LCWM/Scenes/InteractiveScene.unity",
+  "isPlaying": false,
+  "isDirty": false,
+  "forbidden_components": []
+}

@@ -1,0 +1,128 @@
+{
+  "task": "P6-U2",
+  "stage": "preparation_ready",
+  "created_at_kst": "2026-12-18T14:02:46+09:00",
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 C:\\Users\\user\\miniforge3\\envs\\lcwm\\python.exe -u python/realtime_p5.py --checkpoint p5focus_C_H128h16e5_full_s0 --seed 8288 --threads 1",
+  "server_pid": 43528,
+  "server_daemon_task": "82c2e951-b2aa-45e0-bcb3-ae568c80b81b/task-898",
+  "server_address": "127.0.0.1:18765",
+  "unity_launch_state": {
+    "open_scene": "Assets/LCWM/Scenes/InteractiveScene.unity (isDirty=False)",
+    "playModeStartScene": "Assets/LCWM/Scenes/InteractiveScene.unity",
+    "launchKey_name": "LCWM.U2.Launch",
+    "launchKey_value": "keyboard|real|raw|results/realtime/p6u2",
+    "input_source": "keyboard (manual)",
+    "server": "real",
+    "enableRoomBounds": false,
+    "outputDir": "results/realtime/p6u2",
+    "unattended_play_started": false,
+    "original_scene_to_restore_after_u2": "Assets/LCWM/Scenes/TeacherScene.unity"
+  },
+  "obs_reuse_state": {
+    "obs_pid": 47504,
+    "obs_daemon_task": "82c2e951-b2aa-45e0-bcb3-ae568c80b81b/task-563",
+    "obs_window_title": "OBS 33.0.1 - 프로파일: LCWM_P6_e5 - 장면: LCWM_P6_e5",
+    "untouched_user_obs_pid": 46936,
+    "untouched_user_obs_title": "OBS 33.0.1 - 프로파일: 제목 없음 - 장면: 제목 없음",
+    "capture_target": "LCWM_P6_Game (WGC, client_area=true, crop_top=47, scale=1.000x)",
+    "resolution_fps": "1920x1080 @ 60fps (NVENC H.264 CQP 16 Hybrid MP4)",
+    "audio_devices": 0,
+    "capture_audio": false,
+    "output_dir": "C:/Users/user/Videos/lcwm_p6_e5/",
+    "filename_format": "lcwm_p6_%CCYY%MM%DD_%hh%mm%ss.mp4"
+  },
+  "env": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.18",
+    "executable": "C:\\Users\\user\\miniforge3\\envs\\lcwm\\python.exe",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.5.5",
+    "server_threads_flag": 1,
+    "server_omp_mkl_threads": 1
+  },
+  "hashes": {
+    "checkpoints/p5focus_C_H128h16e5_full_s0/best.pt": {
+      "actual_sha256": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+      "eval_frozen_sha256": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+      "match_eval_frozen": true
+    },
+    "python/realtime_p5.py": {
+      "actual_sha256": "f9b111b6369ce9fa87fda9556214ad5d015b8221326c4cb9b5c89a2168d242fd",
+      "eval_frozen_sha256": "f9b111b6369ce9fa87fda9556214ad5d015b8221326c4cb9b5c89a2168d242fd",
+      "match_eval_frozen": true
+    },
+    "python/p5_focus_runtime.py": {
+      "actual_sha256": "d3a9f2b5aff09423eb8d9869f1c92dd371492c45aeb6c4103f4c1d38a864b921",
+      "eval_frozen_sha256": "d3a9f2b5aff09423eb8d9869f1c92dd371492c45aeb6c4103f4c1d38a864b921",
+      "match_eval_frozen": true
+    },
+    "python/model_p5.py": {
+      "actual_sha256": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+      "eval_frozen_sha256": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+      "match_eval_frozen": true
+    },
+    "python/rollout_p5.py": {
+      "actual_sha256": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+      "eval_frozen_sha256": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+      "match_eval_frozen": true
+    },
+    "data/normalization/p5_focus_v1.json": {
+      "actual_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+      "eval_frozen_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+      "match_eval_frozen": true
+    },
+    "data/processed/p2_cmu_v1/train.npz": {
+      "actual_sha256": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+      "eval_frozen_sha256": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+      "match_eval_frozen": true
+    }
+  },
+  "live_probe": {
+    "ping": {
+      "ok": true,
+      "seq": 0,
+      "protocol": "p5-live-1"
+    },
+    "reset_ok": true,
+    "reset_seq": 0,
+    "reset_inference_ms": 0.12409999908413738,
+    "reset_info": {
+      "protocol": "p5-live-1",
+      "episode_id": "p2_cmu_v1_8288",
+      "seed": 8288,
+      "context_t": 7,
+      "checkpoint": {
+        "run_id": "p5focus_C_H128h16e5_full_s0",
+        "kind": "C",
+        "epoch": 45,
+        "param_count": 130676,
+        "sha256": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+        "hidden_dim": 128
+      },
+      "sample_rate_hz": 30,
+      "human_scale": 0.861704588,
+      "muscle_count": 95,
+      "action_order": [
+        "moveForward",
+        "turn",
+        "run",
+        "sit",
+        "stand"
+      ]
+    },
+    "reset_environment": {
+      "chair_prefab": "Assets/Tables and Chairs/Prefabs/Chair2.prefab",
+      "sit_anchor_position": [
+        -2.20488,
+        0.48071906,
+        2.1141386
+      ],
+      "sit_anchor_rotation": [
+        0,
+        0.704404116,
+        0,
+        0.70979917
+      ]
+    }
+  }
+}

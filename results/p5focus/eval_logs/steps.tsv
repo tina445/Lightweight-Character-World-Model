@@ -1,0 +1,15 @@
+# start 2026-12-18T08:16:45 OMP=2 MKL=2 PY=C:/Users/user/miniforge3/envs/lcwm/python.exe
+00_env	0	2026-12-18T08:16:45	2026-12-18T08:16:48	3.0s	-c "import sys,torch,numpy; print(sys.version); print(torch.__version__, numpy.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else None); print(torch.get_num_threads()); assert torch.get_num_threads()==2"
+01_windows	0	2026-12-18T08:16:48	2026-12-18T08:16:49	1.0s	python/evaluate.py windows --config python/configs/eval_p5_focus_v1.json
+02_probes	0	2026-12-18T08:16:49	2026-12-18T08:16:54	5.1s	python/evaluate_p5.py probes --config python/configs/eval_p5focus_val.json
+03_run_e5	0	2026-12-18T08:16:54	2026-12-18T08:17:37	43.4s	python/evaluate_p5.py run --device cpu --config python/configs/eval_p5focus_val.json --model p5:checkpoints/p5focus_C_H128h16e5_full_s0/best.pt --run-id p5focus_C_H128h16e5_full_s0 --name C-H128h16-e5
+04_run_e21	0	2026-12-18T08:17:37	2026-12-18T08:19:07	89.9s	python/evaluate_p5.py run --device cpu --config python/configs/eval_p5focus_val.json --model p5:checkpoints/p5focus_C_H128h16e21_full_s0/best.pt --run-id p5focus_C_H128h16e21_full_s0 --name C-H128h16-e21
+05_table	0	2026-12-18T08:19:07	2026-12-18T08:19:10	3.0s	python/evaluate_p5.py table --config python/configs/eval_p5focus_val.json
+06_long_p2val	0	2026-12-18T08:19:10	2026-12-18T08:19:40	29.3s	python/p5_long_analysis.py --runs p5focus_C_H128h16e5_full_s0 p5focus_C_H128h16e21_full_s0 p5cap_C_H128h16_full_s0 --threads 2 --out results/p5focus/long_analysis_p2val
+07_long_focus	0	2026-12-18T08:19:40	2026-12-18T08:20:28	48.5s	python/p5_long_analysis.py --dataset p5_focus_v1 --runs p5focus_C_H128h16e5_full_s0 p5focus_C_H128h16e21_full_s0 --threads 2 --out results/p5focus/long_analysis
+08_idle_e5	1	2026-12-18T08:20:28	2026-12-18T08:20:35	7.1s	python/tools/p5_idle_probe.py --checkpoint p5focus_C_H128h16e5_full_s0 --out results/p5focus/idle_probe/e5
+09_idle_e21	1	2026-12-18T08:20:35	2026-12-18T08:20:45	10.1s	python/tools/p5_idle_probe.py --checkpoint p5focus_C_H128h16e21_full_s0 --out results/p5focus/idle_probe/e21
+10_sit_drift	0	2026-12-18T08:20:45	2026-12-18T08:21:37	51.4s	python/tools/p5_sit_drift_analysis.py --focus-root checkpoints --threads 2 --out results/p5focus/sit_drift
+# end 2026-12-18T08:21:37
+11_idle_e5_absout	0	2026-12-18T08:23:18	2026-12-18T08:23:25	7.1s	python/tools/p5_idle_probe.py --checkpoint p5focus_C_H128h16e5_full_s0 --out "C:\Users\user\Projects\Lightweight Character World Model\results\p5focus\idle_probe_absout\e5"
+12_idle_e21_absout	0	2026-12-18T08:23:25	2026-12-18T08:23:35	10.1s	python/tools/p5_idle_probe.py --checkpoint p5focus_C_H128h16e21_full_s0 --out "C:\Users\user\Projects\Lightweight Character World Model\results\p5focus\idle_probe_absout\e21"

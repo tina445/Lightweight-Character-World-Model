@@ -1,0 +1,244 @@
+{
+  "generated_at": "2026-12-18T03:33:55+09:00",
+  "matplotlib_version": "3.11.2",
+  "script": "python/tools/make_report_figures.py",
+  "allow_test": false,
+  "figures": [
+    {
+      "id": "fig01_learning_curves",
+      "width_in": 7.16,
+      "height_in": 2.45,
+      "runs": [
+        "p3t1_B_full_s0",
+        "p3t1_C_full_s0",
+        "p5t1_A_full_s0",
+        "p5t1_B_full_s0",
+        "p5t1_C_full_s0",
+        "p5t1_C_full_s0",
+        "p5cap_C_H256_full_s0",
+        "p5cap_C_H384_full_s0",
+        "p5cap_C_H512_full_s0",
+        "p5cap_C_H128sitw_full_s0",
+        "p5cap_C_H128h16_full_s0"
+      ],
+      "sources": [
+        "results/p5/training_history_p5.csv",
+        "results/p5cap/training_history_p5cap.csv",
+        "results/training_history.csv"
+      ],
+      "outputs": [
+        "results/figures/report/fig01_learning_curves.png",
+        "results/figures/report/fig01_learning_curves.pdf"
+      ],
+      "caption_ko": "확정 모델군의 50 epoch 검증 손실(`val_own_total`, 로그 축) 학습 곡선. (a) Phase 3 기본 모델(`P3-B` vs. `P3-C`), (b) Phase 5-1 상대 루트 변화량 모델(`P5-A/B/C`), (c) Phase 5-2 `C` 확장·변형 5종과 기준 `H128 h=8`. 별표(`*`)는 각 실행의 최저 검증 손실 epoch를 표시한다. 모델 A/B/C와 착석 가중 변형(`H128 sit-w`)은 손실 항 구성이 다르므로 절대 손실값 비교가 아닌 수렴 추세 확인용이다(단일 시드 `seed=0`, `p2_cmu_v1` `val`).",
+      "caption_en": "Validation loss (`val_own_total`, log scale) over 50 training epochs across confirmed runs: (a) Phase 3 B vs. C, (b) Phase 5-1 A/B/C, and (c) Phase 5-2 C capacity/horizon variants. Stars mark each run's best validation checkpoint (`seed=0`, `p2_cmu_v1` val).",
+      "saved_png_px": [
+        2096,
+        680
+      ],
+      "saved_size_in": [
+        6.987,
+        2.267
+      ]
+    },
+    {
+      "id": "fig02_horizon_errors",
+      "width_in": 7.16,
+      "height_in": 2.65,
+      "runs": [
+        "baseline_hold",
+        "p3t1_B_full_s0",
+        "p3t1_C_full_s0",
+        "p5t1_A_full_s0",
+        "p5t1_B_full_s0",
+        "p5t1_C_full_s0",
+        "p5cap_C_H128h16_full_s0"
+      ],
+      "sources": [
+        "results/p5/metrics_p5.csv",
+        "results/p5cap/metrics_p5cap.csv"
+      ],
+      "outputs": [
+        "results/figures/report/fig02_horizon_errors.png",
+        "results/figures/report/fig02_horizon_errors.pdf"
+      ],
+      "caption_ko": "`p2_cmu_v1` `val` 고정 평가 윈도우(`p3e1-v1`, `context=8`, 미래 GT 미입력; 윈도우 수는 `h=1` 324개에서 `h=120` 91개로 감소)에서 예측 길이 `h = 1, 15, 30, 60, 120`프레임(0.03~4.0 s)별 자기회귀 오차 비교(로그 축): (a) Root 위치 오차(m), (b) Root Yaw 오차(°), (c) 활성 근육 MAE. 상대 루트 변화량 도입으로 `h=1` Root 위치 오차가 `P3-B/C` `0.057/0.082 m`에서 `P5-A/C` `0.00033/0.00051 m`로 줄었고, `horizon=16` 학습(`P5-C H128h16`)이 `h=30~120` 장기 오차를 전 지표에서 가장 낮게 유지한다(`test` 분할 미사용).",
+      "caption_en": "Autoregressive rollout errors across horizons h=1, 15, 30, 60, 120 frames (0.03-4.0 s) on p2_cmu_v1 val (p3e1-v1 fixed windows, 324 at h=1 down to 91 at h=120; log scale): (a) root position error, (b) root yaw error, and (c) active muscle MAE.",
+      "saved_png_px": [
+        2092,
+        785
+      ],
+      "saved_size_in": [
+        6.973,
+        2.617
+      ]
+    },
+    {
+      "id": "fig03_branch_reactivity",
+      "width_in": 7.16,
+      "height_in": 2.65,
+      "runs": [
+        "p3t1_B_full_s0",
+        "p3t1_C_full_s0",
+        "p5t1_A_full_s0",
+        "p5t1_B_full_s0",
+        "p5t1_C_full_s0",
+        "p5cap_C_H128h16_full_s0"
+      ],
+      "sources": [
+        "results/p5/p5_val_summary.csv",
+        "results/p5cap/p5cap_val_summary.csv"
+      ],
+      "outputs": [
+        "results/figures/report/fig03_branch_reactivity.png",
+        "results/figures/report/fig03_branch_reactivity.pdf"
+      ],
+      "caption_ko": "GT 미사용 행동 분기 반응성 비교(`p5e1-v1`, `p2_cmu_v1` `val` 걷기 문맥 48시작점). (a) `stop`/`straight`/`run` 1초(30스텝) 전진 변위(m), (b) `train` Teacher 정상 속도·각속도 기준 대비 모델 응답 비율(점선 1.0이 Teacher 기준). `P3-C`는 `0.24~0.40`배에 머물렀으나 상대 루트 변화량 모델(`P5-A`, `P5-C`, `H128h16`)은 `0.998~1.039`배로 반응성을 회복했다.",
+      "caption_en": "GT-free branch reactivity on p2_cmu_v1 val walk-context probes (48 starts, p5e1-v1): (a) 1 s forward displacement under stop/straight/run actions and (b) speed/yaw-rate ratio relative to the train Teacher reference (1.0).",
+      "saved_png_px": [
+        2093,
+        743
+      ],
+      "saved_size_in": [
+        6.977,
+        2.477
+      ]
+    },
+    {
+      "id": "fig04_capacity_scaling",
+      "width_in": 7.16,
+      "height_in": 2.65,
+      "runs": [
+        "p5t1_A_full_s0",
+        "p5t1_C_full_s0",
+        "p5cap_C_H256_full_s0",
+        "p5cap_C_H384_full_s0",
+        "p5cap_C_H512_full_s0",
+        "p5cap_C_H128sitw_full_s0",
+        "p5cap_C_H128h16_full_s0"
+      ],
+      "sources": [
+        "results/p5/p5_val_summary.csv",
+        "results/p5cap/p5cap_val_summary.csv"
+      ],
+      "outputs": [
+        "results/figures/report/fig04_capacity_scaling.png",
+        "results/figures/report/fig04_capacity_scaling.pdf"
+      ],
+      "caption_ko": "파라미터 수 대비 정확도 및 장기 오차 성장 비교(`p2_cmu_v1` `val`, 세로 점선 500k 명세 상한). (a) `h=60` Root 위치 오차(m), (b) `h=60` 전체 95근육 MAE, (c) 에피소드 장기 Root 오차 성장비(`h91-120 / h1-30`). 은닉 폭 확장(`H128→H512`, 파란 점선)은 장기 오차 성장비를 `23.0`에서 `71.3`으로 키웠고 `H384`·`H512`는 500k 예산을 초과한 반면, 파라미터를 `130.7k`로 유지하고 학습 horizon만 `16`으로 늘린 `H128 h=16`(검정 마름모)이 세 지표 모두 최선이다.",
+      "caption_en": "Accuracy and long-term error growth versus parameter count on p2_cmu_v1 val (dotted line: 500k budget): (a) h=60 root position error, (b) h=60 muscle MAE, and (c) long-term root growth ratio. Extending training horizon (H128 h=16, 130.7k params) outperforms hidden-width scaling up to 960k params.",
+      "saved_png_px": [
+        2102,
+        742
+      ],
+      "saved_size_in": [
+        7.007,
+        2.473
+      ]
+    },
+    {
+      "id": "fig05_long_sit_stability",
+      "width_in": 7.16,
+      "height_in": 2.55,
+      "runs": [
+        "p5t1_C_full_s0",
+        "p5cap_C_H256_full_s0",
+        "p5cap_C_H384_full_s0",
+        "p5cap_C_H512_full_s0",
+        "p5cap_C_H128h16_full_s0",
+        "p5cap_C_H128sitw_full_s0"
+      ],
+      "sources": [
+        "results/p5cap/idle_probe/idle_probe_summary.csv",
+        "results/p5cap/long_analysis/long_analysis_compare.csv"
+      ],
+      "outputs": [
+        "results/figures/report/fig05_long_sit_stability.png",
+        "results/figures/report/fig05_long_sit_stability.pdf"
+      ],
+      "caption_ko": "Phase 5-2 모델군의 장기 착석 유지 안정성 비교(IoU·이탈 건수는 `p2_cmu_v1` `val` 착석 10건, 기립 해제는 `train` 고정 프로브 9건). (a) 착석 점유 IoU와 기립 해제 성공률(9건 중 성공 수 표기), (b) 기립 입력 전 조기 이탈 건수와 중간 끊김이 있는 에피소드 수. 기존 `H128 h=8`은 10건 중 7건이 조기 이탈했으나, `H128h16`(선정)과 `H256`은 조기 이탈·중간 끊김 모두 `0/10` 및 기립 해제 `9/9`를 달성했다.",
+      "caption_en": "Long-duration seated stability across Phase 5-2 models (IoU and drop counts: p2_cmu_v1 val, 10 sit episodes; stand release: 9 fixed train probes): (a) seated occupancy IoU and stand-release success rate, (b) early drops before stand and episodes with a mid-sit drop.",
+      "saved_png_px": [
+        2048,
+        713
+      ],
+      "saved_size_in": [
+        6.827,
+        2.377
+      ]
+    },
+    {
+      "id": "fig06_idle_drift",
+      "width_in": 3.5,
+      "height_in": 2.65,
+      "runs": [
+        "p5t1_C_full_s0",
+        "p5cap_C_H256_full_s0",
+        "p5cap_C_H384_full_s0",
+        "p5cap_C_H512_full_s0",
+        "p5cap_C_H128h16_full_s0",
+        "p5cap_C_H128sitw_full_s0"
+      ],
+      "sources": [
+        "results/p5cap/idle_probe/idle_probe_summary.csv"
+      ],
+      "outputs": [
+        "results/figures/report/fig06_idle_drift.png",
+        "results/figures/report/fig06_idle_drift.pdf"
+      ],
+      "caption_ko": "`train` 고정 문맥의 무입력 900스텝(30 s) 프로브(`p5_idle_probe.py`, CPU 1스레드)에서 프로브별 최대 루트 표류 거리의 최댓값·평균(m) 및 자발 착석 점유 발생 수. 기존 `H128 h=8`은 최대 `2.654 m` 표류와 자발 점유 `13`회(1,172스텝)가 발생했으나, `P5-T2` 5종은 모두 자발 점유 `0`회를 기록했고 `H128h16`(선정)이 최소 표류(`max 0.770 m`, `mean 0.385 m`)를 보였다.",
+      "caption_en": "30 s (900-step) zero-action idle probe on fixed train contexts (CPU 1 thread): maximum and mean of per-probe max root drift, and spontaneous occupancy onsets. All P5-T2 variants eliminate spontaneous chair onsets (0 vs. 13), and H128h16 achieves the lowest drift (0.770 m max / 0.385 m mean).",
+      "saved_png_px": [
+        997,
+        743
+      ],
+      "saved_size_in": [
+        3.323,
+        2.477
+      ]
+    },
+    {
+      "id": "fig07_efficiency_latency",
+      "width_in": 7.16,
+      "height_in": 2.75,
+      "runs": [
+        "p3t1_B_full_s0",
+        "p3t1_C_full_s0",
+        "p5t1_A_full_s0",
+        "p5t1_B_full_s0",
+        "p5t1_C_full_s0",
+        "p5cap_C_H256_full_s0",
+        "p5cap_C_H384_full_s0",
+        "p5cap_C_H512_full_s0",
+        "p5cap_C_H128h16_full_s0",
+        "p5cap_C_H128sitw_full_s0"
+      ],
+      "sources": [
+        "results/p5/runs/p3t1_B_full_s0.json",
+        "results/p5/runs/p3t1_C_full_s0.json",
+        "results/p5/runs/p5t1_A_full_s0.json",
+        "results/p5/runs/p5t1_B_full_s0.json",
+        "results/p5cap/runs/p5cap_C_H128h16_full_s0.json",
+        "results/p5cap/runs/p5cap_C_H128sitw_full_s0.json",
+        "results/p5cap/runs/p5cap_C_H256_full_s0.json",
+        "results/p5cap/runs/p5cap_C_H384_full_s0.json",
+        "results/p5cap/runs/p5cap_C_H512_full_s0.json",
+        "results/p5cap/runs/p5t1_C_full_s0.json"
+      ],
+      "outputs": [
+        "results/figures/report/fig07_efficiency_latency.png",
+        "results/figures/report/fig07_efficiency_latency.pdf"
+      ],
+      "caption_ko": "확정 모델군의 배치 1 FP32 추론 지연 비교(50 warm-up 후 200회 평균±표준편차, CUDA 동기화 적용, CPU 6스레드). (a) 단일 스텝 지연(ms; 30 Hz 프레임 예산 33.3 ms 대비 평균 최대 `1.49 ms`), (b) 60프레임(2 s) 자기회귀 rollout 지연(ms). 소형 모델·배치 1에서 CPU(`10.6~29.1 ms`)가 공유 GPU CUDA(`34.8~94.3 ms`)보다 빨랐으며, `H128h16`(선정)은 `H128 h=8`과 같은 구조(`130,676` 파라미터)로 지연도 같은 수준이다(CPU rollout `25.7` vs. `26.3 ms`; Unity 렌더링 FPS 미포함, GPU 공유 상태 측정).",
+      "caption_en": "Batch-1 FP32 inference latency (mean +/- std over 200 timed iterations after 50 warm-up iterations, shared GPU CUDA vs. 6-thread CPU): (a) single-step latency and (b) 60-frame (2 s) autoregressive rollout latency. Unity rendering FPS is excluded.",
+      "saved_png_px": [
+        2093,
+        768
+      ],
+      "saved_size_in": [
+        6.977,
+        2.56
+      ]
+    }
+  ]
+}

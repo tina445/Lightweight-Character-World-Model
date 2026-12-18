@@ -1,0 +1,52 @@
+{
+ "task": "P5-T5 single test run",
+ "approval": "e567",
+ "executed": "2026-12-18T12:32:41+09:00 .. 12:40:31+09:00",
+ "frozen_json": {
+  "path": "results/test_final/frozen.json",
+  "sha256": "3bc49d34e716d18a094cafe30b172f37ccff61f261b95a9e6532ab05563371c1"
+ },
+ "frozen_inputs_verified": {
+  "pre": "results/test_final/logs/P5_T5_once/01_frozen_verify_pre.json",
+  "post": "results/test_final/logs/P5_T5_once/05_frozen_verify_post.json",
+  "n": 106,
+  "mismatch": 0
+ },
+ "c6_checks": "results/test_final/logs/P5_T5_once/04_c6_checks.json",
+ "efficiency_merge_check": "results/test_final/logs/P5_T5_once/03_efficiency_merge_check.json",
+ "steps": "results/test_final/logs/P5_T5_once/steps.tsv",
+ "summary_md": {
+  "path": "results/test_final/test_final_results.md",
+  "sha256": "c303b0db87f3cda5b3751ad5825a060f46309f65870eb6a1fdabe1b7b389b4fa"
+ },
+ "outputs_sha256": {
+  "results/test_final/focusnorm/eval/p5focus_C_H128h16e21_full_s0_test.json": "5087127661ff964fa3140b1339ac72ff4ec4a79f27678fa7eac655ba8b20b15d",
+  "results/test_final/focusnorm/eval/p5focus_C_H128h16e5_full_s0_test.json": "cf1d6eefd4805029b1c7935809477ea6f20b03a690bc6bb09f61804d86c4bbc6",
+  "results/test_final/focusnorm/focusnorm_test_summary.csv": "8cc6fe843e073dcd533337da04f601fc66293a39440984b27338a27dda7c8f4a",
+  "results/test_final/focusnorm/focusnorm_test_table.md": "895ae0bd81270e08a90f640cae54d28d2bbbbc2e15179d7bbb73355c087a94f5",
+  "results/test_final/focusnorm/metrics_test.csv": "d9aa5d6c84df34975a9d71e7348d9da0d20255729961370e5125dd1eba7aca15",
+  "results/test_final/focusnorm/runs/p5focus_C_H128h16e21_full_s0.json": "2738b52ec1943eb6de84068851264462e09d36043f8c3d5c60c0cbbb64e2c415",
+  "results/test_final/focusnorm/runs/p5focus_C_H128h16e5_full_s0.json": "fe93553a1fa987572b1b646eea3a3270f688bc8abc93b5a8c1ff13d90b064661",
+  "results/test_final/long_analysis/p5cap_C_H128h16_full_s0.json": "7ec17212248ba2301083d2cabbccd5b8f6a57bd87502922dfe4d6fdfb4aa9ec2",
+  "results/test_final/long_analysis/p5focus_C_H128h16e21_full_s0.json": "bd733cbf3f2e529d13fb33c4fafdf79a98a3317a15d2ab3a10f1367bdd4f985d",
+  "results/test_final/long_analysis/p5focus_C_H128h16e5_full_s0.json": "d4b92d8052f21a9641636b60024b258628645a494097c5b61f20f406ed0a772e",
+  "results/test_final/long_analysis/p5t1_A_full_s0.json": "f219d7293dcaead4615149ae80826e70a0b9a80df676d82f73a30d2cdf785ed6",
+  "results/test_final/long_analysis/p5t1_B_full_s0.json": "266c3380b010ba9dcd77108e98d67c7eee3c27ca98b3a31ff032b9b7573ce42a",
+  "results/test_final/long_analysis/p5t1_C_full_s0.json": "b4f51ad02e121f03c29b3265e2b5d2678e4212fa880f021796279b6d79dcf9fb",
+  "results/test_final/long_analysis/summary.json": "2e8639b1278bd65a8dfcdb57826755bc89d1c0b44bed41bf0add5ccbfbf0b695",
+  "results/test_final/p2norm/eval/baseline_hold_test.json": "da37a70ad6d607cc08768eb9d63df9d9b420623e6889082b441682840d5c12cf",
+  "results/test_final/p2norm/eval/p5cap_C_H128h16_full_s0_test.json": "011cb412e81bfe44d1eacabc03aa9ff333bdc395f2c104a4da93f66e72b0a1b3",
+  "results/test_final/p2norm/eval/p5t1_A_full_s0_test.json": "79f3fbaba55d07b3b95eb936e8303550fdd11884ca815e579f4c2d8f70d85690",
+  "results/test_final/p2norm/eval/p5t1_B_full_s0_test.json": "15586c80bb8ea1d27ffd61621672714c0d49cd4c56f46a4e705993f9031ad6c0",
+  "results/test_final/p2norm/eval/p5t1_C_full_s0_test.json": "95403a92c373316a074e84aad038e03cff3ebeb731c8eb3e3c682986092dff6c",
+  "results/test_final/p2norm/metrics_test.csv": "b04ee6b89ba76521a090b7ba8e6c9d4ddb370a1235dfd1d666167fd1ae219753",
+  "results/test_final/p2norm/p2norm_test_summary.csv": "9b228c0ceea8ce35e46903eefc1fd2b24ba5f7af9da11a3312d6d1acf0ae6b55",
+  "results/test_final/p2norm/p2norm_test_table.md": "c98136d568fdb664084b051f26fd9fda7d6e883294ac4eee4ffe37fd0fb0c519",
+  "results/test_final/p2norm/runs/baseline_hold.json": "c3eb88d7f196da63c9e64c92d5a2969f1a5baddd95deb9360238ba0a51849980",
+  "results/test_final/p2norm/runs/p5cap_C_H128h16_full_s0.json": "22d71de9be1f25c3903f0e96dcd77d5ada1c5d50900f6de2b3c67817c5764ac9",
+  "results/test_final/p2norm/runs/p5t1_A_full_s0.json": "e92d742ab9b4fecf96a03085ad559d5d0d77c9f52e72363448448bc1a8698e11",
+  "results/test_final/p2norm/runs/p5t1_B_full_s0.json": "96c251db7481bcb31e8a6561c54ac6815a70f9b3d284f3de06c4eab4c54a2408",
+  "results/test_final/p2norm/runs/p5t1_C_full_s0.json": "7728ef17462d1d3dc7b0222a32c5c51ba4f7bda908954888ea5dfc2718174ed1",
+  "results/test_final/test_final_results.csv": "407239f2bc1b5dffc91b5a33f8326dfda37277b131ec5ab289fa8500aa4e1269"
+ }
+}
