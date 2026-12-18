@@ -104,7 +104,11 @@ def build_model(kind, norm, config=None):
 
 
 def load_checkpoint(path, map_location="cpu", norm_path=None):
-    ck = torch.load(path, map_location=map_location, weights_only=True)
+    # Trust boundary: weights_only=False runs pickle code from the file, so only load checkpoints this repository's
+    # training wrote (checkpoints/** or copies of them). Real FocusC checkpoints need it: train_config holds
+    # torch.torch_version.TorchVersion, which weights_only=True refuses (same as model_p5.load_checkpoint and
+    # p5_focus_runtime.load).
+    ck = torch.load(path, map_location=map_location, weights_only=False)
     if ck["format"] != base.CKPT_FORMAT or ck["model_class"] != "FocusC" or ck["model_config"].get("sensor_version") != 1:
         raise ValueError("expected focus sensor checkpoint v1")
     norm = base.load_norm_torch(norm_path or ck["norm_path"])

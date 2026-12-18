@@ -91,6 +91,15 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def display_path(path):
+    """Repo-relative posix path when inside ROOT, else the absolute posix path (--out may be relative or outside)."""
+    p = Path(path).resolve()
+    try:
+        return p.relative_to(ROOT).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
 def ensure_completed_checkpoint(checkpoint, allow_incomplete=False):
     """Guard against touching currently-training checkpoints (must have best.pt, last.pt, summary.json)."""
     if not isinstance(checkpoint, str) or not checkpoint or any(ch in checkpoint for ch in "/\\:."):
@@ -671,8 +680,8 @@ def main(argv=None):
              "runs": r["occupied_runs_seq"], "p50_ms": r["latency"]["p50_ms"]}
             for r in idle_results
         ],
-        "out_json": str(json_path.relative_to(ROOT)).replace("\\", "/"),
-        "out_md": str(md_path.relative_to(ROOT)).replace("\\", "/"),
+        "out_json": display_path(json_path),
+        "out_md": display_path(md_path),
     }, indent=1))
     return 0
 

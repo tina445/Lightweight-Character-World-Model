@@ -86,6 +86,22 @@ class T(unittest.TestCase):
         self.assertEqual(td["sit_to_first_occupied_state_delays"], [27])
         self.assertEqual(td["stand_to_first_unoccupied_state_delays"], [11])
 
+    def test_display_path_relative_and_outside_out(self):
+        # P5-M8: main() printed relative_to(ROOT) and exited 1 after saving for a relative or outside --out.
+        import os
+        cwd = os.getcwd()
+        try:
+            os.chdir(IP.ROOT / "python")
+            self.assertEqual(IP.display_path(Path("../results/x/a.json")), "results/x/a.json")
+            os.chdir(IP.ROOT)
+            self.assertEqual(IP.display_path(Path("results/x/a.json")), "results/x/a.json")
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(IP.display_path(IP.ROOT / "results/p5/idle_probe/a.json"), "results/p5/idle_probe/a.json")
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "a.json"
+            self.assertEqual(IP.display_path(out), out.resolve().as_posix())
+
     def test_short_probe_and_sit_controls_seed_8288(self):
         probes = IP.resolve_fixed_probes(self.split, self.meta)
         p8288 = probes[0]

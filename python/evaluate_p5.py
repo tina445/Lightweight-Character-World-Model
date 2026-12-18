@@ -1,7 +1,12 @@
 """P5-E1 val evaluation: action reactivity (branches), real-action accuracy, long-term divergence, sitting, efficiency.
 
-Protocol: python/configs/eval_p5_val.json (protocol_id p5e1-v1), fixed before P5 training. Val and train only;
-the test split is never opened here. Every model goes through evaluate_p5_adapters (GT-free warmup/rollout_from).
+Protocol: python/configs/eval_p5_val.json (protocol_id p5e1-v1), fixed before P5 training. Every model goes through
+evaluate_p5_adapters (GT-free warmup/rollout_from).
+
+Split (P5-M8): the evaluated split is cfg "eval_split" or --split (default "val"; the probe/run code reads only that
+split, plus the train split for the Teacher reference). "test" additionally needs --allow-test on the command line
+(lead_P5-test-protocol: the single test run happens only after separate approval). Test configs may name their own
+"layouts" file (FocusC static layouts) and "layout_link": "episode_id" when the split NPZ has no layout_ids.
 
     python python/evaluate_p5.py probes                       # build the fixed probe manifest + train reference
     python python/evaluate_p5.py run --model hold --run-id baseline_hold
@@ -49,10 +54,50 @@ def now():
     return _dt.datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def load_cfg(path):
+def load_cfg(path, split=None, allow_test=False):
     cfg = json.loads(rpath(path).read_text(encoding="utf-8"))
     cfg["_path"] = str(path).replace("\\", "/")
+    if split is not None:
+        cfg["_split"] = split
+    cfg["_allow_test"] = bool(allow_test)
     return cfg
+
+
+def split_name(cfg):
+    """Evaluated split: --split, else cfg "eval_split", else "val". Test only with --allow-test (load_cfg)."""
+    s = cfg.get("_split") or cfg.get("eval_split", "val")
+    if s not in ("val", "test"):
+        raise ValueError(f"evaluated split must be val or test, got {s!r}")
+    if s == "test" and not cfg.get("_allow_test"):
+        raise RuntimeError("test split refused: pass --allow-test (only for the approved single test run)")
+    if s not in cfg["splits"]:
+        raise KeyError(f"config {cfg.get('_path')} has no splits.{s}")
+    return s
+
+
+def apply_eval_layouts(pred, cfg):
+    """Config "layouts" (test): FocusC predictors use that layouts file instead of the one in their train config.
+    "layout_link": "episode_id" links layout_id = episode_id for split NPZs without layout_ids (p2_cmu_v1 test).
+    Configs without "layouts" (all val configs) and non-FocusC predictors are returned unchanged."""
+    if not cfg.get("layouts") or getattr(pred, "layouts", None) is None:
+        return pred
+    import p5_focus_runtime as FR
+    lay = FR.Layouts(cfg["layouts"])
+    if cfg.get("layouts_sha256") and lay.sha256 != cfg["layouts_sha256"]:
+        raise RuntimeError(f"layouts {cfg['layouts']} sha256 {lay.sha256} != config layouts_sha256")
+    pred.layouts = lay
+    link = cfg.get("layout_link", "layout_ids")
+    base_split_env = pred.split_env
+
+    def split_env(split, env):
+        if "layout_ids" not in split:
+            if link != "episode_id":
+                raise ValueError("split has no layout_ids and the config does not set layout_link = episode_id")
+            split = dict(split, layout_ids=np.asarray(split["episode_ids"]).astype(str))
+        return base_split_env(split, env)
+
+    pred.split_env = split_env
+    return pred
 
 
 def rel(p):
@@ -125,7 +170,8 @@ class Ctx:
         self.C = cfg["context"]
         self.fps = cfg["sample_rate_hz"]
         norm_path = rpath(cfg["normalization"])
-        self.val = load_split(rpath(cfg["splits"]["val"]), norm_path)
+        self.split_name = split_name(cfg)
+        self.val = load_split(rpath(cfg["splits"][self.split_name]), norm_path)   # evaluated split (name kept)
         self.norm = self.val["norm"]
         meta = json.loads(rpath(cfg["preprocess_metadata"]).read_text(encoding="utf-8"))
         self.L = ev.Layout(self.norm["raw"], meta["human_scale"])
@@ -247,8 +293,8 @@ def cmd_probes(cfg):
     cx = Ctx(cfg)
     probes = select_probes(cx)
     ref = train_reference(cx)
-    m = {"protocol_id": cfg["protocol_id"], "config": cfg["_path"], "dataset": cfg["dataset"], "split": "val",
-         "npz_sha256": ev.sha256_file(rpath(cfg["splits"]["val"])),
+    m = {"protocol_id": cfg["protocol_id"], "config": cfg["_path"], "dataset": cfg["dataset"], "split": cx.split_name,
+         "npz_sha256": ev.sha256_file(rpath(cfg["splits"][cx.split_name])),
          "train_npz_sha256": ev.sha256_file(rpath(cfg["splits"]["train"])),
          "normalization_sha256": ev.sha256_file(rpath(cfg["normalization"])), "context": cx.C,
          "reactivity": cfg["reactivity"], "n_probes": len(probes),
@@ -266,7 +312,10 @@ def cmd_probes(cfg):
 
 def load_probes(cfg):
     m = json.loads(rpath(cfg["outputs"]["probes"]).read_text(encoding="utf-8"))
-    for k, f in (("npz_sha256", cfg["splits"]["val"]), ("train_npz_sha256", cfg["splits"]["train"]),
+    sp = split_name(cfg)
+    if m.get("split") != sp:
+        raise RuntimeError(f"probe manifest split {m.get('split')!r} != evaluated split {sp!r}")
+    for k, f in (("npz_sha256", cfg["splits"][sp]), ("train_npz_sha256", cfg["splits"]["train"]),
                  ("normalization_sha256", cfg["normalization"])):
         if m[k] != ev.sha256_file(rpath(f)):
             raise RuntimeError(f"probe manifest {k} differs from current data: rebuild with `probes`")
@@ -407,7 +456,7 @@ def accuracy(pred, cfg, run_id, model_name):
     acfg = ev.load_config(cfg["accuracy_config"])
     acfg["outputs"] = dict(acfg["outputs"], metrics_csv=cfg["outputs"]["metrics_csv"],
                            details_dir=cfg["outputs"]["details_dir"])
-    d = ev.evaluate_predictor(pred, acfg, "val")
+    d = ev.evaluate_predictor(pred, acfg, split_name(cfg))
     d["predictor"] = pred.info()
     p = ev.write_results(d, run_id, model_name, acfg)
     return d, p
@@ -622,15 +671,15 @@ def upsert_csv(path, row, fields, key="run_id"):
 def cmd_run(cfg, spec, run_id, parts, device, model_name=None):
     cx = Ctx(cfg)
     probes = load_probes(cfg)
-    pred = load_predictor(spec, device)
+    pred = apply_eval_layouts(load_predictor(spec, device), cfg)   # P5-M8: config layouts (test) for FocusC only
     cx.env = pred.split_env(cx.val, cx.env)   # P5-M6: FocusC -> packed layout rows; others unchanged
     run_id = run_id or pred.name
     model_name = model_name or (pred.kind or pred.name)
     out_path = rpath(cfg["outputs"]["dir"]) / "runs" / f"{run_id}.json"
     res = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
     res.update({"run_id": run_id, "model": model_name, "spec": spec, "protocol_id": cfg["protocol_id"],
-                "config": cfg["_path"], "predictor": pred.info(), "evaluated_at": now(), "split": "val",
-                "test_used": False, "git_head": ev.git_head()})
+                "config": cfg["_path"], "predictor": pred.info(), "evaluated_at": now(), "split": cx.split_name,
+                "test_used": cx.split_name == "test", "git_head": ev.git_head()})
     if getattr(pred, "ckpt_path", None):
         res["checkpoint_sha256"] = ev.sha256_file(rpath(pred.ckpt_path))
     ref_train = probes["train_reference"]
@@ -681,8 +730,9 @@ def cmd_table(cfg):
             ("walk_ratio_run", "run/Teacher"), ("walk_ratio_yaw_right", "yaw/Teacher"),
             ("walk_lat_turn_right", "turn lat f"), ("longterm_root_growth", "root growth"),
             ("sit_success_rate", "sit ok")]
-    lines = [f"# P5 val comparison ({cfg['protocol_id']})", "",
-             f"Source: `{rel(p)}` (generated by `python python/evaluate_p5.py table`). Val only. "
+    sp = cfg.get("_split") or cfg.get("eval_split", "val")
+    lines = [f"# P5 {sp} comparison ({cfg['protocol_id']})", "",
+             f"Source: `{rel(p)}` (generated by `python python/evaluate_p5.py table`). {sp.capitalize()} only. "
              "Reactivity columns are GT-free branch responses from the walk context; '/Teacher' is the ratio to the "
              "train-split Teacher scale (1 = same scale). A larger branch spread alone is not an improvement.", "",
              "| " + " | ".join(c[1] for c in cols) + " |", "|" + "---|" * len(cols)]
@@ -711,8 +761,10 @@ def main(argv=None):
     ap.add_argument("--name", help="model label in the CSVs")
     ap.add_argument("--parts", default=",".join(PARTS))
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--split", choices=["val", "test"], help="evaluated split (default: config eval_split, else val)")
+    ap.add_argument("--allow-test", action="store_true", help="required for the test split (approved single run only)")
     a = ap.parse_args(argv)
-    cfg = load_cfg(a.config)
+    cfg = load_cfg(a.config, a.split, a.allow_test)
     if a.cmd == "probes":
         cmd_probes(cfg)
     elif a.cmd == "table":

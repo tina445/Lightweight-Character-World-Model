@@ -282,6 +282,21 @@ class TestModel(unittest.TestCase):
             self.assertIs(type(F5.load_any_checkpoint(pb)[0]), M5.LatentDeltaModel)
             self.assertIs(type(F5.load_any_checkpoint(p)[0]), F5.FocusC)
 
+    def test_load_checkpoint_real_train_config(self):
+        # P5-M8: real train_p5 checkpoints keep a TorchVersion in train_config; weights_only=True refused them.
+        m = self.make(seed=6)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "focus_tv.pt"
+            F5.save_checkpoint(p, m, self.norm, loss_config=M5.default_loss_config("C"), epoch=1,
+                               metrics={"val": 1.0}, train_config={"lr": 1e-3, "torch": torch.__version__})
+            with self.assertRaises(Exception):
+                torch.load(p, map_location="cpu", weights_only=True)
+            m2, _, ck = F5.load_checkpoint(p)
+            self.assertEqual(ck["model_class"], "FocusC")
+            for k, v in m.state_dict().items():
+                self.assertTrue(torch.equal(v, m2.state_dict()[k]), k)
+            self.assertIs(type(F5.load_any_checkpoint(p)[0]), F5.FocusC)
+
     def test_split_env(self):
         rng = np.random.default_rng(1)
         n = len(self.split["ep_state_offsets"]) - 1

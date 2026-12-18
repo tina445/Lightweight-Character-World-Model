@@ -12,6 +12,10 @@ sequence = the NPZ scenario) and --ckpt-root reads run ids from another folder (
 the data with its own checkpoint statistics (identical to before for p2_cmu_v1 checkpoints). FocusC runs get the
 packed static layout of every episode (layouts file of the checkpoint); their 16 ranges are recomputed from the
 predicted pos/yaw each step. Default (p2_cmu_v1, checkpoints/) is unchanged.
+
+P5-M8: --split test (p2_cmu_v1 only, needs --allow-test; for the approved single test run) analyses
+data/processed/p2_cmu_v1/test.npz with its p3e1-v1 test window manifest; --layouts gives FocusC runs the test layouts
+file (layout_id = episode_id). Default --split val reads exactly the paths above.
 """
 import argparse
 import json
@@ -49,9 +53,18 @@ DATASETS = {
 }
 
 
-def set_dataset(name):
-    """Rebind the module paths (default p2_cmu_v1 = the original constants)."""
+# P5-M8: evaluated split other than val -> VAL / WINDOWS_VAL point at that split (names kept for the analysis code)
+SPLITS = {("p2_cmu_v1", "test"): dict(VAL=ROOT / "data/processed/p2_cmu_v1/test.npz",
+                                      WINDOWS_VAL=ROOT / "results/eval_windows/p2_cmu_v1_test.json")}
+
+
+def set_dataset(name, split="val"):
+    """Rebind the module paths (default p2_cmu_v1 val = the original constants)."""
     globals().update(DATASETS[name])
+    if split != "val":
+        if (name, split) not in SPLITS:
+            raise ValueError(f"no {split} split for dataset {name}")
+        globals().update(SPLITS[(name, split)])
 
 
 def raw_path(eid, split, e):
@@ -101,8 +114,9 @@ def frame_err(pd, gd, groups, human_scale=1.0):
 
 
 class Run:
-    def __init__(self, run_id, ckpt_root=None):
+    def __init__(self, run_id, ckpt_root=None, layouts=None):
         self.run_id = run_id
+        self.link_episode_id = False
         path = Path(ckpt_root or CKPT_ROOT) / run_id / "best.pt"
         ck0 = FR.peek(path)
         self.focus = FR.is_focus(ck0)
@@ -110,7 +124,8 @@ class Run:
         self.norm_path = NORM if ck0["norm_sha256"] == FR.sha256_file(NORM) else FR.rpath(ck0["norm_path"])
         if self.focus:
             self.model, self.norm, self.ck = FR.load(path, norm_path=self.norm_path)
-            self.layouts = FR.Layouts.for_checkpoint(self.ck)
+            self.layouts = FR.Layouts.for_checkpoint(self.ck, layouts)
+            self.link_episode_id = layouts is not None   # P5-M8 test layouts: layout_id = episode_id
         else:
             self.model, self.norm, self.ck = M5.load_checkpoint(path, norm_path=self.norm_path)
         self.np_norm = ds.load_norm(self.norm_path)
@@ -123,6 +138,8 @@ class Run:
             return anchor
         if "layout_ids" in val:
             lids = [str(x) for x in val["layout_ids"]]
+        elif self.link_episode_id:
+            lids = [str(x) for x in val["episode_ids"]]
         else:   # p2_cmu_v1 val: same episodes are in the checkpoint's p5_focus_v1 val split
             m = FR.layout_id_map(FR.rpath(self.ck["train_config"]["config"]["splits"]["val"]))
             lids = [m[str(x)] for x in val["episode_ids"]]
@@ -300,8 +317,13 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--dataset", default="p2_cmu_v1", choices=sorted(DATASETS), help="val split to analyse (P5-M6)")
     ap.add_argument("--ckpt-root", default=str(CKPT_ROOT), help="folder holding <run id>/best.pt (P5-M6)")
+    ap.add_argument("--split", default="val", choices=["val", "test"], help="evaluated split (P5-M8)")
+    ap.add_argument("--allow-test", action="store_true", help="required for --split test (approved single run only)")
+    ap.add_argument("--layouts", help="FocusC layouts file for the evaluated split (test: layout_id = episode_id)")
     a = ap.parse_args(argv)
-    set_dataset(a.dataset)
+    if a.split == "test" and not a.allow_test:
+        ap.error("--split test needs --allow-test (only for the approved single test run)")
+    set_dataset(a.dataset, a.split)
     torch.set_num_threads(a.threads)
     val = ds.load_split(VAL, NORM)
     meta_doc = json.loads(META.read_text(encoding="utf-8"))
@@ -313,13 +335,15 @@ def main(argv=None):
     tr = ds.load_split(TRAIN, NORM)
     vd = train_idle_durations(val)
     td = train_idle_durations(tr)
-    summary = {"split": "val", "test_used": False, "sit_to_stand_steps": {
+    summary = {"split": a.split, "test_used": a.split == "test", "sit_to_stand_steps": {
         "train": {"n": len(td), "min": min(td), "median": float(np.median(td)), "max": max(td)},
-        "val": {"n": len(vd), "min": min(vd), "median": float(np.median(vd)), "max": max(vd)}}, "runs": {}}
+        a.split: {"n": len(vd), "min": min(vd), "median": float(np.median(vd)), "max": max(vd)}}, "runs": {}}
     if a.dataset != "p2_cmu_v1":
         summary["dataset"] = a.dataset
+    if a.layouts:
+        summary["layouts"] = FR.Layouts(a.layouts).info()
     for rid in a.runs:
-        res = analyse(Run(rid, a.ckpt_root), val, groups, lab, human_scale)
+        res = analyse(Run(rid, a.ckpt_root, a.layouts), val, groups, lab, human_scale)
         (out / f"{rid}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
         ev = res["sit_events"]
         summary["runs"][rid] = {

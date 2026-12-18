@@ -1,0 +1,42 @@
+{
+  "_note": "P5-M8: protocol p3e1-v1 window rules (unchanged, copied from python/configs/eval_p5_focus_v1.json) on the p2_cmu_v1 test split normalized with p5_focus_v1 statistics, for eval_p5_test_focusnorm.json. 'dataset' only names the window manifest (results/eval_windows/p2_cmu_v1_focusnorm_test.json, not created yet; its window list must equal results/eval_windows/p2_cmu_v1_test.json because the rule uses episode lengths only). Test only after separate approval.",
+  "protocol_id": "p3e1-v1",
+  "dataset": "p2_cmu_v1_focusnorm",
+  "splits": {
+    "test": "data/processed/p2_cmu_v1/test.npz"
+  },
+  "normalization": "data/normalization/p5_focus_v1.json",
+  "preprocess_metadata": "data/metadata/p5_focus_v1_preprocess.json",
+  "sample_rate_hz": 30,
+  "context": 8,
+  "horizons": [
+    1,
+    15,
+    30,
+    60,
+    120
+  ],
+  "window": {
+    "_rule": "Per episode, window starts t0 = start, start+stride, ... while at least horizon 1 fits. Context = states[t0 .. t0+context-1] (GT). Horizon h target = states[t0+context-1+h]. A window is rolled out to max_h = min(max(horizons), n_states - t0 - context) and contributes only to horizons <= max_h. Actions given to the predictor: actions[t0 .. t0+context-2+max_h]; env = the episode's c.",
+    "start": 0,
+    "stride": 15
+  },
+  "chair_threshold": 0.5,
+  "metric_space": "denormalized (train-split statistics in normalization file)",
+  "outputs": {
+    "windows_dir": "results/eval_windows",
+    "metrics_csv": "results/test_final/focusnorm/metrics_test.csv",
+    "details_dir": "results/test_final/focusnorm/eval"
+  },
+  "efficiency": {
+    "_rule": "Latency: model.eval(), torch.inference_mode(), batch 1, FP32. warmup iterations not timed; each timed iteration is wrapped in torch.cuda.synchronize() on CUDA. Report mean/std/median/p95 ms and iteration counts. CPU measured separately with torch.get_num_threads() recorded. Unity rendering FPS is never mixed in.",
+    "warmup": 50,
+    "iters": 200,
+    "rollout_frames": 60,
+    "batch": 1,
+    "devices": [
+      "cuda",
+      "cpu"
+    ]
+  }
+}
