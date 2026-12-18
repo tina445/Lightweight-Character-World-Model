@@ -1,0 +1,197 @@
+{
+ "run_id": "p3t1_C_small_s0",
+ "kind": "C",
+ "stage": "small",
+ "stage_config": {
+  "_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch",
+  "episode_fraction": 0.2,
+  "max_epochs": 5,
+  "subset_seed": 1
+ },
+ "config": {
+  "_note": "P3-T1 training config (PROJECT_SPEC 0.7 initial settings). kind B = single-step loss (w_multi 0), kind C = + multi-step rollout loss (horizon 8). Loss weights are model.default_loss_config(kind); only the overrides below are applied. Stages: overfit (one fixed batch), small (train subset, few epochs), full. Early stopping and model selection use val only; test is never read by train.py.",
+  "dataset": "p2_cmu_v1",
+  "splits": {
+   "train": "data/processed/p2_cmu_v1/train.npz",
+   "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "seed": 0,
+  "context": 8,
+  "horizon": 8,
+  "batch_size": 64,
+  "optimizer": "adam",
+  "lr": 0.001,
+  "precision": "fp32",
+  "max_epochs": 50,
+  "early_stopping": {
+   "monitor": "val_own_total",
+   "patience": 8,
+   "min_delta": 0.0
+  },
+  "grad_clip_norm": null,
+  "loss_overrides": {},
+  "stages": {
+   "overfit": {
+    "_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val",
+    "steps": 500,
+    "batch_seed": 42
+   },
+   "small": {
+    "_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch",
+    "episode_fraction": 0.2,
+    "max_epochs": 5,
+    "subset_seed": 1
+   },
+   "full": {
+    "_rule": "all train windows, max_epochs with early stopping on val"
+   }
+  },
+  "outputs": {
+   "checkpoints_dir": "checkpoints",
+   "history_csv": "results/training_history.csv",
+   "runs_dir": "results/train_runs"
+  },
+  "_config_path": "python/configs/train_p3_base.json"
+ },
+ "seed": 0,
+ "device": {
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6970.0,
+  "gpu_total_mib": 8150.6
+ },
+ "precision": "fp32",
+ "batch_size": 64,
+ "optimizer": "adam",
+ "lr": 0.001,
+ "max_epochs": 5,
+ "early_stopping": {
+  "monitor": "val_own_total",
+  "patience": 8,
+  "min_delta": 0.0
+ },
+ "grad_clip_norm": null,
+ "loss_config": {
+  "w_recon": 1.0,
+  "w_single": 1.0,
+  "w_multi": 1.0,
+  "w_latent": 0.0,
+  "context": 8,
+  "horizon": 8,
+  "group_weights": {
+   "root_position": 1.0,
+   "root_velocity": 1.0,
+   "root_yaw": 1.0,
+   "body_position": 1.0,
+   "body_rotation_6d": 1.0,
+   "muscles": 1.0
+  },
+  "w_binary": 1.0,
+  "rot_loss": "mse"
+ },
+ "data": {
+  "dataset": "p2_cmu_v1",
+  "splits": {
+   "train": "data/processed/p2_cmu_v1/train.npz",
+   "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "sha256": {
+   "train": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+   "val": "bfe9a17ea5c37a3c29e36dde98d7533336813f41a2611ea263f72561700a75e8",
+   "normalization": "f085a5e3415ce48013cd21ec157cd0d5122c838ffe9c9592f87da0bfaadf10e9"
+  },
+  "n_train_windows": 7011,
+  "n_train_episodes": 48,
+  "train_episode_subset": [
+   4,
+   5,
+   6,
+   14,
+   18,
+   27,
+   28,
+   30,
+   46,
+   50,
+   53,
+   55,
+   60,
+   62,
+   66,
+   67,
+   71,
+   85,
+   86,
+   87,
+   91,
+   99,
+   101,
+   115,
+   116,
+   118,
+   134,
+   147,
+   161,
+   163,
+   170,
+   173,
+   175,
+   176,
+   177,
+   180,
+   184,
+   186,
+   189,
+   206,
+   218,
+   219,
+   222,
+   227,
+   230,
+   235,
+   237,
+   238
+  ],
+  "n_val_windows": 4448,
+  "window_gather_checked": 32,
+  "test_used": false
+ },
+ "git": {
+  "head": "915670c16f52ad614f86fea8e66d3b92f9b46b7d",
+  "code_files_tracked": [],
+  "code_committed": false,
+  "note": "code is identified by code_sha256 (files are not committed in git at training time)"
+ },
+ "code_sha256": {
+  "python/train.py": "f3dfd6665563e1cb35b46fef493bbd1436a2d1f46f0c40730bb10f3f97f114ee",
+  "python/model.py": "2a9f6efcde71fceb556699186f12e5a812b57dcc3179e5ec879f2f246199437e",
+  "python/rollout.py": "63ab7e37b61e0ba1cd2cea3628e353f252f79f319fd619c064ed37974a889c36",
+  "python/dataset.py": "9d7b8056f7439b4f32f0a74a0ffc9f14667ab8474f0cd0b6aa9c575f79cee280",
+  "python/evaluate_efficiency.py": "013e05dccdea36c9925441190abfefa7a235c3432866eb8f5620b0ea70e50efe"
+ },
+ "param_count": 120113,
+ "param_breakdown": {
+  "total": 120113,
+  "trainable": 120113,
+  "by_module": {
+   "encoder": 24928,
+   "gru": 66048,
+   "proj": 4128,
+   "decoder_trunk": 10432,
+   "head_cont": 14448,
+   "head_bin": 129
+  }
+ },
+ "started_at": "2026-12-17T13:26:05+09:00",
+ "command": "python.exe python/train.py --kind C --stage small"
+}

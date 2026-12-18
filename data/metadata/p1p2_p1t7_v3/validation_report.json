@@ -1,0 +1,920 @@
+{
+  "validator": "python/tools/validate_recording.py",
+  "supported_schema_versions": [
+    "0.1-draft",
+    "0.1"
+  ],
+  "allowlist": null,
+  "require_eligible": true,
+  "tolerances": {
+    "dt_tol": 0.1,
+    "dt_abs_tol": 0.0001,
+    "quat_tol": 0.001,
+    "vel_abs_tol": 0.001,
+    "vel_rel_tol": 0.01,
+    "range_min": -1.0,
+    "range_max": 1.0,
+    "active_eps": 1e-06,
+    "warn_speed": 5.0,
+    "warn_yaw_rate": 360.0
+  },
+  "files": [
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7101.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 91,
+        "num_states": 92,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 3.0333334915339947,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.5494505494505495,
+          "turn": 0.0,
+          "run": 0.25274725274725274,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.5309139238885026,
+          "max": 2.9702979336402966
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7101",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7102.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 124,
+        "num_states": 125,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 4.133333548903465,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.6935483870967742,
+          "turn": 0.29838709677419356,
+          "run": 0.0,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.5005325841409669,
+          "max": 0.5981251565968589
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7102",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7103.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 200,
+        "num_states": 201,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 6.666667014360428,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.205,
+          "turn": 0.1,
+          "run": 0.0,
+          "sit": 0.005,
+          "stand": 0.005
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.17188870182486,
+          "max": 1.0062523554832656
+        },
+        "chair_occupied_transitions": {
+          "0to1": 1,
+          "1to0": 1
+        },
+        "transition_delays": {
+          "sit": [
+            {
+              "t": 56,
+              "delay_steps": 27,
+              "status": "ok",
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "stand": [
+            {
+              "t": 127,
+              "delay_steps": 11,
+              "status": "ok",
+              "before": 1,
+              "after": 0
+            }
+          ]
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [
+              27
+            ],
+            "truncated": 0,
+            "declared": [
+              27
+            ]
+          },
+          "stand": {
+            "measured": [
+              11
+            ],
+            "truncated": 0,
+            "declared": [
+              11
+            ]
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7103",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7104.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 88,
+        "num_states": 89,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 2.9333334863185883,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.625,
+          "turn": 0.0,
+          "run": 0.2727272727272727,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.773869818288201,
+          "max": 2.684538841885457
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7104",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7105.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 133,
+        "num_states": 134,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 4.4333335645496845,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.6992481203007519,
+          "turn": 0.2857142857142857,
+          "run": 0.0,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.5319976060352782,
+          "max": 0.6382996341971438
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7105",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7106.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 225,
+        "num_states": 226,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 7.500000391155481,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.18222222222222223,
+          "turn": 0.08888888888888889,
+          "run": 0.0,
+          "sit": 0.0044444444444444444,
+          "stand": 0.0044444444444444444
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.14280756216709062,
+          "max": 0.8318175876007506
+        },
+        "chair_occupied_transitions": {
+          "0to1": 1,
+          "1to0": 1
+        },
+        "transition_delays": {
+          "sit": [
+            {
+              "t": 58,
+              "delay_steps": 27,
+              "status": "ok",
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "stand": [
+            {
+              "t": 150,
+              "delay_steps": 11,
+              "status": "ok",
+              "before": 1,
+              "after": 0
+            }
+          ]
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [
+              27
+            ],
+            "truncated": 0,
+            "declared": [
+              27
+            ]
+          },
+          "stand": {
+            "measured": [
+              11
+            ],
+            "truncated": 0,
+            "declared": [
+              11
+            ]
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7106",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7107.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 84,
+        "num_states": 85,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 2.8000001460313797,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.5714285714285714,
+          "turn": 0.0,
+          "run": 0.2976190476190476,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.6627997510467981,
+          "max": 3.072573760263507
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7107",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7108.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 141,
+        "num_states": 142,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 4.700000245124102,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.6737588652482269,
+          "turn": 0.2198581560283688,
+          "run": 0.0,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.6175882220003628,
+          "max": 0.7399770777948219
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7108",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7109.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 215,
+        "num_states": 216,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 7.16666704043746,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.17674418604651163,
+          "turn": 0.09302325581395349,
+          "run": 0.0,
+          "sit": 0.004651162790697674,
+          "stand": 0.004651162790697674
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.14449547976559635,
+          "max": 0.9618054905490406
+        },
+        "chair_occupied_transitions": {
+          "0to1": 1,
+          "1to0": 1
+        },
+        "transition_delays": {
+          "sit": [
+            {
+              "t": 58,
+              "delay_steps": 27,
+              "status": "ok",
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "stand": [
+            {
+              "t": 146,
+              "delay_steps": 11,
+              "status": "ok",
+              "before": 1,
+              "after": 0
+            }
+          ]
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [
+              27
+            ],
+            "truncated": 0,
+            "declared": [
+              27
+            ]
+          },
+          "stand": {
+            "measured": [
+              11
+            ],
+            "truncated": 0,
+            "declared": [
+              11
+            ]
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7109",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7110.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 93,
+        "num_states": 94,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 3.100000161677599,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.5698924731182796,
+          "turn": 0.0,
+          "run": 0.27956989247311825,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.4414706962681155,
+          "max": 2.7928919461046635
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7110",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7111.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 136,
+        "num_states": 137,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 4.533333569765091,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.6985294117647058,
+          "turn": 0.25,
+          "run": 0.0,
+          "sit": 0.0,
+          "stand": 0.0
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.5173744824834016,
+          "max": 0.6193816153278358
+        },
+        "chair_occupied_transitions": {
+          "0to1": 0,
+          "1to0": 0
+        },
+        "transition_delays": {
+          "sit": [],
+          "stand": []
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          },
+          "stand": {
+            "measured": [],
+            "truncated": 0,
+            "declared": []
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7111",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "data\\raw\\p1t7_v3\\p1t7_v3_7112.json",
+      "result": "PASS",
+      "failed_rules": [],
+      "failure_counts": {},
+      "failures": [],
+      "warnings": [],
+      "stats": {
+        "schema_profile": "0.1",
+        "dt_outlier_frames": 0,
+        "dt_outlier_first_t": [],
+        "T": 217,
+        "num_states": 218,
+        "representation": "humanpose",
+        "sample_rate_hz": 30,
+        "chair_enabled": true,
+        "duration_s": 7.233333710581064,
+        "dt_median": 0.03333333507180214,
+        "dt_max_abs_dev": 1.7384688064114862e-09,
+        "action_active_ratio": {
+          "moveForward": 0.17511520737327188,
+          "turn": 0.09216589861751152,
+          "run": 0.0,
+          "sit": 0.004608294930875576,
+          "stand": 0.004608294930875576
+        },
+        "root_speed": {
+          "min": 0.0,
+          "median": 0.1390184473341191,
+          "max": 0.9258622383427176
+        },
+        "chair_occupied_transitions": {
+          "0to1": 1,
+          "1to0": 1
+        },
+        "transition_delays": {
+          "sit": [
+            {
+              "t": 61,
+              "delay_steps": 27,
+              "status": "ok",
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "stand": [
+            {
+              "t": 146,
+              "delay_steps": 11,
+              "status": "ok",
+              "before": 1,
+              "after": 0
+            }
+          ]
+        },
+        "chair_delay_check": {
+          "field": "present",
+          "sit": {
+            "measured": [
+              27
+            ],
+            "truncated": 0,
+            "declared": [
+              27
+            ]
+          },
+          "stand": {
+            "measured": [
+              11
+            ],
+            "truncated": 0,
+            "declared": [
+              11
+            ]
+          }
+        },
+        "motion_source": {
+          "dataset": "cmu",
+          "training_eligible": true,
+          "reasons": []
+        }
+      },
+      "exclusion": {
+        "episode_id": "p1t7_v3_7112",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    }
+  ],
+  "exclusions": "C:\\Users\\user\\Projects\\Lightweight Character World Model\\data\\metadata\\recording_exclusions.json",
+  "summary": {
+    "files": 12,
+    "pass": 12,
+    "fail": 0,
+    "excluded": 0,
+    "pass_eligible_not_excluded": [
+      "p1t7_v3_7101",
+      "p1t7_v3_7102",
+      "p1t7_v3_7103",
+      "p1t7_v3_7104",
+      "p1t7_v3_7105",
+      "p1t7_v3_7106",
+      "p1t7_v3_7107",
+      "p1t7_v3_7108",
+      "p1t7_v3_7109",
+      "p1t7_v3_7110",
+      "p1t7_v3_7111",
+      "p1t7_v3_7112"
+    ]
+  }
+}

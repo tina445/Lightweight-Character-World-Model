@@ -1,0 +1,55 @@
+{
+  "_note": "U4 verified wall bounds. Require verified U4 batch before production.",
+  "dataset": "p5_focus_v1",
+  "existing": {
+    "batch_dir": "data/raw/p2_cmu_v1",
+    "manifest": "results/roundtrip/p2_cmu_v1/manifest.json",
+    "episode_prefix": "p2_cmu_v1_",
+    "train_seeds": [
+      8100,
+      8339
+    ],
+    "val_seeds": [
+      8400,
+      8429
+    ],
+    "require_complete": true,
+    "layout_mode": "manifest_reconstruct",
+    "room_bounds": [
+      -5.752563,
+      -5.782439,
+      5.711513,
+      5.782439
+    ],
+    "table_half_extents": [
+      0.807084,
+      0.376832
+    ],
+    "table_aabb_tol_m": 5e-06
+  },
+  "focus": {
+    "batch_dir": "data/raw/p5_focus_v1",
+    "manifest_jsonl": "data/raw/p5_focus_v1/manifest.jsonl",
+    "layouts_json": "data/raw/p5_focus_v1/layouts.json",
+    "train_seeds": [
+      91000,
+      94999
+    ],
+    "val_seeds": [
+      95000,
+      95999
+    ],
+    "require_val_per_scenario": true
+  },
+  "processed_dir": "data/processed/p5_focus_v1",
+  "normalization_path": "data/normalization/p5_focus_v1.json",
+  "metadata_path": "data/metadata/p5_focus_v1_preprocess.json",
+  "layouts_output_path": "data/metadata/p5_focus_v1_layouts.json",
+  "heldout_plan": "data/metadata/heldout_plan.json",
+  "exclusions": "data/metadata/recording_exclusions.json",
+  "allowlist": "data/metadata/motion_source_allowlist.json",
+  "require_coverage": true,
+  "emit_layout_subset_if_partial": true,
+  "bounds_check_tol_m": 0.05,
+  "fail_on_out_of_bounds": false
+}

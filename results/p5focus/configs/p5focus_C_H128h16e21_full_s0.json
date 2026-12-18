@@ -1,0 +1,61 @@
+{
+ "dataset": "p5_focus_v1",
+ "splits": {
+  "train": "data/processed/p5_focus_v1/train.npz",
+  "val": "data/processed/p5_focus_v1/val.npz"
+ },
+ "normalization": "data/normalization/p5_focus_v1.json",
+ "layouts": "data/metadata/p5_focus_v1_layouts.json",
+ "run_prefix": "p5focus",
+ "seed": 0,
+ "context": 8,
+ "horizon": 16,
+ "batch_size": 64,
+ "optimizer": "adam",
+ "lr": 0.001,
+ "precision": "fp32",
+ "max_epochs": 50,
+ "early_stopping": {
+  "monitor": "val_own_total",
+  "patience": 8,
+  "min_delta": 0.0
+ },
+ "grad_clip_norm": null,
+ "loss_overrides": {
+  "w_delta": 1.0
+ },
+ "model_overrides": {},
+ "stages": {
+  "overfit": {
+   "_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val",
+   "steps": 500,
+   "batch_seed": 42
+  },
+  "small": {
+   "_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch",
+   "episode_fraction": 0.2,
+   "max_epochs": 5,
+   "subset_seed": 1
+  },
+  "full": {
+   "_rule": "all train windows, max_epochs with early stopping on val"
+  }
+ },
+ "outputs": {
+  "checkpoints_dir": "checkpoints",
+  "history_csv": "results/p5focus/history/{run_id}.csv",
+  "merged_history_csv": "results/p5focus/training_history_p5focus.csv",
+  "runs_dir": "results/p5focus/train_runs"
+ },
+ "env_mode": "focus21",
+ "param_limit": 500000,
+ "_note": "P5-T3 variant H128h16e21: candidate H128h16, 21-channel env = 5 anchor + 16 clockwise ranges (0~5 m / 5) recomputed each step from predicted pos/yaw and the static layout (model_p5_focus.FocusC, 136,820 params) on p5_focus_v1. Base: python/configs/train_p5focus_base.json (P5-T3 (lcwm-lead #29, user 965e34f2): same training protocol as P5-T1/T2 (seed 0...). Resolved by python/train_p5_capacity.py from python/configs/train_p5cap.json.",
+ "p5focus": {
+  "variant": "H128h16e21",
+  "overrides": {
+   "horizon": 16,
+   "env_mode": "focus21"
+  },
+  "stage": "full"
+ }
+}

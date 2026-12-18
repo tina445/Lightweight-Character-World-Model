@@ -1,0 +1,20 @@
+{
+  "dataset": "cmu",
+  "dataset_name": "CMU Graphics Lab Motion Capture Database",
+  "provider": "huggingface:gbionics/cmu-fbx",
+  "revision": "d18e9d3d14c08318eaa6c0602a6ead7fac40e58c",
+  "clips": [
+    {"clip": "Idle", "source_clip_id": "113_21", "source_file": "animations/113_21.fbx", "source_sha256": "82e4bdb649c5b8ec958e8b3ba52119fc3e62f99672dd5d2d4a83000ee717a26a", "source_frames": [122, 267], "source_frames_inclusive": true, "loop_pose": true},
+    {"clip": "Walk", "source_clip_id": "16_15", "source_file": "animations/16_15.fbx", "source_sha256": "e237e607ebae52418621cd6bfac82fe5d6d42c51b1ddf3a59c208669d744c01b", "source_frames": [16, 50], "source_frames_inclusive": true, "loop_pose": true},
+    {"clip": "Run", "source_clip_id": "09_01", "source_file": "animations/09_01.fbx", "source_sha256": "b5969596d5713091ca212da901514029ace3b2b4be7f571df3678ac99c10d427", "source_frames": [2, 24], "source_frames_inclusive": true, "loop_pose": true},
+    {"clip": "WalkTurnL90", "source_clip_id": "16_17", "source_file": "animations/16_17.fbx", "source_sha256": "d1ff08029084cd386c71e8f304fceb3005f6a8ce1d5c415e8771d107a89237c1", "source_frames": [1, 129], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "WalkTurnR90", "source_clip_id": "16_19", "source_file": "animations/16_19.fbx", "source_sha256": "0c28010b83c0fd66d8d5107392aba1cb1d034bad227738850700e95fd51fb3fb", "source_frames": [1, 102], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "RunTurnL90", "source_clip_id": "16_41", "source_file": "animations/16_41.fbx", "source_sha256": "2c433fde37374ab50d4c56b716b3d46c6c249be1ae97f73d1d94954ebe4776b0", "source_frames": [1, 39], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "RunTurnR90", "source_clip_id": "16_44", "source_file": "animations/16_44.fbx", "source_sha256": "b87227f0932168e8898732ee9e2d3243d64a47eba53adf48e7f629185c555484", "source_frames": [1, 53], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "RunStop", "source_clip_id": "16_08", "source_file": "animations/16_08.fbx", "source_sha256": "e108ab67ac04b09de9607b45caad5e854d09a6fc2e8bb80c8eaae569ed8ea1cc", "source_frames": [1, 59], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "WalkStop", "source_clip_id": "16_33", "source_file": "animations/16_33.fbx", "source_sha256": "1ae8877eee28b582c9025960549706e1395967642680aa62587130fe43cac3ab", "source_frames": [1, 71], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "SittingDown", "source_clip_id": "113_15", "source_file": "animations/113_15.fbx", "source_sha256": "41ebc7780c72718db231b6b9ea18df2be6d207a60c595e030bd4634fd800feb9", "source_frames": [42, 94], "source_frames_inclusive": true, "loop_pose": false},
+    {"clip": "SittingIdle", "source_clip_id": "113_15", "source_file": "animations/113_15.fbx", "source_sha256": "41ebc7780c72718db231b6b9ea18df2be6d207a60c595e030bd4634fd800feb9", "source_frames": [94, 136], "source_frames_inclusive": true, "loop_pose": true},
+    {"clip": "StandingUp", "source_clip_id": "113_15", "source_file": "animations/113_15.fbx", "source_sha256": "41ebc7780c72718db231b6b9ea18df2be6d207a60c595e030bd4634fd800feb9", "source_frames": [136, 172], "source_frames_inclusive": true, "loop_pose": false}
+  ]
+}

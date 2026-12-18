@@ -1,0 +1,167 @@
+{
+ "task": "P5-T3",
+ "protocol": "docs/agents/briefs/P5/lead_P5-test-protocol.md section 2 (v2, fixed 2026-12-18 02:55)",
+ "decided_at": "2026-12-18T08:25:22+09:00",
+ "split": "val (test not accessed)",
+ "conditions": {
+  "e5": {
+   "1_idle_spont_onsets": {
+    "value": 0,
+    "per_probe": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rule": "== 0",
+    "pass": true,
+    "source": "results/p5focus/idle_probe/e5/p5focus_C_H128h16e5_full_s0.json idle_900[*].spontaneous_onset_count",
+    "torch_threads": 1
+   },
+   "2_stand_release": {
+    "value": "9/9",
+    "rule": "== n_stand (9/9)",
+    "pass": true,
+    "delays": {
+     "8288_idle_sit_ref": {
+      "early_stand_53": 11,
+      "normal_stand_62": 10,
+      "recorded_stand_110": 10
+     },
+     "8102_idle_sit_short": {
+      "early_stand_53": 10,
+      "normal_stand_62": 10,
+      "recorded_stand_61": 10
+     },
+     "8105_idle_sit_long": {
+      "early_stand_53": 10,
+      "normal_stand_62": 10,
+      "recorded_stand_111": 10
+     }
+    },
+    "source": "results/p5focus/idle_probe/e5/p5focus_C_H128h16e5_full_s0.json sit_controls[*].controls.<early_stand_53|normal_stand_62|recorded_stand_<off>>.release_delay_after_stand"
+   },
+   "3_p2val_sit": {
+    "drop_before_stand": 0,
+    "mid_drop": 0,
+    "n": 10,
+    "rule": "drop_before_stand == 0 and mid_drop <= 1",
+    "pass": true,
+    "source": "results/p5focus/long_analysis_p2val/summary.json runs.<id>.sit.events_drop_before_stand / events_with_mid_drop"
+   },
+   "4_reactivity": {
+    "walk_dir_agree_rel_1s": "1",
+    "walk_speed_order_1s": "1",
+    "rule": "both == 1",
+    "pass": true,
+    "source": "results/p5focus/p5focus_val_summary.csv"
+   },
+   "all_pass": true
+  },
+  "e21": {
+   "1_idle_spont_onsets": {
+    "value": 0,
+    "per_probe": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rule": "== 0",
+    "pass": true,
+    "source": "results/p5focus/idle_probe/e21/p5focus_C_H128h16e21_full_s0.json idle_900[*].spontaneous_onset_count",
+    "torch_threads": 1
+   },
+   "2_stand_release": {
+    "value": "9/9",
+    "rule": "== n_stand (9/9)",
+    "pass": true,
+    "delays": {
+     "8288_idle_sit_ref": {
+      "early_stand_53": 10,
+      "normal_stand_62": 10,
+      "recorded_stand_110": 10
+     },
+     "8102_idle_sit_short": {
+      "early_stand_53": 10,
+      "normal_stand_62": 10,
+      "recorded_stand_61": 10
+     },
+     "8105_idle_sit_long": {
+      "early_stand_53": 10,
+      "normal_stand_62": 10,
+      "recorded_stand_111": 10
+     }
+    },
+    "source": "results/p5focus/idle_probe/e21/p5focus_C_H128h16e21_full_s0.json sit_controls[*].controls.<early_stand_53|normal_stand_62|recorded_stand_<off>>.release_delay_after_stand"
+   },
+   "3_p2val_sit": {
+    "drop_before_stand": 0,
+    "mid_drop": 0,
+    "n": 10,
+    "rule": "drop_before_stand == 0 and mid_drop <= 1",
+    "pass": true,
+    "source": "results/p5focus/long_analysis_p2val/summary.json runs.<id>.sit.events_drop_before_stand / events_with_mid_drop"
+   },
+   "4_reactivity": {
+    "walk_dir_agree_rel_1s": "1",
+    "walk_speed_order_1s": "1",
+    "rule": "both == 1",
+    "pass": true,
+    "source": "results/p5focus/p5focus_val_summary.csv"
+   },
+   "all_pass": true
+  }
+ },
+ "fixed_probes_identical_e5_e21": true,
+ "fixed_probes_sha256": "28732f7b8f632e8b9cfcc5204c8087e9249ea21b7f78ed5eefd2c5c67f37088f",
+ "idle_probe_absout_rerun_identical_excl_timing": {
+  "e5": true,
+  "e21": true
+ },
+ "selection": {
+  "h60_root_m": {
+   "e5": 0.0141587,
+   "e21": 0.0170582
+  },
+  "tie_ratio_abs_diff_over_min": 0.20478575010417618,
+  "tie_threshold": 0.05,
+  "tie": false,
+  "params_total": {
+   "e5": 130676,
+   "e21": 136820
+  },
+  "selected": "p5focus_C_H128h16e5_full_s0",
+  "reason": "both pass, smaller h60_root_m"
+ },
+ "code_and_data_unchanged_since_freeze": true,
+ "outputs_sha256": {
+  "results/eval_windows/p5_focus_v1_val.json": "5ddeeb8664cb563e5500a9cfb10af5c021f27229df08ec1dc39af912e11484b4",
+  "results/eval_windows/p5focus_reactivity_val.json": "a7816f48d95a8a12e9dcae330517aaacf166821e956dddfa50d958e6ead24af2",
+  "results/p5focus/runs/p5focus_C_H128h16e5_full_s0.json": "07edc4192d14ca0d00abc44cf15ccae2b5659bcf5b775e611ca05af8b7657238",
+  "results/p5focus/runs/p5focus_C_H128h16e21_full_s0.json": "ae3c42fafa691e4d66da987620c1fa879bc3118e5d7f9d5572a526fb4d32a1e8",
+  "results/p5focus/eval/p5focus_C_H128h16e5_full_s0_val.json": "e33d0f6c1904f8407c9f179c5cce05d59597c5018e9cef51d866b9efe30ac90d",
+  "results/p5focus/eval/p5focus_C_H128h16e21_full_s0_val.json": "505b30239da87c17b067e08bd0f1f1ef81f19e0e8f58eb4a7b3101eb113cb0a3",
+  "results/p5focus/metrics_p5focus.csv": "b245667a44c4fe5899891710532e1a1311c70a495df31bda706c6b7c206e4d6c",
+  "results/p5focus/p5focus_val_summary.csv": "378c4d29c8d371462756761c4069a68dbe954935aa1fd3c72f79224d16c16f8f",
+  "results/p5focus/p5focus_val_table.md": "dc24a60be3469d436f3bb6d4bbe51ea3898c23e8667ed26fdc34766350b5f0cf",
+  "results/p5focus/long_analysis_p2val/summary.json": "360dfeed09ae9933de4637f76738c31d667d3f151e7eac09b67dfb6c4071e5b3",
+  "results/p5focus/long_analysis/summary.json": "6b723247a1e3bbdd1e8928804b5b388ceee2c88cf59aedabb576862ff4e19c66",
+  "results/p5focus/idle_probe/e5/p5focus_C_H128h16e5_full_s0.json": "9e871fb7e6e53484785b3c4472d18510e8e04fdf221cb2dc780430c07aacacbb",
+  "results/p5focus/idle_probe/e21/p5focus_C_H128h16e21_full_s0.json": "7e9633527064fbae557cc57d5105910de380ae32e5006450025895584dcb1ef9",
+  "results/p5focus/idle_probe/e5/fixed_probes.json": "28732f7b8f632e8b9cfcc5204c8087e9249ea21b7f78ed5eefd2c5c67f37088f",
+  "results/p5focus/idle_probe/e21/fixed_probes.json": "28732f7b8f632e8b9cfcc5204c8087e9249ea21b7f78ed5eefd2c5c67f37088f",
+  "results/p5focus/idle_probe_absout/e5/p5focus_C_H128h16e5_full_s0.json": "57c2a9f5a080e4b419296dbcad83f20cdb798d2034cbbcd85ec99081ffd784c0",
+  "results/p5focus/idle_probe_absout/e21/p5focus_C_H128h16e21_full_s0.json": "dd86963c55712d92fc06ceaa33ea93d8501bad6176f5e46520b10f4d0a823ca8",
+  "results/p5focus/sit_drift/sit_drift_report.json": "c1f763c012bee09e1368cb54bc26f0b9b481080a1a527b06d788e78cce85052f",
+  "results/p5focus/eval_frozen.json": "f1db6e5c726c7d0e2cf8538e45b4ccd16672cde7c7cdf3e35c7408c95faba45e",
+  "results/p5focus/eval_logs/steps.tsv": "8ad140243684b9a098db76c418d85eb0948b27bb1243fb13a5b86531e7ae3790",
+  "results/p5focus/eval_logs/run_t3_eval.ps1": "e2880c2ae63dfa5dd567416ec4b641183b64e1b4282f9581aa408302900bc815"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "method": {
+    "fk_engine": "Unity 6000.3.11f1 HumanPoseHandler.SetHumanPose via LCWM.VRMPoseRenderer (Animator Controller = null, Animator.enabled = false)",
+    "avatar_asset": "Assets/Character/character.vrm",
+    "core20_joints": ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head", "LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"],
+    "all54_joint_count": 54,
+    "mpjpe_world_mm": "Mean Euclidean distance ||p_pred - p_gt|| * 1000 across joints in Unity world space (includes global root drift)",
+    "mpjpe_pelvis_mm": "Mean Euclidean distance ||(p_pred - p_pred_hips) - (p_gt - p_gt_hips)|| * 1000 across joints (pelvis-aligned pose error)",
+    "rot_world_deg": "Mean geodesic rotation angle Quaternion.Angle(q_gt_world, q_pred_world) in degrees",
+    "rot_local_deg": "Mean geodesic rotation angle Quaternion.Angle(q_gt_local, q_pred_local) in degrees"
+  },
+  "windows_evaluated": 1,
+  "summary": [
+    {"model": "GT_SelfCheck", "horizon": "h1", "n": 1, "root_pos_err_m": 0.0000, "root_yaw_err_deg": 0.0000, "hips_pos_err_mm": 0.0000, "mpjpe_world_core20_mm": 0.0000, "mpjpe_pelvis_core20_mm": 0.0000, "rot_world_core20_deg": 0.0000, "rot_local_core20_deg": 0.0000, "mpjpe_world_all54_mm": 0.0000, "mpjpe_pelvis_all54_mm": 0.0000, "rot_world_all54_deg": 0.0000, "rot_local_all54_deg": 0.0000},
+    {"model": "GT_SelfCheck", "horizon": "h15", "n": 1, "root_pos_err_m": 0.0000, "root_yaw_err_deg": 0.0000, "hips_pos_err_mm": 0.0000, "mpjpe_world_core20_mm": 0.0000, "mpjpe_pelvis_core20_mm": 0.0000, "rot_world_core20_deg": 0.0000, "rot_local_core20_deg": 0.0000, "mpjpe_world_all54_mm": 0.0000, "mpjpe_pelvis_all54_mm": 0.0000, "rot_world_all54_deg": 0.0000, "rot_local_all54_deg": 0.0000},
+    {"model": "GT_SelfCheck", "horizon": "h30", "n": 1, "root_pos_err_m": 0.0000, "root_yaw_err_deg": 0.0000, "hips_pos_err_mm": 0.0000, "mpjpe_world_core20_mm": 0.0000, "mpjpe_pelvis_core20_mm": 0.0000, "rot_world_core20_deg": 0.0000, "rot_local_core20_deg": 0.0000, "mpjpe_world_all54_mm": 0.0000, "mpjpe_pelvis_all54_mm": 0.0000, "rot_world_all54_deg": 0.0000, "rot_local_all54_deg": 0.0000},
+    {"model": "GT_SelfCheck", "horizon": "h60", "n": 1, "root_pos_err_m": 0.0000, "root_yaw_err_deg": 0.0000, "hips_pos_err_mm": 0.0000, "mpjpe_world_core20_mm": 0.0000, "mpjpe_pelvis_core20_mm": 0.0000, "rot_world_core20_deg": 0.0000, "rot_local_core20_deg": 0.0000, "mpjpe_world_all54_mm": 0.0000, "mpjpe_pelvis_all54_mm": 0.0000, "rot_world_all54_deg": 0.0000, "rot_local_all54_deg": 0.0000},
+    {"model": "GT_SelfCheck", "horizon": "mean_rollout", "n": 88, "root_pos_err_m": 0.0000, "root_yaw_err_deg": 0.0000, "hips_pos_err_mm": 0.0000, "mpjpe_world_core20_mm": 0.0000, "mpjpe_pelvis_core20_mm": 0.0000, "rot_world_core20_deg": 0.0000, "rot_local_core20_deg": 0.0000, "mpjpe_world_all54_mm": 0.0000, "mpjpe_pelvis_all54_mm": 0.0000, "rot_world_all54_deg": 0.0000, "rot_local_all54_deg": 0.0000}
+  ]
+}

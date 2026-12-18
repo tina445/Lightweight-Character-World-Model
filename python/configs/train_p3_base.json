@@ -1,0 +1,30 @@
+{
+  "_note": "P3-T1 training config (PROJECT_SPEC 0.7 initial settings). kind B = single-step loss (w_multi 0), kind C = + multi-step rollout loss (horizon 8). Loss weights are model.default_loss_config(kind); only the overrides below are applied. Stages: overfit (one fixed batch), small (train subset, few epochs), full. Early stopping and model selection use val only; test is never read by train.py.",
+  "dataset": "p2_cmu_v1",
+  "splits": {
+    "train": "data/processed/p2_cmu_v1/train.npz",
+    "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "seed": 0,
+  "context": 8,
+  "horizon": 8,
+  "batch_size": 64,
+  "optimizer": "adam",
+  "lr": 0.001,
+  "precision": "fp32",
+  "max_epochs": 50,
+  "early_stopping": {"monitor": "val_own_total", "patience": 8, "min_delta": 0.0},
+  "grad_clip_norm": null,
+  "loss_overrides": {},
+  "stages": {
+    "overfit": {"_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val", "steps": 500, "batch_seed": 42},
+    "small": {"_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch", "episode_fraction": 0.2, "max_epochs": 5, "subset_seed": 1},
+    "full": {"_rule": "all train windows, max_epochs with early stopping on val"}
+  },
+  "outputs": {
+    "checkpoints_dir": "checkpoints",
+    "history_csv": "results/training_history.csv",
+    "runs_dir": "results/train_runs"
+  }
+}

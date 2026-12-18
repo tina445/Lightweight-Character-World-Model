@@ -1,0 +1,34 @@
+{
+  "_note": "P5-T3 (lcwm-lead #29, user 965e34f2): same training protocol as P5-T1/T2 (seed 0, batch 64, Adam 1e-3, FP32, max 50 epochs, patience 8, w_delta 1, best = own val minimum) on the D4 focus dataset p5_focus_v1 (train 428 ep / 79,960 states, val 52 ep / 9,586 states = val_existing 30 + val_focus 22; train-only normalization). Variants in train_p5focus.json differ only by env_mode (anchor5 = model_p5 C with [B,5] env; focus21 = model_p5_focus.FocusC, 5 anchor + 16 ranges recomputed each step from predicted pos/yaw and the static layout) and the candidate's model/loss overrides. Test and reserved seeds 7200~7299 are never read.",
+  "dataset": "p5_focus_v1",
+  "splits": {
+    "train": "data/processed/p5_focus_v1/train.npz",
+    "val": "data/processed/p5_focus_v1/val.npz"
+  },
+  "normalization": "data/normalization/p5_focus_v1.json",
+  "layouts": "data/metadata/p5_focus_v1_layouts.json",
+  "run_prefix": "p5focus",
+  "seed": 0,
+  "context": 8,
+  "horizon": 8,
+  "batch_size": 64,
+  "optimizer": "adam",
+  "lr": 0.001,
+  "precision": "fp32",
+  "max_epochs": 50,
+  "early_stopping": {"monitor": "val_own_total", "patience": 8, "min_delta": 0.0},
+  "grad_clip_norm": null,
+  "loss_overrides": {"w_delta": 1.0},
+  "model_overrides": {},
+  "stages": {
+    "overfit": {"_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val", "steps": 500, "batch_seed": 42},
+    "small": {"_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch", "episode_fraction": 0.2, "max_epochs": 5, "subset_seed": 1},
+    "full": {"_rule": "all train windows, max_epochs with early stopping on val"}
+  },
+  "outputs": {
+    "checkpoints_dir": "checkpoints",
+    "history_csv": "results/p5focus/history/{run_id}.csv",
+    "merged_history_csv": "results/p5focus/training_history_p5focus.csv",
+    "runs_dir": "results/p5focus/train_runs"
+  }
+}

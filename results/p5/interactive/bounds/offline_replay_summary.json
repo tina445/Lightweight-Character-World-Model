@@ -1,0 +1,66 @@
+{
+  "display_only_not_model_metric": true,
+  "room_walkable_xz": [
+    -5.503,
+    5.462,
+    -5.532,
+    5.532
+  ],
+  "character_radius_m": 0.25,
+  "seed_8288_accepted_table": {
+    "x": -0.5443130731582642,
+    "y": 0.006507664918899536,
+    "z": 2.144490957260132
+  },
+  "seed_8288_accepted_table_yaw": 89.5628433227539,
+  "seed_8288_anchor_xz": [
+    -2.2049,
+    2.1141
+  ],
+  "obstacle_count": 9,
+  "replays": {
+    "drift_walk": {
+      "session": "u2_20261217_172614_auto-drift_walk_real",
+      "steps": 1890,
+      "raw_penetrating_steps": 1503,
+      "display_penetrating_steps": 0,
+      "clamped_steps": 528,
+      "max_step_blocked_m": 0.0777,
+      "max_cum_divergence_m": 11.9632,
+      "final_cum_divergence_m": 11.9632,
+      "max_chair_dist_mismatch_m": 11.9632,
+      "hit_counts": {
+        "Table": 76,
+        "sek4": 59,
+        "wall_+X": 393
+      }
+    },
+    "full": {
+      "session": "u2_20261217_172400_auto-full_real",
+      "steps": 1426,
+      "raw_penetrating_steps": 464,
+      "display_penetrating_steps": 0,
+      "clamped_steps": 135,
+      "max_step_blocked_m": 0.0784,
+      "max_cum_divergence_m": 1.9235,
+      "final_cum_divergence_m": 0.0,
+      "max_chair_dist_mismatch_m": 1.8978,
+      "hit_counts": {
+        "wall_+Z": 100,
+        "Table": 35
+      }
+    },
+    "ref_stand110": {
+      "session": "u2_20261217_232326_auto-ref_stand110_real",
+      "steps": 200,
+      "raw_penetrating_steps": 0,
+      "display_penetrating_steps": 0,
+      "clamped_steps": 0,
+      "max_step_blocked_m": 0.0,
+      "max_cum_divergence_m": 0.0,
+      "final_cum_divergence_m": 0.0,
+      "max_chair_dist_mismatch_m": 0.0,
+      "hit_counts": {}
+    }
+  }
+}

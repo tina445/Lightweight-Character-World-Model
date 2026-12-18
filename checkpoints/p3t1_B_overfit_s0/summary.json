@@ -1,0 +1,66 @@
+{
+ "first": {
+  "recon": 0.9578202366828918,
+  "recon/root_position": 1.0701311826705933,
+  "recon/root_velocity": 1.0721733570098877,
+  "recon/root_yaw": 1.0078926086425781,
+  "recon/body_position": 1.0622855424880981,
+  "recon/body_rotation_6d": 0.9086613655090332,
+  "recon/muscles": 0.9052672386169434,
+  "recon/chair_occupied": 0.6783303618431091,
+  "single": 0.957129716873169,
+  "single/root_position": 1.0726674795150757,
+  "single/root_velocity": 1.0679492950439453,
+  "single/root_yaw": 1.0077311992645264,
+  "single/body_position": 1.0645883083343506,
+  "single/body_rotation_6d": 0.9035112261772156,
+  "single/muscles": 0.9070340394973755,
+  "single/chair_occupied": 0.6764265298843384,
+  "total": 1.914949893951416
+ },
+ "last": {
+  "recon": 0.014453927055001259,
+  "recon/root_position": 0.005566124338656664,
+  "recon/root_velocity": 0.007960631512105465,
+  "recon/root_yaw": 0.0075617143884301186,
+  "recon/body_position": 0.006725153885781765,
+  "recon/body_rotation_6d": 0.012780915014445782,
+  "recon/muscles": 0.059888746589422226,
+  "recon/chair_occupied": 0.0006942017353139818,
+  "single": 0.0164509117603302,
+  "single/root_position": 0.0056169526651501656,
+  "single/root_velocity": 0.01123046875,
+  "single/root_yaw": 0.007774592377245426,
+  "single/body_position": 0.007555963471531868,
+  "single/body_rotation_6d": 0.014801889657974243,
+  "single/muscles": 0.0667475238442421,
+  "single/chair_occupied": 0.001428991206921637,
+  "total": 0.03090483881533146
+ },
+ "ratio_total": 0.01613871930171534,
+ "run_id": "p3t1_B_overfit_s0",
+ "kind": "B",
+ "stage": "overfit",
+ "param_count": 120113,
+ "meter": {
+  "train_time_s": 16.24347659999694,
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6988.0,
+  "gpu_total_mib": 8150.6,
+  "peak_vram_allocated_mib": 94.796875,
+  "peak_vram_reserved_mib": 98.0
+ },
+ "finished_at": "2026-12-17T13:24:55+09:00",
+ "checkpoint_bytes": {
+  "last.pt": 1473061
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "_note": "P5-T2 explicit expansion experiments (lcwm-lead P5-T2, user fa695259). Each variant = train_p5_base.json (identical data, windows, seed 0, batch 64, Adam 1e-3, FP32, max 50 epochs, patience 8, w_delta 1) plus ONLY the listed change. Reference: P5-T1 p5t1_C_full_s0 (H128, horizon 8). Model C only, latent 32 kept. param_limit 1,100,000 applies to these runs only (default 500,000 and python/train_p5.py default path unchanged); runs above 500,000 are flagged exceeds_default_500k in config.json and reports. Outputs use p5cap run ids and results/p5cap paths only.",
+  "base_config": "python/configs/train_p5_base.json",
+  "kind": "C",
+  "param_limit": 1100000,
+  "run_prefix": "p5cap",
+  "outputs": {
+    "checkpoints_dir": "checkpoints",
+    "history_csv": "results/p5cap/history/{run_id}.csv",
+    "merged_history_csv": "results/p5cap/training_history_p5cap.csv",
+    "runs_dir": "results/p5cap/train_runs",
+    "resolved_configs_dir": "results/p5cap/configs"
+  },
+  "variants": {
+    "H256": {
+      "model_overrides": {
+        "C": {
+          "hidden_dim": 256
+        }
+      },
+      "_change": "GRU hidden 128 -> 256 (308,852 params)"
+    },
+    "H384": {
+      "model_overrides": {
+        "C": {
+          "hidden_dim": 384
+        }
+      },
+      "_change": "GRU hidden 128 -> 384 (585,332 params, > 500k)"
+    },
+    "H512": {
+      "model_overrides": {
+        "C": {
+          "hidden_dim": 512
+        }
+      },
+      "_change": "GRU hidden 128 -> 512 (960,116 params, > 500k)"
+    },
+    "H128h16": {
+      "horizon": 16,
+      "_change": "multi-step rollout horizon 8 -> 16 via config only (model-dev P5-M3: bit-identical to p5_long.loss_config_h16); windows of 8+16 states, single-step term spans 24 steps, 8 fewer windows per episode"
+    },
+    "H128sitw": {
+      "loss_override": {
+        "module": "p5_long",
+        "loss_config": "loss_config_sitw",
+        "loss": "compute_loss"
+      },
+      "_change": "sit-transition loss weighting, model-dev P5-M3 python/p5_long.py loss_config_sitw: sit_weight {w 4.49 (train balance (1-p)/p, p=0.1821), sit_steps 52, stand_steps 36}; weighted mean on single/multi state + delta terms, recon unweighted; GT used in the loss only"
+    }
+  }
+}

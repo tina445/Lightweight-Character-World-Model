@@ -1,0 +1,983 @@
+{
+ "protocol_id": "p5e1-v1",
+ "config": "python/configs/eval_p5_test_focusnorm.json",
+ "dataset": "p5_focus_v1",
+ "split": "test",
+ "npz_sha256": "ce7cbfdde44522c3a39889196890c59e0aa11f2a2f83d5df8495e85ccf59e1f4",
+ "train_npz_sha256": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+ "normalization_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+ "context": 8,
+ "reactivity": {
+  "_rule": "Probe starts per val episode, in episode order: for each context type, every t0 (stride 1) whose C context states and the C-1 context actions satisfy the type; take the first eligible t0, then the next one at least min_gap frames later, up to per_episode_max. The context must have chair_occupied = 0 in all C states and no sit/stand action. Branch convention (one rule for every model, never mixed): branch point = the last context state s_(C-1) (GT, the same pose for every model); all branches share the recorded context actions a_0..a_(C-2) and use the branch action from a_(C-1) on (a_(C-1) is the input of the first prediction s_hat_C). Branch step k = s_hat_(C-1+k), k = 1 is the first reaction, markers count k. Each branch is the ordinary rollout with its actions spliced in after the prefix (its own warm-up, nothing shared). Displacement/yaw are measured from GT s_(C-1). Recorded GT after the context is never used for branch metrics.",
+  "context_types": {
+   "idle": {
+    "rule": "all C-1 context actions are zero and GT root moves < idle_max_disp_m over the C context states",
+    "idle_max_disp_m": 0.02
+   },
+   "walk": {
+    "rule": "all C-1 context actions have moveForward >= 0.5, run = 0, |turn| <= 0.05"
+   }
+  },
+  "per_episode_max": 2,
+  "min_gap": 30,
+  "branch_steps": 60,
+  "markers": {
+   "0.5s": 15,
+   "1s": 30,
+   "2s": 60
+  },
+  "branches": {
+   "stop": [
+    0.0,
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "straight": [
+    0.9,
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "run": [
+    0.9,
+    0.0,
+    1,
+    0,
+    0
+   ],
+   "turn_left": [
+    0.9,
+    -1.0,
+    0,
+    0,
+    0
+   ],
+   "turn_right": [
+    0.9,
+    1.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "_branch_note": "moveForward 0.9 (not P4's 1.0): train moveForward lies in 0.56-0.95 and walk speed depends on it (train median 0.29 m/s at 0.5-0.7, 0.62 m/s at 0.85-0.95), so 1.0 would be an extrapolation. Gates of contract 4 hold.",
+  "sign_convention": "turn > 0 increases root yaw (val data: corr(turn, dyaw) = 1.0); forward = (sin yaw, 0, cos yaw) in x,z; turn_right = turn +1",
+  "thresholds": {
+   "latency_disp_m": 0.05,
+   "latency_yaw_deg": 5.0,
+   "direction_yaw_deg": 5.0
+  },
+  "plausibility": {
+   "_rule": "GT-free sanity of every predicted trajectory (branches and real-action rollouts): per-frame root speed vs train max, yaw rate vs contract limit 360 deg/s, active muscles outside the train [min, max] widened by muscle_margin of the range.",
+   "yaw_rate_limit_deg_s": 360.0,
+   "speed_factor_of_train_max": 1.5,
+   "muscle_margin": 0.1
+  }
+ },
+ "n_probes": 106,
+ "n_by_type": {
+  "idle": 60,
+  "walk": 46
+ },
+ "n_episodes": 30,
+ "probes": [
+  {
+   "episode": 0,
+   "episode_id": "p2_cmu_v1_7200",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 0,
+   "episode_id": "p2_cmu_v1_7200",
+   "t0": 78,
+   "context_type": "idle"
+  },
+  {
+   "episode": 0,
+   "episode_id": "p2_cmu_v1_7200",
+   "t0": 15,
+   "context_type": "walk"
+  },
+  {
+   "episode": 1,
+   "episode_id": "p2_cmu_v1_7201",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 1,
+   "episode_id": "p2_cmu_v1_7201",
+   "t0": 119,
+   "context_type": "idle"
+  },
+  {
+   "episode": 1,
+   "episode_id": "p2_cmu_v1_7201",
+   "t0": 27,
+   "context_type": "walk"
+  },
+  {
+   "episode": 1,
+   "episode_id": "p2_cmu_v1_7201",
+   "t0": 80,
+   "context_type": "walk"
+  },
+  {
+   "episode": 2,
+   "episode_id": "p2_cmu_v1_7202",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 2,
+   "episode_id": "p2_cmu_v1_7202",
+   "t0": 177,
+   "context_type": "idle"
+  },
+  {
+   "episode": 2,
+   "episode_id": "p2_cmu_v1_7202",
+   "t0": 19,
+   "context_type": "walk"
+  },
+  {
+   "episode": 3,
+   "episode_id": "p2_cmu_v1_7203",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 3,
+   "episode_id": "p2_cmu_v1_7203",
+   "t0": 83,
+   "context_type": "idle"
+  },
+  {
+   "episode": 3,
+   "episode_id": "p2_cmu_v1_7203",
+   "t0": 19,
+   "context_type": "walk"
+  },
+  {
+   "episode": 3,
+   "episode_id": "p2_cmu_v1_7203",
+   "t0": 49,
+   "context_type": "walk"
+  },
+  {
+   "episode": 4,
+   "episode_id": "p2_cmu_v1_7204",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 4,
+   "episode_id": "p2_cmu_v1_7204",
+   "t0": 115,
+   "context_type": "idle"
+  },
+  {
+   "episode": 4,
+   "episode_id": "p2_cmu_v1_7204",
+   "t0": 16,
+   "context_type": "walk"
+  },
+  {
+   "episode": 4,
+   "episode_id": "p2_cmu_v1_7204",
+   "t0": 75,
+   "context_type": "walk"
+  },
+  {
+   "episode": 5,
+   "episode_id": "p2_cmu_v1_7205",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 5,
+   "episode_id": "p2_cmu_v1_7205",
+   "t0": 209,
+   "context_type": "idle"
+  },
+  {
+   "episode": 5,
+   "episode_id": "p2_cmu_v1_7205",
+   "t0": 24,
+   "context_type": "walk"
+  },
+  {
+   "episode": 6,
+   "episode_id": "p2_cmu_v1_7206",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 6,
+   "episode_id": "p2_cmu_v1_7206",
+   "t0": 96,
+   "context_type": "idle"
+  },
+  {
+   "episode": 6,
+   "episode_id": "p2_cmu_v1_7206",
+   "t0": 22,
+   "context_type": "walk"
+  },
+  {
+   "episode": 7,
+   "episode_id": "p2_cmu_v1_7207",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 7,
+   "episode_id": "p2_cmu_v1_7207",
+   "t0": 126,
+   "context_type": "idle"
+  },
+  {
+   "episode": 7,
+   "episode_id": "p2_cmu_v1_7207",
+   "t0": 20,
+   "context_type": "walk"
+  },
+  {
+   "episode": 7,
+   "episode_id": "p2_cmu_v1_7207",
+   "t0": 50,
+   "context_type": "walk"
+  },
+  {
+   "episode": 8,
+   "episode_id": "p2_cmu_v1_7208",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 8,
+   "episode_id": "p2_cmu_v1_7208",
+   "t0": 185,
+   "context_type": "idle"
+  },
+  {
+   "episode": 8,
+   "episode_id": "p2_cmu_v1_7208",
+   "t0": 17,
+   "context_type": "walk"
+  },
+  {
+   "episode": 9,
+   "episode_id": "p2_cmu_v1_7209",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 9,
+   "episode_id": "p2_cmu_v1_7209",
+   "t0": 111,
+   "context_type": "idle"
+  },
+  {
+   "episode": 9,
+   "episode_id": "p2_cmu_v1_7209",
+   "t0": 28,
+   "context_type": "walk"
+  },
+  {
+   "episode": 10,
+   "episode_id": "p2_cmu_v1_7210",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 10,
+   "episode_id": "p2_cmu_v1_7210",
+   "t0": 127,
+   "context_type": "idle"
+  },
+  {
+   "episode": 10,
+   "episode_id": "p2_cmu_v1_7210",
+   "t0": 30,
+   "context_type": "walk"
+  },
+  {
+   "episode": 10,
+   "episode_id": "p2_cmu_v1_7210",
+   "t0": 60,
+   "context_type": "walk"
+  },
+  {
+   "episode": 11,
+   "episode_id": "p2_cmu_v1_7211",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 11,
+   "episode_id": "p2_cmu_v1_7211",
+   "t0": 185,
+   "context_type": "idle"
+  },
+  {
+   "episode": 11,
+   "episode_id": "p2_cmu_v1_7211",
+   "t0": 20,
+   "context_type": "walk"
+  },
+  {
+   "episode": 12,
+   "episode_id": "p2_cmu_v1_7212",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 12,
+   "episode_id": "p2_cmu_v1_7212",
+   "t0": 110,
+   "context_type": "idle"
+  },
+  {
+   "episode": 12,
+   "episode_id": "p2_cmu_v1_7212",
+   "t0": 26,
+   "context_type": "walk"
+  },
+  {
+   "episode": 12,
+   "episode_id": "p2_cmu_v1_7212",
+   "t0": 56,
+   "context_type": "walk"
+  },
+  {
+   "episode": 13,
+   "episode_id": "p2_cmu_v1_7213",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 13,
+   "episode_id": "p2_cmu_v1_7213",
+   "t0": 125,
+   "context_type": "idle"
+  },
+  {
+   "episode": 13,
+   "episode_id": "p2_cmu_v1_7213",
+   "t0": 19,
+   "context_type": "walk"
+  },
+  {
+   "episode": 13,
+   "episode_id": "p2_cmu_v1_7213",
+   "t0": 83,
+   "context_type": "walk"
+  },
+  {
+   "episode": 14,
+   "episode_id": "p2_cmu_v1_7214",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 14,
+   "episode_id": "p2_cmu_v1_7214",
+   "t0": 186,
+   "context_type": "idle"
+  },
+  {
+   "episode": 14,
+   "episode_id": "p2_cmu_v1_7214",
+   "t0": 24,
+   "context_type": "walk"
+  },
+  {
+   "episode": 15,
+   "episode_id": "p2_cmu_v1_7215",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 15,
+   "episode_id": "p2_cmu_v1_7215",
+   "t0": 91,
+   "context_type": "idle"
+  },
+  {
+   "episode": 15,
+   "episode_id": "p2_cmu_v1_7215",
+   "t0": 30,
+   "context_type": "walk"
+  },
+  {
+   "episode": 16,
+   "episode_id": "p2_cmu_v1_7216",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 16,
+   "episode_id": "p2_cmu_v1_7216",
+   "t0": 130,
+   "context_type": "idle"
+  },
+  {
+   "episode": 16,
+   "episode_id": "p2_cmu_v1_7216",
+   "t0": 23,
+   "context_type": "walk"
+  },
+  {
+   "episode": 16,
+   "episode_id": "p2_cmu_v1_7216",
+   "t0": 53,
+   "context_type": "walk"
+  },
+  {
+   "episode": 17,
+   "episode_id": "p2_cmu_v1_7217",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 17,
+   "episode_id": "p2_cmu_v1_7217",
+   "t0": 197,
+   "context_type": "idle"
+  },
+  {
+   "episode": 17,
+   "episode_id": "p2_cmu_v1_7217",
+   "t0": 26,
+   "context_type": "walk"
+  },
+  {
+   "episode": 18,
+   "episode_id": "p2_cmu_v1_7218",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 18,
+   "episode_id": "p2_cmu_v1_7218",
+   "t0": 113,
+   "context_type": "idle"
+  },
+  {
+   "episode": 18,
+   "episode_id": "p2_cmu_v1_7218",
+   "t0": 23,
+   "context_type": "walk"
+  },
+  {
+   "episode": 18,
+   "episode_id": "p2_cmu_v1_7218",
+   "t0": 94,
+   "context_type": "walk"
+  },
+  {
+   "episode": 19,
+   "episode_id": "p2_cmu_v1_7219",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 19,
+   "episode_id": "p2_cmu_v1_7219",
+   "t0": 130,
+   "context_type": "idle"
+  },
+  {
+   "episode": 19,
+   "episode_id": "p2_cmu_v1_7219",
+   "t0": 22,
+   "context_type": "walk"
+  },
+  {
+   "episode": 19,
+   "episode_id": "p2_cmu_v1_7219",
+   "t0": 87,
+   "context_type": "walk"
+  },
+  {
+   "episode": 20,
+   "episode_id": "p2_cmu_v1_7220",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 20,
+   "episode_id": "p2_cmu_v1_7220",
+   "t0": 182,
+   "context_type": "idle"
+  },
+  {
+   "episode": 20,
+   "episode_id": "p2_cmu_v1_7220",
+   "t0": 29,
+   "context_type": "walk"
+  },
+  {
+   "episode": 21,
+   "episode_id": "p2_cmu_v1_7221",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 21,
+   "episode_id": "p2_cmu_v1_7221",
+   "t0": 122,
+   "context_type": "idle"
+  },
+  {
+   "episode": 21,
+   "episode_id": "p2_cmu_v1_7221",
+   "t0": 27,
+   "context_type": "walk"
+  },
+  {
+   "episode": 21,
+   "episode_id": "p2_cmu_v1_7221",
+   "t0": 105,
+   "context_type": "walk"
+  },
+  {
+   "episode": 22,
+   "episode_id": "p2_cmu_v1_7222",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 22,
+   "episode_id": "p2_cmu_v1_7222",
+   "t0": 116,
+   "context_type": "idle"
+  },
+  {
+   "episode": 22,
+   "episode_id": "p2_cmu_v1_7222",
+   "t0": 26,
+   "context_type": "walk"
+  },
+  {
+   "episode": 22,
+   "episode_id": "p2_cmu_v1_7222",
+   "t0": 94,
+   "context_type": "walk"
+  },
+  {
+   "episode": 23,
+   "episode_id": "p2_cmu_v1_7223",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 23,
+   "episode_id": "p2_cmu_v1_7223",
+   "t0": 167,
+   "context_type": "idle"
+  },
+  {
+   "episode": 23,
+   "episode_id": "p2_cmu_v1_7223",
+   "t0": 24,
+   "context_type": "walk"
+  },
+  {
+   "episode": 24,
+   "episode_id": "p2_cmu_v1_7224",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 24,
+   "episode_id": "p2_cmu_v1_7224",
+   "t0": 100,
+   "context_type": "idle"
+  },
+  {
+   "episode": 24,
+   "episode_id": "p2_cmu_v1_7224",
+   "t0": 21,
+   "context_type": "walk"
+  },
+  {
+   "episode": 24,
+   "episode_id": "p2_cmu_v1_7224",
+   "t0": 80,
+   "context_type": "walk"
+  },
+  {
+   "episode": 25,
+   "episode_id": "p2_cmu_v1_7225",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 25,
+   "episode_id": "p2_cmu_v1_7225",
+   "t0": 128,
+   "context_type": "idle"
+  },
+  {
+   "episode": 25,
+   "episode_id": "p2_cmu_v1_7225",
+   "t0": 31,
+   "context_type": "walk"
+  },
+  {
+   "episode": 25,
+   "episode_id": "p2_cmu_v1_7225",
+   "t0": 61,
+   "context_type": "walk"
+  },
+  {
+   "episode": 26,
+   "episode_id": "p2_cmu_v1_7226",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 26,
+   "episode_id": "p2_cmu_v1_7226",
+   "t0": 172,
+   "context_type": "idle"
+  },
+  {
+   "episode": 26,
+   "episode_id": "p2_cmu_v1_7226",
+   "t0": 27,
+   "context_type": "walk"
+  },
+  {
+   "episode": 27,
+   "episode_id": "p2_cmu_v1_7227",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 27,
+   "episode_id": "p2_cmu_v1_7227",
+   "t0": 116,
+   "context_type": "idle"
+  },
+  {
+   "episode": 27,
+   "episode_id": "p2_cmu_v1_7227",
+   "t0": 24,
+   "context_type": "walk"
+  },
+  {
+   "episode": 27,
+   "episode_id": "p2_cmu_v1_7227",
+   "t0": 92,
+   "context_type": "walk"
+  },
+  {
+   "episode": 28,
+   "episode_id": "p2_cmu_v1_7228",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 28,
+   "episode_id": "p2_cmu_v1_7228",
+   "t0": 107,
+   "context_type": "idle"
+  },
+  {
+   "episode": 28,
+   "episode_id": "p2_cmu_v1_7228",
+   "t0": 22,
+   "context_type": "walk"
+  },
+  {
+   "episode": 28,
+   "episode_id": "p2_cmu_v1_7228",
+   "t0": 83,
+   "context_type": "walk"
+  },
+  {
+   "episode": 29,
+   "episode_id": "p2_cmu_v1_7229",
+   "t0": 0,
+   "context_type": "idle"
+  },
+  {
+   "episode": 29,
+   "episode_id": "p2_cmu_v1_7229",
+   "t0": 160,
+   "context_type": "idle"
+  },
+  {
+   "episode": 29,
+   "episode_id": "p2_cmu_v1_7229",
+   "t0": 20,
+   "context_type": "walk"
+  }
+ ],
+ "train_reference": {
+  "walk_speed_m_s": {
+   "n": 2206,
+   "n_valid": 2206,
+   "mean": 0.6254034026075502,
+   "std": 0.08276233130883662,
+   "median": 0.6218624509120549
+  },
+  "run_speed_m_s": {
+   "n": 793,
+   "n_valid": 793,
+   "mean": 2.3847482855021536,
+   "std": 0.17380728952931884,
+   "median": 2.3629427678380712
+  },
+  "yaw_rate_deg_s_per_turn": {
+   "n": 1006,
+   "n_valid": 1006,
+   "mean": 82.69993474059237,
+   "std": 0.0003217788770220745,
+   "median": 82.69996763931294
+  },
+  "latency_frames": {
+   "walk_start": {
+    "n": 240,
+    "n_valid": 240,
+    "mean": 7.2,
+    "std": 0.9669539802906859,
+    "median": 7.0,
+    "censored": 0,
+    "n_events": 240
+   },
+   "run_onset": {
+    "n": 80,
+    "n_valid": 80,
+    "mean": 2.8,
+    "std": 0.5787918451395112,
+    "median": 3.0,
+    "censored": 0,
+    "n_events": 80
+   },
+   "turn_onset": {
+    "n": 160,
+    "n_valid": 160,
+    "mean": 2.35625,
+    "std": 0.4788903188622631,
+    "median": 2.0,
+    "censored": 0,
+    "n_events": 160
+   },
+   "stop": {
+    "n": 122,
+    "n_valid": 122,
+    "mean": 5.295081967213115,
+    "std": 1.781915181649466,
+    "median": 5.0,
+    "censored": 0,
+    "n_events": 122
+   }
+  },
+  "train_ranges": {
+   "muscle_min": [
+    -0.892516553401947,
+    -0.4124689996242523,
+    -0.2017699033021927,
+    -0.1315392404794693,
+    -0.12303191423416138,
+    -0.14627008140087128,
+    -1.366037849948043e-06,
+    -0.004117310978472233,
+    -0.017393365502357483,
+    -0.14156928658485413,
+    -0.0630468875169754,
+    -0.06384960561990738,
+    -0.32000091671943665,
+    -0.11385512351989746,
+    -0.11999843269586563,
+    -2.13176645047497e-06,
+    -1.1952415661653504e-06,
+    -2.1451060092658736e-06,
+    -1.707552087282238e-06,
+    0.0,
+    0.0,
+    -0.9357680678367615,
+    -0.18934769928455353,
+    -0.27300965785980225,
+    -0.4303516745567322,
+    -0.260773628950119,
+    -0.5955658555030823,
+    -0.09893254935741425,
+    -4.2955485923812375e-07,
+    -0.9775305986404419,
+    -0.2501380145549774,
+    -0.377555251121521,
+    -0.32452526688575745,
+    -0.20560011267662048,
+    -0.5655920505523682,
+    -0.03633400797843933,
+    -4.2955485923812375e-07,
+    -2.934846861535334e-06,
+    -4.290212473279098e-06,
+    -0.8012429475784302,
+    -0.2907821834087372,
+    -0.18020442128181458,
+    -0.33941778540611267,
+    -0.39929163455963135,
+    -0.06583138555288315,
+    -0.11177132278680801,
+    -2.895714942496852e-06,
+    -4.2830970414797775e-06,
+    -0.8112818598747253,
+    -0.30797430872917175,
+    -0.15422597527503967,
+    -0.24974395334720612,
+    -1.0119174718856812,
+    -0.12721313536167145,
+    -0.5964150428771973,
+    -1.1099056109742378e-06,
+    -9.562264722262626e-07,
+    -5.549528623305378e-07,
+    -5.122641937305161e-07,
+    -4.3412396166786493e-07,
+    -1.1125738410555641e-06,
+    -3.570173987554881e-07,
+    -5.68068344364292e-07,
+    -4.24719729608114e-07,
+    -2.8953222681593616e-06,
+    -4.5534594050877786e-07,
+    -4.5534594050877786e-07,
+    -4.1515815496495634e-07,
+    -2.8541244319058023e-06,
+    -5.312369353305257e-07,
+    -6.071278448871453e-07,
+    -4.939779501000885e-07,
+    -1.0933944167845766e-06,
+    -5.312367079568503e-07,
+    -6.830187544437649e-07,
+    1.7075473124350538e-07,
+    -8.19622698600142e-07,
+    -5.976415877739782e-07,
+    -5.122640800436784e-07,
+    -3.8439824834313185e-07,
+    -1.1099057246610755e-06,
+    -4.778204356625793e-07,
+    -4.1858851318465895e-07,
+    -3.272301398737909e-07,
+    -2.9028303742961725e-06,
+    -4.5534594050877786e-07,
+    -4.5534594050877786e-07,
+    -4.098114061434899e-07,
+    -2.8459126042434946e-06,
+    -5.312369353305257e-07,
+    -6.071278448871453e-07,
+    -4.6475375370391703e-07,
+    -1.1099057246610755e-06,
+    -5.312369921739446e-07,
+    -6.830190386608592e-07
+   ],
+   "muscle_max": [
+    0.2115657925605774,
+    0.25616255402565,
+    0.30665385723114014,
+    0.4626149535179138,
+    0.08069061487913132,
+    0.1694047451019287,
+    0.006904194131493568,
+    0.003558008698746562,
+    0.016199791803956032,
+    0.16490934789180756,
+    0.057826895266771317,
+    0.030765490606427193,
+    0.2155044674873352,
+    0.1096242368221283,
+    0.10540565848350525,
+    7.168140996327566e-07,
+    5.122589641359809e-07,
+    7.221501050480583e-07,
+    1.7079119629670458e-07,
+    0.0,
+    0.0,
+    1.1028882265090942,
+    0.5394313335418701,
+    0.41081464290618896,
+    0.9332893490791321,
+    0.13422074913978577,
+    0.8140175938606262,
+    0.027176180854439735,
+    2.1451062082178396e-07,
+    1.167816400527954,
+    0.19424296915531158,
+    0.17730331420898438,
+    0.9165664315223694,
+    0.11296099424362183,
+    0.6506260633468628,
+    0.013137632980942726,
+    2.1451062082178396e-07,
+    1.7769164060155163e-06,
+    3.592964048948488e-06,
+    -0.2696516811847687,
+    0.8131839036941528,
+    0.16757084429264069,
+    0.8641666769981384,
+    0.18492527306079865,
+    0.17169436812400818,
+    0.07056491822004318,
+    1.7448993503421661e-06,
+    4.304441063140985e-06,
+    -0.36643919348716736,
+    0.6523317694664001,
+    0.4566159248352051,
+    0.8333263993263245,
+    -0.10057269036769867,
+    -0.004873028490692377,
+    -0.005823200568556786,
+    6.830189249740215e-07,
+    4.09811349300071e-07,
+    2.927224045379262e-07,
+    2.9272234769450733e-07,
+    1.8349463459799153e-07,
+    5.389447323977947e-07,
+    8.572939691475767e-07,
+    1.9084376390310354e-07,
+    1.9329969802583946e-07,
+    1.4270648307501688e-06,
+    3.035639508652821e-07,
+    3.035639508652821e-07,
+    2.0757907748247817e-07,
+    1.3956108659840538e-06,
+    2.2767292762182478e-07,
+    1.5178197543264105e-07,
+    2.6110055273420585e-07,
+    5.562991418628371e-07,
+    2.276731265737908e-07,
+    2.2767309815208137e-07,
+    1.963679551408859e-06,
+    5.46415151347901e-07,
+    2.439353181671322e-07,
+    2.927223192727979e-07,
+    2.9862067663088965e-07,
+    5.549529760173755e-07,
+    2.0527252786450845e-07,
+    3.404186088573624e-07,
+    2.1918505410667422e-07,
+    1.4229560747480718e-06,
+    3.0356392244357266e-07,
+    3.0356392244357266e-07,
+    2.0490570307174494e-07,
+    1.4229563021217473e-06,
+    2.2767292762182478e-07,
+    1.5178197543264105e-07,
+    2.8656714334829303e-07,
+    5.549529760173755e-07,
+    2.2767279972413235e-07,
+    2.2767278551327763e-07
+   ],
+   "root_speed_max_m_s": 3.1980040073394775
+  }
+ },
+ "created_at": "2026-12-18T12:19:25+09:00"
+}

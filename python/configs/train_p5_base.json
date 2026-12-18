@@ -1,0 +1,33 @@
+{
+  "_note": "P5-T1 training config for A/B/C (lcwm-lead P5-T1 brief). Identical to P3 (train_p3_base.json) in data, windows, seed, batch, optimizer, precision, epochs and stopping; loss = model_p5.default_loss_config(kind) with the common w_delta = 1 and no other overrides (no tuning). A: single + delta (no recon), B: recon + single + delta, C: B + multi-step (horizon 8) + delta. Early stopping and best checkpoint use the model's own val objective (sample-weighted mean of compute_loss total); totals are never compared across kinds. Test is never read.",
+  "dataset": "p2_cmu_v1",
+  "splits": {
+    "train": "data/processed/p2_cmu_v1/train.npz",
+    "val": "data/processed/p2_cmu_v1/val.npz"
+  },
+  "normalization": "data/normalization/p2_cmu_v1.json",
+  "run_prefix": "p5t1",
+  "seed": 0,
+  "context": 8,
+  "horizon": 8,
+  "batch_size": 64,
+  "optimizer": "adam",
+  "lr": 0.001,
+  "precision": "fp32",
+  "max_epochs": 50,
+  "early_stopping": {"monitor": "val_own_total", "patience": 8, "min_delta": 0.0},
+  "grad_clip_norm": null,
+  "loss_overrides": {"w_delta": 1.0},
+  "model_overrides": {},
+  "stages": {
+    "overfit": {"_rule": "one fixed batch of batch_size train windows (batch_seed), steps optimizer steps, no val", "steps": 500, "batch_seed": 42},
+    "small": {"_rule": "train windows of a seeded random 20% of train episodes, few epochs, full val each epoch", "episode_fraction": 0.2, "max_epochs": 5, "subset_seed": 1},
+    "full": {"_rule": "all train windows, max_epochs with early stopping on val"}
+  },
+  "outputs": {
+    "checkpoints_dir": "checkpoints",
+    "history_csv": "results/p5/history/{run_id}.csv",
+    "merged_history_csv": "results/p5/training_history_p5.csv",
+    "runs_dir": "results/p5/train_runs"
+  }
+}

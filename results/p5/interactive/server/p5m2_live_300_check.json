@@ -1,0 +1,46 @@
+{
+ "protocol": "p5-live-1",
+ "info": {
+  "protocol": "p5-live-1",
+  "episode_id": "p2_cmu_v1_8288",
+  "seed": 8288,
+  "context_t": 7,
+  "checkpoint": {
+   "run_id": "p5t1_C_full_s0",
+   "kind": "C",
+   "epoch": 50,
+   "param_count": 130676,
+   "sha256": "1e58850ce3454e186a55856474e63f12dd2666759bf741e4bb7b7507189cd744",
+   "hidden_dim": 128
+  },
+  "sample_rate_hz": 30,
+  "human_scale": 0.861704588,
+  "muscle_count": 95,
+  "action_order": [
+   "moveForward",
+   "turn",
+   "run",
+   "sit",
+   "stand"
+  ]
+ },
+ "steps": 300,
+ "max_abs_err_vs_offline": {
+  "root_position": 1.1544799782825521e-07,
+  "root_velocity": 1.1241149922014415e-07,
+  "body_position": 4.558105470842122e-08,
+  "muscles": 2.9753112751329525e-08,
+  "root_rotation": 5.719125817371662e-08,
+  "body_rotation": 5.335075459189653e-08
+ },
+ "chair_occupied_equal": true,
+ "occupied_steps": 65,
+ "inference_ms": {
+  "mean": 2.1684229998936644,
+  "p50": 1.1686500001815148,
+  "p95": 6.574050000199358,
+  "max": 34.304699998756405
+ },
+ "torch_threads": 1,
+ "script": "tools/test_realtime_p5.scripted_actions(300)"
+}

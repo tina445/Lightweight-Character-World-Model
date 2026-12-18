@@ -1,0 +1,27 @@
+{
+  "_note": "P5-T3 (#29): T2-selected candidate C H128h16 (hidden 128, latent 32, horizon 16; selection evidence in DEVELOPMENT_LOG P5-T2 result entry) retrained on p5_focus_v1 under two environment inputs with everything else identical (seed 0, batch 64, Adam 1e-3, FP32, max 50, patience 8). Resolved by python/train_p5_capacity.py --config python/configs/train_p5focus.json.",
+  "task": "P5-T3",
+  "record_key": "p5focus",
+  "base_config": "python/configs/train_p5focus_base.json",
+  "kind": "C",
+  "param_limit": 500000,
+  "run_prefix": "p5focus",
+  "outputs": {
+    "checkpoints_dir": "checkpoints",
+    "history_csv": "results/p5focus/history/{run_id}.csv",
+    "merged_history_csv": "results/p5focus/training_history_p5focus.csv",
+    "runs_dir": "results/p5focus/train_runs",
+    "resolved_configs_dir": "results/p5focus/configs"
+  },
+  "variants": {
+    "H128h16e5": {
+      "horizon": 16,
+      "_change": "candidate H128h16, 5-channel chair-anchor env (model_p5 C, 130,676 params) on p5_focus_v1"
+    },
+    "H128h16e21": {
+      "horizon": 16,
+      "env_mode": "focus21",
+      "_change": "candidate H128h16, 21-channel env = 5 anchor + 16 clockwise ranges (0~5 m / 5) recomputed each step from predicted pos/yaw and the static layout (model_p5_focus.FocusC, 136,820 params) on p5_focus_v1"
+    }
+  }
+}

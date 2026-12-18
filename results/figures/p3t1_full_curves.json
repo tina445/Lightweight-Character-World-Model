@@ -1,0 +1,15 @@
+{
+ "figure": "results/figures/p3t1_full_curves.png",
+ "script": "python/evaluate_plots.py",
+ "argv": [
+  "curves",
+  "--runs",
+  "p3t1_B_full_s0",
+  "p3t1_C_full_s0",
+  "--out",
+  "results/figures/p3t1_full_curves.png"
+ ],
+ "inputs": [
+  "results/training_history.csv"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "figure": "results/figures/p3t1_full_val_horizon.png",
+ "script": "python/evaluate_plots.py",
+ "argv": [
+  "horizon",
+  "--runs",
+  "baseline_hold",
+  "p3t1_B_full_s0",
+  "p3t1_C_full_s0",
+  "p3t1_B_full_s0_recon_oracle",
+  "p3t1_C_full_s0_recon_oracle",
+  "--split",
+  "val",
+  "--out",
+  "results/figures/p3t1_full_val_horizon.png"
+ ],
+ "inputs": [
+  "results/metrics.csv"
+ ]
+}

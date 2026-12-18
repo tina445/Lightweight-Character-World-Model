@@ -1,0 +1,5 @@
+# P5-T2 C 확장 병렬 학습 및 장기 개선 비교
+사용자 fa695259 승인. CLAUDE.md, 역할 지침, PROJECT_SPEC 0.7, docs/state_contract.md 0.1, docs/agents/briefs/P5/README.md 및 P5-V1 결과 확인. 이번 추가 지시로 P5 README의 Unity 변경 금지는 U2 전용 범위에서 해제. 동일 작업트리에서 담당 파일만 수정. 기존 산출물 보존, test·신규 평가 데이터 생성·git·패키지 설치·Phase 전환 금지. 진행·차단 즉시 보고, 완료 시 DEVELOPMENT_LOG.md 끝에 추가하고 collaboration.md 6절에 따라 명령·근거·한계·다음 담당을 lead에 회신. 보드는 lead가 관리.
+
+GPU 훈련·비교 전담. 기존 P5-T1 C H128 시드0을 기준으로 C H256·384·512를 병렬로 실제 학습한다. B/C latent 32 유지. python/train_p5_capacity.py 등 별도 실행 경로·설정·테스트를 만들고 기존 상한과 기본 실행 경로는 유지한다. 명시적 확장 실험에서만 최대 110만 허용, 50만 초과 표기. 각 크기 저장/재로드·1 epoch 동시 예비 실행으로 메모리·처리량·유한값 검증 후 별도 대기 없이 본 학습. GPU 여유 부족 시 동시 수 축소. 기존 체크포인트와 results 보존, p5cap 전용 경로·run ID 사용. 병렬 쓰기 분리, PID·첫 epoch·ETA와 종료 결과 보고.
+T1과 동일 train/val, seed 0, batch 64, FP32, 최대 50 epoch, patience 8, 학습 조건 고정. 추가로 model-dev P5-M3과 협의해 H128 C에서 horizon 16 단독 및 착석 가중 단독 개선을 각각 비교한다. 조건 사전 기록, 확장 실험과 자원 조율. 동일 p5e1-v1 평가로 h60/120·장기 자세·점유·착석 IoU·분기 반응성·비용과 악화를 비교. 추론 지연은 학습 종료 후 모델별로 분리 측정, GPU 공유 명시. 속도 순서 시점 명시. 기존 모델 코드와 실시간 서버 수정 금지.

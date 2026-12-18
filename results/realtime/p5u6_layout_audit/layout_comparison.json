@@ -1,0 +1,326 @@
+{
+  "server_reset_info": {
+    "protocol": "p5-live-1",
+    "episode_id": "p2_cmu_v1_8288",
+    "seed": 8288,
+    "env_mode": "focus21",
+    "layouts_sha256": "5dfdc79731a57108d1fdec5c3566e4140d2cdef1c8bce29a0908ec7ab8783919",
+    "checkpoint": {
+      "run_id": "p5focus_C_H128h16e21_full_s0",
+      "kind": "C",
+      "epoch": 6,
+      "param_count": 136820,
+      "sha256": "ecce6b3b331ec612c23814c2a59da7b521a695e760f71551cbb1c7ed956a00b9",
+      "hidden_dim": 128
+    },
+    "layout_id": "p2_cmu_v1_8288"
+  },
+  "bounds_comparison": {
+    "order": [
+      "xmin",
+      "zmin",
+      "xmax",
+      "zmax"
+    ],
+    "server_layout_bounds": [
+      -5.752563,
+      -5.782439,
+      5.711513,
+      5.782439
+    ],
+    "unity_inner_wall_raw": [
+      -5.752563,
+      -5.78243923,
+      5.71151257,
+      5.78243923
+    ],
+    "diff_unity_raw_minus_server_m": [
+      0.0,
+      -2e-07,
+      -4e-07,
+      2e-07
+    ],
+    "unity_walkable_clamped": [
+      -5.502563,
+      -5.53243923,
+      5.46151257,
+      5.53243923
+    ],
+    "diff_unity_walkable_minus_server_m": [
+      0.25,
+      0.2499998,
+      -0.2500004,
+      -0.2499998
+    ],
+    "unity_character_radius_m": 0.25,
+    "unity_wall_inset_m": 0.449999988
+  },
+  "obstacles_comparison": [
+    {
+      "name": "sek1",
+      "server": {
+        "x": -2.0566821098327637,
+        "z": 5.5,
+        "half_x": 0.680004894733429,
+        "half_z": 0.2778231203556061,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": -2.05668211,
+        "z": 5.5,
+        "half_x": 0.680004895,
+        "half_z": 0.27782312,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": -0.0,
+        "dz_m": 0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": 0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "sek2",
+      "server": {
+        "x": -1.0166820287704468,
+        "z": 5.5,
+        "half_x": 0.34136369824409485,
+        "half_z": 0.24931807816028595,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": -1.01668203,
+        "z": 5.5,
+        "half_x": 0.341363698,
+        "half_z": 0.249318078,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": -0.0,
+        "dz_m": 0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": -0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "sek3",
+      "server": {
+        "x": 0.023317977786064148,
+        "z": 5.5,
+        "half_x": 0.6800047159194946,
+        "half_z": 0.25197461247444153,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": 0.0233179778,
+        "z": 5.5,
+        "half_x": 0.680004716,
+        "half_z": 0.251974612,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": 0.0,
+        "dz_m": 0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": 0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "sek4",
+      "server": {
+        "x": 1.4033180475234985,
+        "z": 5.5,
+        "half_x": 0.6800050139427185,
+        "half_z": 0.2788606882095337,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": 1.40331805,
+        "z": 5.5,
+        "half_x": 0.680005014,
+        "half_z": 0.278860688,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": 0.0,
+        "dz_m": 0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": 0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "bed1",
+      "server": {
+        "x": 1.0302941799163818,
+        "z": -5.050000190734863,
+        "half_x": 1.2497408390045166,
+        "half_z": 0.6273410320281982,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": 1.03029418,
+        "z": -5.05000019,
+        "half_x": 1.24974084,
+        "half_z": 0.627341032,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": 0.0,
+        "dz_m": 0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": 0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "bed2",
+      "server": {
+        "x": -5.050000190734863,
+        "z": 0.9695923328399658,
+        "half_x": 0.7075273990631104,
+        "half_z": 1.4623395204544067,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": -5.05000019,
+        "z": 0.969592333,
+        "half_x": 0.707527399,
+        "half_z": 1.46233952,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": 0.0,
+        "dz_m": 0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": -0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "tumba_fur",
+      "server": {
+        "x": -5.420000076293945,
+        "z": -3.6500000953674316,
+        "half_x": 0.30731910467147827,
+        "half_z": 0.754940927028656,
+        "yaw_deg": 0.0
+      },
+      "unity": {
+        "x": -5.42000008,
+        "z": -3.6500001,
+        "half_x": 0.307319105,
+        "half_z": 0.754940927,
+        "yaw_deg": 0
+      },
+      "diff": {
+        "dx_m": -0.0,
+        "dz_m": -0.0,
+        "pos_err_m": 0.0,
+        "dhalf_x_m": 0.0,
+        "dhalf_z_m": -0.0,
+        "dyaw_deg": 0.0
+      }
+    },
+    {
+      "name": "Table",
+      "server": {
+        "x": -0.5441723465919495,
+        "z": 2.1445188522338867,
+        "half_x": 0.807084,
+        "half_z": 0.376832,
+        "yaw_deg": 89.562843
+      },
+      "unity": {
+        "x": -0.544313073,
+        "z": 2.14449096,
+        "half_x": 0.806999981,
+        "half_z": 0.377000004,
+        "yaw_deg": 89.562843
+      },
+      "diff": {
+        "dx_m": -0.0001407,
+        "dz_m": -2.79e-05,
+        "pos_err_m": 0.0001435,
+        "dhalf_x_m": -8.4e-05,
+        "dhalf_z_m": 0.000168,
+        "dyaw_deg": -0.0
+      }
+    }
+  ],
+  "chair_and_anchor_comparison": {
+    "server_target_chair_excluded": true,
+    "server_obstacle_count": 8,
+    "unity_interactive_room_bounds_obstacle_count": 9,
+    "unity_chair_obstacle": {
+      "name": "Chair",
+      "x": -2.31798148,
+      "z": 2.09795046,
+      "half_x": 0.194000006,
+      "half_z": 0.216999993,
+      "yaw_rad": 1.5631665,
+      "yaw_deg": 89.5628433,
+      "is_chair": true
+    },
+    "server_sit_anchor_pos": [
+      -2.20488,
+      0.48071906,
+      2.1141386
+    ],
+    "unity_sit_anchor_pos": [
+      -2.20488,
+      0.48071906,
+      2.1141386
+    ],
+    "sit_anchor_pos_err_m": 0.0,
+    "server_sit_anchor_rot": [
+      0,
+      0.704404116,
+      0,
+      0.70979917
+    ],
+    "unity_sit_anchor_rot": [
+      0,
+      0.704404116,
+      0,
+      0.70979917
+    ],
+    "sit_anchor_rot_err_deg": 0.0
+  },
+  "ray16_sensor_diff": {
+    "start_s7": {
+      "max_abs_diff_vs_unity_raw_m": 0.000657,
+      "mean_abs_diff_vs_unity_raw_m": 6.6e-05,
+      "max_abs_diff_vs_unity_inflated_m": 4.233483
+    },
+    "origin": {
+      "max_abs_diff_vs_unity_raw_m": 6.2e-05,
+      "mean_abs_diff_vs_unity_raw_m": 4e-06,
+      "max_abs_diff_vs_unity_inflated_m": 3.908387
+    },
+    "near_table": {
+      "max_abs_diff_vs_unity_raw_m": 8.2e-05,
+      "mean_abs_diff_vs_unity_raw_m": 2.1e-05,
+      "max_abs_diff_vs_unity_inflated_m": 4.775505
+    },
+    "near_east_wall": {
+      "max_abs_diff_vs_unity_raw_m": 1e-06,
+      "mean_abs_diff_vs_unity_raw_m": 0.0,
+      "max_abs_diff_vs_unity_inflated_m": 0.653283
+    },
+    "near_west_decor": {
+      "max_abs_diff_vs_unity_raw_m": 0.000333,
+      "mean_abs_diff_vs_unity_raw_m": 2.1e-05,
+      "max_abs_diff_vs_unity_inflated_m": 0.653281
+    }
+  }
+}

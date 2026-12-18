@@ -1,0 +1,42 @@
+{
+  "_note": "P5-M6: protocol p3e1-v1 window rules (unchanged) applied to p5_focus_v1 val for the P5-T3 comparison. Window manifest results/eval_windows/p5_focus_v1_val.json is built once with `python/evaluate.py windows --config python/configs/eval_p5_focus_v1.json --split val`. Val only: this config has no test split.",
+  "protocol_id": "p3e1-v1",
+  "dataset": "p5_focus_v1",
+  "splits": {
+    "val": "data/processed/p5_focus_v1/val.npz"
+  },
+  "normalization": "data/normalization/p5_focus_v1.json",
+  "preprocess_metadata": "data/metadata/p5_focus_v1_preprocess.json",
+  "sample_rate_hz": 30,
+  "context": 8,
+  "horizons": [
+    1,
+    15,
+    30,
+    60,
+    120
+  ],
+  "window": {
+    "_rule": "Per episode, window starts t0 = start, start+stride, ... while at least horizon 1 fits. Context = states[t0 .. t0+context-1] (GT). Horizon h target = states[t0+context-1+h]. A window is rolled out to max_h = min(max(horizons), n_states - t0 - context) and contributes only to horizons <= max_h. Actions given to the predictor: actions[t0 .. t0+context-2+max_h]; env = the episode's c.",
+    "start": 0,
+    "stride": 15
+  },
+  "chair_threshold": 0.5,
+  "metric_space": "denormalized (train-split statistics in normalization file)",
+  "outputs": {
+    "windows_dir": "results/eval_windows",
+    "metrics_csv": "results/p5focus/metrics_p5focus.csv",
+    "details_dir": "results/p5focus/eval"
+  },
+  "efficiency": {
+    "_rule": "Latency: model.eval(), torch.inference_mode(), batch 1, FP32. warmup iterations not timed; each timed iteration is wrapped in torch.cuda.synchronize() on CUDA. Report mean/std/median/p95 ms and iteration counts. CPU measured separately with torch.get_num_threads() recorded. Unity rendering FPS is never mixed in.",
+    "warmup": 50,
+    "iters": 200,
+    "rollout_frames": 60,
+    "batch": 1,
+    "devices": [
+      "cuda",
+      "cpu"
+    ]
+  }
+}

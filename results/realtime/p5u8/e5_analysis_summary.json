@@ -1,0 +1,615 @@
+{
+  "task": "P5-U8",
+  "model_run_id": "p5focus_C_H128h16e5_full_s0",
+  "eval_frozen_sha256": "f1db6e5c726c7d0e2cf8538e45b4ccd16672cde7c7cdf3e35c7408c95faba45e",
+  "hashes": {
+    "checkpoints/p5focus_C_H128h16e5_full_s0/best.pt": {
+      "actual_sha256": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+      "eval_frozen_sha256": "051896d21dbdef831469e0a003d017115f1c7c5e7999383d89654c4861d390c3",
+      "match": true
+    },
+    "python/realtime_p5.py": {
+      "actual_sha256": "f9b111b6369ce9fa87fda9556214ad5d015b8221326c4cb9b5c89a2168d242fd",
+      "eval_frozen_sha256": "f9b111b6369ce9fa87fda9556214ad5d015b8221326c4cb9b5c89a2168d242fd",
+      "match": true
+    },
+    "python/p5_focus_runtime.py": {
+      "actual_sha256": "d3a9f2b5aff09423eb8d9869f1c92dd371492c45aeb6c4103f4c1d38a864b921",
+      "eval_frozen_sha256": "d3a9f2b5aff09423eb8d9869f1c92dd371492c45aeb6c4103f4c1d38a864b921",
+      "match": true
+    },
+    "python/model_p5.py": {
+      "actual_sha256": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+      "eval_frozen_sha256": "0db661afce5ca3bf5336e344b9a474536e710c01e460d6fb7c46585b14f45c93",
+      "match": true
+    },
+    "python/model_p5_focus.py": {
+      "actual_sha256": "4082a859c8f34b2f41d8cefbd9f77ba19c0af0b99392021324c9403118a4162f",
+      "eval_frozen_sha256": "4082a859c8f34b2f41d8cefbd9f77ba19c0af0b99392021324c9403118a4162f",
+      "match": true
+    },
+    "python/rollout_p5.py": {
+      "actual_sha256": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+      "eval_frozen_sha256": "db1c25b43b9b1b8d01ccdba8e226492f17878343bdd251e5ace7f7070c3d93a5",
+      "match": true
+    },
+    "data/normalization/p5_focus_v1.json": {
+      "actual_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+      "eval_frozen_sha256": "3d3c0a9dd8c4ecd3b2c71fefb8f81583429ef36ff1ffe60b389ad324494c7438",
+      "match": true
+    },
+    "data/metadata/p5_focus_v1_layouts.json": {
+      "actual_sha256": "5dfdc79731a57108d1fdec5c3566e4140d2cdef1c8bce29a0908ec7ab8783919",
+      "eval_frozen_sha256": "5dfdc79731a57108d1fdec5c3566e4140d2cdef1c8bce29a0908ec7ab8783919",
+      "match": true
+    },
+    "data/processed/p2_cmu_v1/train.npz": {
+      "actual_sha256": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+      "eval_frozen_sha256": "ecfe4bce612b9d88dc4cb8b230456908570acac4140b6b0a7b4a813f5f6b164e",
+      "match": true
+    },
+    "data/processed/p5_focus_v1/train.npz": {
+      "actual_sha256": "91de8fd7c41238ee164788182e1d79a1c0f12fe6f6f89f49533cdd2096561900",
+      "eval_frozen_sha256": "91de8fd7c41238ee164788182e1d79a1c0f12fe6f6f89f49533cdd2096561900",
+      "match": true
+    }
+  },
+  "all_hashes_match_eval_frozen": true,
+  "scene_audit": {
+    "scene": "Assets/LCWM/Scenes/InteractiveScene.unity",
+    "audited_at": "2026-12-18T08:28:22+09:00",
+    "pass": true,
+    "animator_count": 1,
+    "animators_with_controller": 0,
+    "enabled_animators": 0,
+    "vrm_pose_renderer_count": 1,
+    "interactive_director_count": 1,
+    "forbidden_components": []
+  },
+  "summary_verdict": {
+    "sessions_count": 5,
+    "all_valid_comm": true,
+    "total_steps_ok": 3045,
+    "gate_spontaneous_occupancies": 0,
+    "recalc_spontaneous_occupancies": 0,
+    "gate_occupancy_lost_without_stand": 0,
+    "recalc_occupancy_lost_without_stand": 0,
+    "gate_vs_recalc_exact_match": true,
+    "protocol_2_4_pass": true,
+    "e21_fallback_triggered": false,
+    "missed_opportunities": [
+      {
+        "session_id": "u2_20261218_083030_auto-full_real",
+        "script": "full",
+        "missed": "sit1_and_stand_after_run_approach",
+        "reason": "approach FAILED: sit not available within 900 steps"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "session_id": "u2_20261218_082906_auto-drift_idle_real",
+      "script": "drift_idle",
+      "valid_comm": true,
+      "steps_csv_rows": 900,
+      "first_seq": 1,
+      "segments": 1,
+      "steps_sent": 900,
+      "steps_ok": 900,
+      "wall_s": 32.059,
+      "render_fps_mean": 194.392,
+      "late_steps": 1,
+      "resets": 1,
+      "connects": 1,
+      "disconnects": 0,
+      "timeouts": 0,
+      "protocol_errors": 0,
+      "server_errors": 0,
+      "bounds_ever_enabled": false,
+      "rtt_ms": {
+        "n": 901,
+        "mean": 1.63445,
+        "median": 1.5796,
+        "p95": 2.0428,
+        "max": 2.5599
+      },
+      "inference_ms": {
+        "n": 901,
+        "mean": 1.29787,
+        "median": 1.2512,
+        "p95": 1.6653,
+        "max": 1.9154
+      },
+      "input_to_screen_ms": {
+        "n": 0
+      },
+      "occ_total_steps": 0,
+      "gate_counters": {
+        "sit_accepted": 0,
+        "sit_occupied": 0,
+        "sit_failed": 0,
+        "stand_accepted": 0,
+        "stand_released": 0,
+        "stand_failed": 0,
+        "stand_rejected_settling": 0,
+        "stand_rejected_spontaneous": 0,
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0
+      },
+      "recalc": {
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0,
+        "reocc_during_stand_pending": 0,
+        "diff_spont_recalc_minus_gate": 0,
+        "diff_lost_recalc_minus_gate": 0,
+        "spont_events": [],
+        "lost_events": [],
+        "sit_events": [],
+        "stand_events": []
+      },
+      "script_result": "",
+      "drift_idle_metrics": {
+        "base": "reset_s7",
+        "t10s_seq300": {
+          "dist_m": 0.03844,
+          "dyaw_deg": -0.92,
+          "body_y": 0.980389
+        },
+        "t20s_seq600": {
+          "dist_m": 0.076196,
+          "dyaw_deg": -1.852,
+          "body_y": 0.987938
+        },
+        "t30s_seq900": {
+          "dist_m": 0.113947,
+          "dyaw_deg": -2.868,
+          "body_y": 0.984524
+        },
+        "max_dist_m": 0.113947,
+        "body_y_min": 0.975483,
+        "body_y_max": 0.990991
+      }
+    },
+    {
+      "session_id": "u2_20261218_082957_auto-sit_hold150_real",
+      "script": "sit_hold150",
+      "valid_comm": true,
+      "steps_csv_rows": 270,
+      "first_seq": 1,
+      "segments": 1,
+      "steps_sent": 270,
+      "steps_ok": 270,
+      "wall_s": 10.956,
+      "render_fps_mean": 166.487,
+      "late_steps": 1,
+      "resets": 1,
+      "connects": 1,
+      "disconnects": 0,
+      "timeouts": 0,
+      "protocol_errors": 0,
+      "server_errors": 0,
+      "bounds_ever_enabled": false,
+      "rtt_ms": {
+        "n": 271,
+        "mean": 1.64974,
+        "median": 1.5952,
+        "p95": 2.04575,
+        "max": 3.4663
+      },
+      "inference_ms": {
+        "n": 271,
+        "mean": 1.30213,
+        "median": 1.2617,
+        "p95": 1.6823,
+        "max": 2.0742
+      },
+      "input_to_screen_ms": {
+        "n": 4,
+        "mean": 48.808,
+        "median": 36.0704,
+        "p95": 80.182,
+        "max": 87.9511
+      },
+      "occ_total_steps": 161,
+      "gate_counters": {
+        "sit_accepted": 1,
+        "sit_occupied": 1,
+        "sit_failed": 0,
+        "stand_accepted": 1,
+        "stand_released": 1,
+        "stand_failed": 0,
+        "stand_rejected_settling": 0,
+        "stand_rejected_spontaneous": 0,
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0
+      },
+      "recalc": {
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0,
+        "reocc_during_stand_pending": 0,
+        "diff_spont_recalc_minus_gate": 0,
+        "diff_lost_recalc_minus_gate": 0,
+        "spont_events": [],
+        "lost_events": [],
+        "sit_events": [
+          {
+            "seg": 0,
+            "sit_seq": 48,
+            "occ_seq": 74,
+            "delay": 27,
+            "seq_diff": 26
+          }
+        ],
+        "stand_events": [
+          {
+            "seg": 0,
+            "stand_seq": 225,
+            "rel_seq": 235,
+            "delay": 11,
+            "seq_diff": 10
+          }
+        ]
+      },
+      "script_result": "sit_hold150: at seq 47 sit available=True (0.55 m, 47 deg) | sit_hold150: seated (sit occupied after 27 steps), starting 150-step zero-input hold | sit_hold150: after 150 idle steps phase=Seated occ=1; pressing E now | sit_hold150: end phase=Free occ=0 outcome=stand released after 11 steps",
+      "sit_metrics": {
+        "first_occ_seq": 74,
+        "pre_stand_seq": 224,
+        "last_occ_seq": 234,
+        "occ_steps": 161,
+        "occ_duration_s": 5.367,
+        "pure_hold_steps": 151,
+        "sit_drift_pure_hold_end_m": 0.191355,
+        "sit_drift_pure_hold_max_m": 0.19144,
+        "sit_drift_post_settle_100_to_end_m": 0.026928,
+        "sit_drift_all_occ_end_m": 0.146925,
+        "sit_drift_all_occ_max_m": 0.191587,
+        "anchor_dist_first_m": 0.160832,
+        "anchor_dist_seq100_m": 0.004449,
+        "anchor_dist_pure_end_m": 0.031227,
+        "body_y_pure_hold_min": 0.655566,
+        "body_y_pure_hold_max": 0.693646,
+        "end_seq": 270,
+        "end_occ": 0,
+        "end_body_y": 0.979003,
+        "end_sit_dist_m": 0.186598,
+        "end_front_side": "1"
+      }
+    },
+    {
+      "session_id": "u2_20261218_083030_auto-full_real",
+      "script": "full",
+      "valid_comm": true,
+      "steps_csv_rows": 1426,
+      "first_seq": 1,
+      "segments": 3,
+      "steps_sent": 1426,
+      "steps_ok": 1426,
+      "wall_s": 50.456,
+      "render_fps_mean": 192.503,
+      "late_steps": 1,
+      "resets": 3,
+      "connects": 2,
+      "disconnects": 1,
+      "timeouts": 0,
+      "protocol_errors": 0,
+      "server_errors": 0,
+      "bounds_ever_enabled": false,
+      "rtt_ms": {
+        "n": 1429,
+        "mean": 1.65595,
+        "median": 1.6132,
+        "p95": 2.02934,
+        "max": 3.1035
+      },
+      "inference_ms": {
+        "n": 1429,
+        "mean": 1.31561,
+        "median": 1.2776,
+        "p95": 1.65644,
+        "max": 2.1189
+      },
+      "input_to_screen_ms": {
+        "n": 70,
+        "mean": 43.3876,
+        "median": 38.581,
+        "p95": 89.5832,
+        "max": 90.2533
+      },
+      "occ_total_steps": 0,
+      "gate_counters": {
+        "sit_accepted": 0,
+        "sit_occupied": 0,
+        "sit_failed": 0,
+        "stand_accepted": 0,
+        "stand_released": 0,
+        "stand_failed": 0,
+        "stand_rejected_settling": 0,
+        "stand_rejected_spontaneous": 0,
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0
+      },
+      "recalc": {
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0,
+        "reocc_during_stand_pending": 0,
+        "diff_spont_recalc_minus_gate": 0,
+        "diff_lost_recalc_minus_gate": 0,
+        "spont_events": [],
+        "lost_events": [],
+        "sit_events": [],
+        "stand_events": []
+      },
+      "script_result": "approach FAILED: sit not available within 900 steps",
+      "full_metrics": {
+        "idle_1_30": {
+          "disp_m": 0.0015,
+          "path_m": 0.0022,
+          "mean_speed_mps": 0.0023,
+          "dyaw_deg": 0.0
+        },
+        "walk_31_120": {
+          "disp_m": 1.7911,
+          "path_m": 1.8106,
+          "mean_speed_mps": 0.6035,
+          "dyaw_deg": 0.16
+        },
+        "stop_121_165": {
+          "disp_m": 0.0319,
+          "path_m": 0.0362,
+          "mean_speed_mps": 0.0242,
+          "dyaw_deg": -0.21
+        },
+        "a_without_w_166_195": {
+          "disp_m": 0.0033,
+          "path_m": 0.0037,
+          "mean_speed_mps": 0.0037,
+          "dyaw_deg": -0.26
+        },
+        "left_196_255": {
+          "disp_m": 0.8198,
+          "path_m": 1.2083,
+          "mean_speed_mps": 0.6042,
+          "dyaw_deg": -164.94
+        },
+        "right_256_315": {
+          "disp_m": 0.8783,
+          "path_m": 1.2687,
+          "mean_speed_mps": 0.6344,
+          "dyaw_deg": 164.9
+        },
+        "run_316_375": {
+          "disp_m": 4.6301,
+          "path_m": 4.6326,
+          "mean_speed_mps": 2.3163,
+          "dyaw_deg": 0.25
+        },
+        "post_run_stop_376_420": {
+          "disp_m": 0.1243,
+          "path_m": 0.1309,
+          "mean_speed_mps": 0.0873,
+          "dyaw_deg": 0.21
+        },
+        "approach": {
+          "start_seq": 421,
+          "start_sit_dist_m": 5.7616,
+          "start_sit_angle_deg": 102.05,
+          "min_dist_seq": 815,
+          "min_sit_dist_m": 0.0651,
+          "angle_at_min_dist_deg": 112.09,
+          "front_side_at_min_dist": "1",
+          "end_seq": 1351,
+          "end_sit_dist_m": 0.6954,
+          "end_sit_angle_deg": 150.88,
+          "any_sit_available": false
+        },
+        "segment_lengths": [
+          1351,
+          15,
+          60
+        ]
+      }
+    },
+    {
+      "session_id": "u2_20261218_083146_auto-keys_sit_real",
+      "script": "keys_sit",
+      "valid_comm": true,
+      "steps_csv_rows": 249,
+      "first_seq": 1,
+      "segments": 1,
+      "steps_sent": 249,
+      "steps_ok": 249,
+      "wall_s": 10.192,
+      "render_fps_mean": 168.86,
+      "late_steps": 1,
+      "resets": 1,
+      "connects": 1,
+      "disconnects": 0,
+      "timeouts": 0,
+      "protocol_errors": 0,
+      "server_errors": 0,
+      "bounds_ever_enabled": false,
+      "rtt_ms": {
+        "n": 250,
+        "mean": 1.65657,
+        "median": 1.59735,
+        "p95": 2.05102,
+        "max": 3.2623
+      },
+      "inference_ms": {
+        "n": 250,
+        "mean": 1.30864,
+        "median": 1.2627,
+        "p95": 1.66689,
+        "max": 1.9809
+      },
+      "input_to_screen_ms": {
+        "n": 7,
+        "mean": 45.5771,
+        "median": 38.9085,
+        "p95": 75.9304,
+        "max": 90.7048
+      },
+      "occ_total_steps": 120,
+      "gate_counters": {
+        "sit_accepted": 1,
+        "sit_occupied": 1,
+        "sit_failed": 0,
+        "stand_accepted": 1,
+        "stand_released": 1,
+        "stand_failed": 0,
+        "stand_rejected_settling": 0,
+        "stand_rejected_spontaneous": 0,
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0
+      },
+      "recalc": {
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0,
+        "reocc_during_stand_pending": 0,
+        "diff_spont_recalc_minus_gate": 0,
+        "diff_lost_recalc_minus_gate": 0,
+        "spont_events": [],
+        "lost_events": [],
+        "sit_events": [
+          {
+            "seg": 0,
+            "sit_seq": 48,
+            "occ_seq": 74,
+            "delay": 27,
+            "seq_diff": 26
+          }
+        ],
+        "stand_events": [
+          {
+            "seg": 0,
+            "stand_seq": 184,
+            "rel_seq": 194,
+            "delay": 11,
+            "seq_diff": 10
+          }
+        ]
+      },
+      "script_result": "keys_sit: at seq 47 sit available=True (0.55 m, 47 deg) | keys: seated (sit occupied after 27 steps) | keys: after stand phase Free (stand released after 11 steps)",
+      "sit_metrics": {
+        "first_occ_seq": 74,
+        "pre_stand_seq": 183,
+        "last_occ_seq": 193,
+        "occ_steps": 120,
+        "occ_duration_s": 4.0,
+        "pure_hold_steps": 110,
+        "sit_drift_pure_hold_end_m": 0.182504,
+        "sit_drift_pure_hold_max_m": 0.182619,
+        "sit_drift_post_settle_100_to_end_m": 0.017813,
+        "sit_drift_all_occ_end_m": 0.136063,
+        "sit_drift_all_occ_max_m": 0.182772,
+        "anchor_dist_first_m": 0.160832,
+        "anchor_dist_seq100_m": 0.004449,
+        "anchor_dist_pure_end_m": 0.022054,
+        "body_y_pure_hold_min": 0.655566,
+        "body_y_pure_hold_max": 0.693646,
+        "end_seq": 249,
+        "end_occ": 0,
+        "end_body_y": 0.98649,
+        "end_sit_dist_m": 0.173548,
+        "end_front_side": "1"
+      }
+    },
+    {
+      "session_id": "u2_20261218_083218_auto-ref_nostand_real",
+      "script": "ref_nostand",
+      "valid_comm": true,
+      "steps_csv_rows": 200,
+      "first_seq": 1,
+      "segments": 1,
+      "steps_sent": 200,
+      "steps_ok": 200,
+      "wall_s": 8.599,
+      "render_fps_mean": 155.598,
+      "late_steps": 1,
+      "resets": 1,
+      "connects": 1,
+      "disconnects": 0,
+      "timeouts": 0,
+      "protocol_errors": 0,
+      "server_errors": 0,
+      "bounds_ever_enabled": false,
+      "rtt_ms": {
+        "n": 201,
+        "mean": 1.72261,
+        "median": 1.6699,
+        "p95": 2.0938,
+        "max": 2.4128
+      },
+      "inference_ms": {
+        "n": 201,
+        "mean": 1.36457,
+        "median": 1.3236,
+        "p95": 1.7313,
+        "max": 1.9919
+      },
+      "input_to_screen_ms": {
+        "n": 3,
+        "mean": 41.3102,
+        "median": 41.3227,
+        "p95": 42.2187,
+        "max": 42.3182
+      },
+      "occ_total_steps": 127,
+      "gate_counters": {
+        "sit_accepted": 1,
+        "sit_occupied": 1,
+        "sit_failed": 0,
+        "stand_accepted": 0,
+        "stand_released": 0,
+        "stand_failed": 0,
+        "stand_rejected_settling": 0,
+        "stand_rejected_spontaneous": 0,
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0
+      },
+      "recalc": {
+        "spontaneous_occupancies": 0,
+        "occupancy_lost_without_stand": 0,
+        "reocc_during_stand_pending": 0,
+        "diff_spont_recalc_minus_gate": 0,
+        "diff_lost_recalc_minus_gate": 0,
+        "spont_events": [],
+        "lost_events": [],
+        "sit_events": [
+          {
+            "seg": 0,
+            "sit_seq": 48,
+            "occ_seq": 74,
+            "delay": 27,
+            "seq_diff": 26
+          }
+        ],
+        "stand_events": []
+      },
+      "script_result": "rnostand p2_cmu_v1_8288.json (seq 1..48 ref, no stand control) | rnostand: seated at seq 74 (sit occupied after 27 steps) | rnostand: end seq 200 phase=Seated occ=1 outcome=sit occupied after 27 steps",
+      "sit_metrics": {
+        "first_occ_seq": 74,
+        "pre_stand_seq": 200,
+        "last_occ_seq": 200,
+        "occ_steps": 127,
+        "occ_duration_s": 4.233,
+        "pure_hold_steps": 127,
+        "sit_drift_pure_hold_end_m": 0.188572,
+        "sit_drift_pure_hold_max_m": 0.188572,
+        "sit_drift_post_settle_100_to_end_m": 0.023184,
+        "sit_drift_all_occ_end_m": 0.188572,
+        "sit_drift_all_occ_max_m": 0.188572,
+        "anchor_dist_first_m": 0.159791,
+        "anchor_dist_seq100_m": 0.006242,
+        "anchor_dist_pure_end_m": 0.029305,
+        "body_y_pure_hold_min": 0.655487,
+        "body_y_pure_hold_max": 0.69298,
+        "end_seq": 200,
+        "end_occ": 1,
+        "end_body_y": 0.68633,
+        "end_sit_dist_m": 0.411502,
+        "end_front_side": "0"
+      }
+    }
+  ]
+}

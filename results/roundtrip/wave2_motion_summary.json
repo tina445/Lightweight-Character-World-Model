@@ -1,0 +1,876 @@
+{
+  "wave2_indoor02": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0157720149,
+        -0.00642710179
+      ],
+      "max_head_deg": 62.4953384,
+      "max_chest_deg": 5.79910612,
+      "foot_bone_speed_low_relative_m_s": [
+        96,
+        0.11266375504762671
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        102,
+        0.14876704310078703
+      ]
+    },
+    "Run": {
+      "sole_minmax_m": [
+        0.0122334324,
+        0.082335338
+      ],
+      "max_head_deg": 22.6635914,
+      "max_chest_deg": 16.0391312,
+      "foot_bone_speed_low_relative_m_s": [
+        12,
+        0.4818483638932513
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        2,
+        0.2920168805852684
+      ]
+    },
+    "RunLeft": {
+      "sole_minmax_m": [
+        0.0119858943,
+        0.0823324025
+      ],
+      "max_head_deg": 22.6635017,
+      "max_chest_deg": 16.0389709,
+      "foot_bone_speed_low_relative_m_s": [
+        17,
+        0.521733676018625
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        4,
+        0.6136123277302348
+      ]
+    },
+    "RunRight": {
+      "sole_minmax_m": [
+        0.0122329202,
+        0.0823380128
+      ],
+      "max_head_deg": 22.6635818,
+      "max_chest_deg": 16.0392437,
+      "foot_bone_speed_low_relative_m_s": [
+        6,
+        0.5862235350177272
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        1,
+        0.2701699515793031
+      ]
+    },
+    "Walk": {
+      "sole_minmax_m": [
+        -0.00966603123,
+        0.0335560553
+      ],
+      "max_head_deg": 29.6388416,
+      "max_chest_deg": 7.41476202,
+      "foot_bone_speed_low_relative_m_s": [
+        0,
+        null
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        5,
+        0.9704991328640984
+      ]
+    },
+    "WalkLeft": {
+      "sole_minmax_m": [
+        0.0137916766,
+        0.0335554592
+      ],
+      "max_head_deg": 6.83839178,
+      "max_chest_deg": 7.40178394,
+      "foot_bone_speed_low_relative_m_s": [
+        19,
+        0.35971976043278325
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        0,
+        null
+      ]
+    },
+    "WalkRight": {
+      "sole_minmax_m": [
+        0.0137917213,
+        0.0335548967
+      ],
+      "max_head_deg": 5.27815437,
+      "max_chest_deg": 7.40175724,
+      "foot_bone_speed_low_relative_m_s": [
+        19,
+        0.44322836195409393
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        0,
+        null
+      ]
+    },
+    "bounds": [
+      [
+        -3.73155451,
+        3.04799867
+      ],
+      [
+        -4.45966673,
+        4.43061447
+      ]
+    ],
+    "yaw_0_-1": -82.69959079587774,
+    "yaw_0_1": 82.69960081378943,
+    "yaw_1_-1": -84.50022733053434,
+    "yaw_1_1": 84.49991397997822,
+    "Walk_straight": {
+      "forward_m_s": 0.9507112391304348,
+      "lateral_m": -0.03773187999999994,
+      "max_step_speed_m_s": 1.0611079598783393,
+      "foot_phase_rmse_cm": 0.21953563654249475,
+      "half_cycle_rmse_cm": 63.57363315042951
+    },
+    "Run_straight": {
+      "forward_m_s": 3.0474866725000793,
+      "lateral_m": 0.012389926674168833,
+      "max_step_speed_m_s": 3.225517449517846,
+      "foot_phase_rmse_cm": 2.5563061086652663,
+      "half_cycle_rmse_cm": 79.57980571394224
+    }
+  },
+  "wave2_indoor03": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0173221361,
+        0.0075230673
+      ],
+      "max_head_deg": 11.3029442,
+      "max_chest_deg": 5.79910612,
+      "foot_bone_speed_low_relative_m_s": [
+        5,
+        0.7255664184466737
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        102,
+        0.14862978517357575
+      ]
+    },
+    "Run": {
+      "sole_minmax_m": [
+        -0.00801992416,
+        0.0621502884
+      ],
+      "max_head_deg": 9.27114201,
+      "max_chest_deg": 16.0390949,
+      "foot_bone_speed_low_relative_m_s": [
+        12,
+        0.4820206341605626
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        18,
+        0.49682511429644494
+      ]
+    },
+    "RunLeft": {
+      "sole_minmax_m": [
+        -0.008085493,
+        0.0621458441
+      ],
+      "max_head_deg": 9.27103615,
+      "max_chest_deg": 16.0389347,
+      "foot_bone_speed_low_relative_m_s": [
+        19,
+        0.5391679274583718
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        28,
+        0.6183640611141639
+      ]
+    },
+    "RunRight": {
+      "sole_minmax_m": [
+        -0.00802047364,
+        0.0621527992
+      ],
+      "max_head_deg": 9.27116299,
+      "max_chest_deg": 16.0391941,
+      "foot_bone_speed_low_relative_m_s": [
+        6,
+        0.585949670889644
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        9,
+        0.5588337742808179
+      ]
+    },
+    "Walk": {
+      "sole_minmax_m": [
+        -0.0196154751,
+        0.00955612306
+      ],
+      "max_head_deg": 6.40539122,
+      "max_chest_deg": 9.73431683,
+      "foot_bone_speed_low_relative_m_s": [
+        34,
+        0.4670015122155128
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        120,
+        0.5462633269253796
+      ]
+    },
+    "WalkLeft": {
+      "sole_minmax_m": [
+        -0.0115884356,
+        0.00955547206
+      ],
+      "max_head_deg": 5.27815437,
+      "max_chest_deg": 7.40178394,
+      "foot_bone_speed_low_relative_m_s": [
+        16,
+        0.40312937979672736
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        32,
+        0.4220163078712707
+      ]
+    },
+    "WalkRight": {
+      "sole_minmax_m": [
+        -0.0102082677,
+        0.00955492817
+      ],
+      "max_head_deg": 5.27811718,
+      "max_chest_deg": 7.40175724,
+      "foot_bone_speed_low_relative_m_s": [
+        19,
+        0.44322836195409393
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        35,
+        0.6192662139337859
+      ]
+    },
+    "bounds": [
+      [
+        -3.74235153,
+        3.04799867
+      ],
+      [
+        -4.45059586,
+        4.43575335
+      ]
+    ],
+    "yaw_0_-1": -82.69959079587774,
+    "yaw_0_1": 82.69960081378943,
+    "yaw_1_-1": -84.50022733053434,
+    "yaw_1_1": 84.49991397997822,
+    "Walk_straight": {
+      "forward_m_s": 0.9507112391304348,
+      "lateral_m": -0.03773187999999994,
+      "max_step_speed_m_s": 1.0611079598783393,
+      "foot_phase_rmse_cm": 0.21953560080325973,
+      "half_cycle_rmse_cm": 63.57363317789984
+    },
+    "Run_straight": {
+      "forward_m_s": 3.035883405773484,
+      "lateral_m": 0.0174408198243927,
+      "max_step_speed_m_s": 3.2255175237011815,
+      "foot_phase_rmse_cm": 2.539669884701846,
+      "half_cycle_rmse_cm": 79.56720012455342
+    }
+  },
+  "wave2_seat01": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0240650307,
+        0.000637572259
+      ],
+      "max_head_deg": 62.4953308,
+      "max_chest_deg": 15.7057076,
+      "foot_bone_speed_low_relative_m_s": [
+        47,
+        0.11720756083424458
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        108,
+        0.1272535699570085
+      ]
+    },
+    "SittingDown": {
+      "sole_minmax_m": [
+        -0.0300415866,
+        -0.000981963705
+      ],
+      "max_head_deg": 33.9633636,
+      "max_chest_deg": 59.4295998,
+      "foot_bone_speed_low_relative_m_s": [
+        47,
+        0.0852549475372924
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        98,
+        0.09162485145450357
+      ]
+    },
+    "SittingIdle": {
+      "sole_minmax_m": [
+        -0.0158329941,
+        -0.00915136002
+      ],
+      "max_head_deg": 27.0251675,
+      "max_chest_deg": 19.4264393,
+      "foot_bone_speed_low_relative_m_s": [
+        118,
+        0.03534167696018627
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        118,
+        0.03534167696018627
+      ]
+    },
+    "StandingUp": {
+      "sole_minmax_m": [
+        -0.0152264582,
+        0.000892044511
+      ],
+      "max_head_deg": 51.2597618,
+      "max_chest_deg": 36.0774689,
+      "foot_bone_speed_low_relative_m_s": [
+        57,
+        0.1282940361233525
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        72,
+        0.1349963827298203
+      ]
+    },
+    "Walk": {
+      "sole_minmax_m": [
+        0.0124705844,
+        0.0308837593
+      ],
+      "max_head_deg": 27.8429737,
+      "max_chest_deg": 4.8223114,
+      "foot_bone_speed_low_relative_m_s": [
+        11,
+        0.42282913119894083
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        1,
+        0.42358994868791616
+      ]
+    },
+    "bounds": [
+      [
+        -0.0764866099,
+        0.0101199849
+      ],
+      [
+        1.64641273,
+        2.32127285
+      ]
+    ]
+  },
+  "wave2_seat02": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0292443912,
+        0.000637572259
+      ],
+      "max_head_deg": 62.4953308,
+      "max_chest_deg": 14.74193,
+      "foot_bone_speed_low_relative_m_s": [
+        53,
+        0.0993776081926711
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        150,
+        0.10921190646611686
+      ]
+    },
+    "SittingDown": {
+      "sole_minmax_m": [
+        -0.0311511289,
+        -0.000981890247
+      ],
+      "max_head_deg": 31.6755219,
+      "max_chest_deg": 59.4295998,
+      "foot_bone_speed_low_relative_m_s": [
+        46,
+        0.07587555556991858
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        98,
+        0.0823983714002978
+      ]
+    },
+    "SittingIdle": {
+      "sole_minmax_m": [
+        -0.0158329681,
+        -0.00915136002
+      ],
+      "max_head_deg": 26.7159481,
+      "max_chest_deg": 19.4264393,
+      "foot_bone_speed_low_relative_m_s": [
+        206,
+        0.031454368115789236
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        206,
+        0.031454368115789236
+      ]
+    },
+    "StandingUp": {
+      "sole_minmax_m": [
+        -0.0154470922,
+        0.000892044511
+      ],
+      "max_head_deg": 51.2597618,
+      "max_chest_deg": 36.0774689,
+      "foot_bone_speed_low_relative_m_s": [
+        57,
+        0.13029281804734014
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        72,
+        0.1365787235118091
+      ]
+    },
+    "Walk": {
+      "sole_minmax_m": [
+        0.0124706142,
+        0.0308837593
+      ],
+      "max_head_deg": 27.8429737,
+      "max_chest_deg": 4.8223114,
+      "foot_bone_speed_low_relative_m_s": [
+        11,
+        0.422828889871674
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        1,
+        0.42359017235770136
+      ]
+    },
+    "bounds": [
+      [
+        -0.131214082,
+        0
+      ],
+      [
+        1.64378393,
+        2.31698775
+      ]
+    ]
+  },
+  "wave2_seat03": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0151190888,
+        0.00818703137
+      ],
+      "max_head_deg": 28.2773705,
+      "max_chest_deg": 15.7057076,
+      "foot_bone_speed_low_relative_m_s": [
+        45,
+        0.1217832836701999
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        108,
+        0.12803145840616756
+      ]
+    },
+    "SittingDown": {
+      "sole_minmax_m": [
+        -0.0249504596,
+        -0.000981963705
+      ],
+      "max_head_deg": 31.6755219,
+      "max_chest_deg": 59.4295998,
+      "foot_bone_speed_low_relative_m_s": [
+        46,
+        0.07269957245695156
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        98,
+        0.09129648072550108
+      ]
+    },
+    "SittingIdle": {
+      "sole_minmax_m": [
+        -0.0158329941,
+        -0.00915136002
+      ],
+      "max_head_deg": 27.0251675,
+      "max_chest_deg": 19.4264393,
+      "foot_bone_speed_low_relative_m_s": [
+        118,
+        0.03534167696018627
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        118,
+        0.03534167696018627
+      ]
+    },
+    "StandingUp": {
+      "sole_minmax_m": [
+        -0.0152264582,
+        0.000892104115
+      ],
+      "max_head_deg": 51.2597618,
+      "max_chest_deg": 36.0774689,
+      "foot_bone_speed_low_relative_m_s": [
+        56,
+        0.12303971017208264
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        72,
+        0.13460801234792702
+      ]
+    },
+    "Walk": {
+      "sole_minmax_m": [
+        -0.0100045111,
+        0.00851161126
+      ],
+      "max_head_deg": 5.99459553,
+      "max_chest_deg": 4.8223114,
+      "foot_bone_speed_low_relative_m_s": [
+        18,
+        0.2794684264918171
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        20,
+        0.47648230269811037
+      ]
+    },
+    "bounds": [
+      [
+        -0.0764866099,
+        0.0101199849
+      ],
+      [
+        1.64641273,
+        2.32127285
+      ]
+    ]
+  },
+  "wave2_seat04": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0202867072,
+        0.00818703137
+      ],
+      "max_head_deg": 28.2773705,
+      "max_chest_deg": 14.74193,
+      "foot_bone_speed_low_relative_m_s": [
+        54,
+        0.11465873145066327
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        150,
+        0.1096854364241158
+      ]
+    },
+    "SittingDown": {
+      "sole_minmax_m": [
+        -0.0245543849,
+        -0.000981890247
+      ],
+      "max_head_deg": 31.6755219,
+      "max_chest_deg": 59.4295998,
+      "foot_bone_speed_low_relative_m_s": [
+        47,
+        0.08294508462889794
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        98,
+        0.08209262813667476
+      ]
+    },
+    "SittingIdle": {
+      "sole_minmax_m": [
+        -0.0158329681,
+        -0.00915136002
+      ],
+      "max_head_deg": 26.7159481,
+      "max_chest_deg": 19.4264393,
+      "foot_bone_speed_low_relative_m_s": [
+        206,
+        0.031454368115789236
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        206,
+        0.031454368115789236
+      ]
+    },
+    "StandingUp": {
+      "sole_minmax_m": [
+        -0.0154470922,
+        0.000892104115
+      ],
+      "max_head_deg": 51.2597618,
+      "max_chest_deg": 36.0774689,
+      "foot_bone_speed_low_relative_m_s": [
+        56,
+        0.12507421267104957
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        72,
+        0.13619038428446506
+      ]
+    },
+    "Walk": {
+      "sole_minmax_m": [
+        -0.0100045111,
+        0.00851161499
+      ],
+      "max_head_deg": 5.99459553,
+      "max_chest_deg": 4.8223114,
+      "foot_bone_speed_low_relative_m_s": [
+        18,
+        0.2794684061638802
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        20,
+        0.4764824127343538
+      ]
+    },
+    "bounds": [
+      [
+        -0.131214082,
+        0
+      ],
+      [
+        1.64378393,
+        2.31698775
+      ]
+    ]
+  },
+  "before_Idle_generic": {
+    "Idle": {
+      "sole_minmax_m": null,
+      "max_head_deg": 61.4437065,
+      "max_chest_deg": 7.39589691,
+      "foot_bone_speed_low_relative_m_s": null,
+      "foot_bone_speed_near_floor_m_s": null
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 0.021423045117059714,
+      "RightFoot": 0.01723122610646797
+    }
+  },
+  "before_Idle_single": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.0197101291,
+        -0.0053265905
+      ],
+      "max_head_deg": 62.4953423,
+      "max_chest_deg": 6.05893373,
+      "foot_bone_speed_low_relative_m_s": [
+        194,
+        0.033113224232242805
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        290,
+        0.03725504984410991
+      ]
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 1.668112705642205e-08,
+      "RightFoot": 6.541345427391237e-08
+    },
+    "root_stride_m": 0.0,
+    "stride_s": 4.833333333333333
+  },
+  "before_Walk_generic": {
+    "Walk": {
+      "sole_minmax_m": null,
+      "max_head_deg": 6.58966541,
+      "max_chest_deg": 8.90046501,
+      "foot_bone_speed_low_relative_m_s": null,
+      "foot_bone_speed_near_floor_m_s": null
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 0.01633488973525616,
+      "RightFoot": 0.01673216445898556
+    }
+  },
+  "before_Walk_single": {
+    "Walk": {
+      "sole_minmax_m": [
+        0.0137335863,
+        0.0330209322
+      ],
+      "max_head_deg": 5.28342342,
+      "max_chest_deg": 7.40578651,
+      "foot_bone_speed_low_relative_m_s": [
+        20,
+        0.3883332466924555
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        0,
+        null
+      ]
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 1.6574993210346907e-07,
+      "RightFoot": 1.5265323444552621e-07
+    },
+    "root_stride_m": 1.0778097746896107,
+    "stride_s": 1.1333333333333333
+  },
+  "before_Run_generic": {
+    "Run": {
+      "sole_minmax_m": null,
+      "max_head_deg": 21.500555,
+      "max_chest_deg": 18.1978168,
+      "foot_bone_speed_low_relative_m_s": null,
+      "foot_bone_speed_near_floor_m_s": null
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 0.0157207869481454,
+      "RightFoot": 0.020973115437608277
+    }
+  },
+  "before_Run_single": {
+    "Run": {
+      "sole_minmax_m": [
+        0.0119056813,
+        0.0815008506
+      ],
+      "max_head_deg": 22.6973438,
+      "max_chest_deg": 16.1568146,
+      "foot_bone_speed_low_relative_m_s": [
+        7,
+        0.35879685714961507
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        1,
+        0.2876353081212733
+      ]
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 2.3684372083834378e-07,
+      "RightFoot": 8.745747533587128e-08
+    },
+    "root_stride_m": 2.2288212041975353,
+    "stride_s": 0.7333333333333333
+  },
+  "after_Idle_generic": {
+    "Idle": {
+      "sole_minmax_m": null,
+      "max_head_deg": 61.4437065,
+      "max_chest_deg": 7.39589691,
+      "foot_bone_speed_low_relative_m_s": null,
+      "foot_bone_speed_near_floor_m_s": null
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 0.021423045117059714,
+      "RightFoot": 0.01723122610646797
+    }
+  },
+  "after_Idle_single": {
+    "Idle": {
+      "sole_minmax_m": [
+        -0.00580293499,
+        0.00856778957
+      ],
+      "max_head_deg": 11.439744,
+      "max_chest_deg": 6.05893373,
+      "foot_bone_speed_low_relative_m_s": [
+        194,
+        0.03309111387533196
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        290,
+        0.0372781158814274
+      ]
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 1.8599999998536454e-08,
+      "RightFoot": 6.844004675545257e-08
+    },
+    "root_stride_m": 0.0,
+    "stride_s": 4.833333333333333
+  },
+  "after_Walk_generic": {
+    "Walk": {
+      "sole_minmax_m": null,
+      "max_head_deg": 6.58966541,
+      "max_chest_deg": 8.90046501,
+      "foot_bone_speed_low_relative_m_s": null,
+      "foot_bone_speed_near_floor_m_s": null
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 0.01633488973525616,
+      "RightFoot": 0.01673216445898556
+    }
+  },
+  "after_Walk_single": {
+    "Walk": {
+      "sole_minmax_m": [
+        -0.0102663953,
+        0.00902100187
+      ],
+      "max_head_deg": 5.28342342,
+      "max_chest_deg": 7.40578651,
+      "foot_bone_speed_low_relative_m_s": [
+        20,
+        0.3883332466924555
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        40,
+        0.4870389997796012
+      ]
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 1.6574993210346907e-07,
+      "RightFoot": 1.5265323444552621e-07
+    },
+    "root_stride_m": 1.0778097746896107,
+    "stride_s": 1.1333333333333333
+  },
+  "after_Run_generic": {
+    "Run": {
+      "sole_minmax_m": null,
+      "max_head_deg": 21.500555,
+      "max_chest_deg": 18.1978168,
+      "foot_bone_speed_low_relative_m_s": null,
+      "foot_bone_speed_near_floor_m_s": null
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 0.0157207869481454,
+      "RightFoot": 0.020973115437608277
+    }
+  },
+  "after_Run_single": {
+    "Run": {
+      "sole_minmax_m": [
+        -0.00835268572,
+        0.0613144264
+      ],
+      "max_head_deg": 9.32143593,
+      "max_chest_deg": 16.1568146,
+      "foot_bone_speed_low_relative_m_s": [
+        7,
+        0.35879789524006134
+      ],
+      "foot_bone_speed_near_floor_m_s": [
+        9,
+        0.5090043529447735
+      ]
+    },
+    "seam_foot_relative_m": {
+      "LeftFoot": 2.504007955381926e-07,
+      "RightFoot": 4.251164551259079e-08
+    },
+    "root_stride_m": 2.228821204207505,
+    "stride_s": 0.7333333333333333
+  }
+}

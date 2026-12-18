@@ -1,0 +1,54 @@
+{
+ "first": {
+  "single": 0.6475197076797485,
+  "single/root_position": 8.572947990614921e-05,
+  "single/root_velocity": 0.9139825701713562,
+  "single/root_yaw": 0.00048028805758804083,
+  "single/body_position": 1.100103735923767,
+  "single/body_rotation_6d": 0.9196307063102722,
+  "single/muscles": 0.9091938734054565,
+  "single/chair_occupied": 0.6891610622406006,
+  "single/delta_pos": 0.02449103072285652,
+  "single/delta_yaw": 0.19186559319496155,
+  "total": 0.8638763427734375
+ },
+ "last": {
+  "single": 0.0032209826167672873,
+  "single/root_position": 5.2874476352826605e-08,
+  "single/root_velocity": 0.0005588273634202778,
+  "single/root_yaw": 1.932671125359775e-07,
+  "single/body_position": 0.00188703543972224,
+  "single/body_rotation_6d": 0.003256643656641245,
+  "single/muscles": 0.015334093011915684,
+  "single/chair_occupied": 0.0015100340824574232,
+  "single/delta_pos": 1.5171774975897279e-05,
+  "single/delta_yaw": 7.717256812611595e-05,
+  "total": 0.0033133269753307104
+ },
+ "ratio_total": 0.003835418116316761,
+ "run_id": "p5t1_A_overfit_s0",
+ "kind": "A",
+ "stage": "overfit",
+ "param_count": 138804,
+ "meter": {
+  "train_time_s": 39.71222719999787,
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "cpu_threads": 6,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+   12,
+   0
+  ],
+  "gpu_free_mib": 6988.0,
+  "gpu_total_mib": 8150.6,
+  "peak_vram_allocated_mib": 93.822265625,
+  "peak_vram_reserved_mib": 98.0
+ },
+ "finished_at": "2026-12-17T15:04:42+09:00",
+ "checkpoint_bytes": {
+  "last.pt": 1694359
+ }
+}

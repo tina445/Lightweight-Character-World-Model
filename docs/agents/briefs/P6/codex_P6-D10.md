@@ -1,0 +1,4 @@
+# P6-D10 제출본 완성 · #73 e682 Codex 즉시 인계
+사용자 e682에 따라 기존 docs 담당 한정 지시는 해제. 이 작업을 Codex가 직접 완성한다. docs/agents/briefs/P6/docs_P6-D10.md, docs_P6-D10a.md, docs_P6-D10b.md를 모두 읽고 최신 지침 우선 통합 실행. 기존 docs 봇 재호출 금지. CLAUDE.md와 docs/state_contract.md 0.1 준수.
+Word v3와 docs/report/figures/fig_demo_*stills.png 두 개 보존·활용. 최종 컷과 일치하는지 C:/Users/user/Videos/lcwm_p6_e5/final/의 QA.md, cuts.csv, 최종 영상 SHA a8dce865…로 대조. 제출자 정희섭, 소프트웨어학부 20233098. https://youtu.be/ABetXsWo13Q 공개 문자열과 클릭 대상 정확히 일치. 링크 확보 완료.
+한국어 학술 논문을 IEEE 참고 PDF 양식 및 과제 지침으로 실제 완성. 근거 없는 수치·임의 소속·메일·내부 작업명·초안 표기 금지. 표와 본문 편집 가능한 docs/report/LCWM_state_based_world_model_IEEE.docx와 동일명 PDF가 필수. Word COM 새 독립 인스턴스와 pymupdf 등 가용 수단 활용. 최종 파일 렌더링 전 페이지 육안 검수 및 보정, 실제 링크·저자·그림·참고문헌·과제 필수 항목 검증. 기존 파일 보존, 코드·git·보드·로그 수정·외부 전송·test 원자료 접근 금지. 임시 작업은 저장소 밖에서. collaboration.md 6절 기준으로 결과·페이지별 요건 대조와 링크 확인, 한계·경로·해시 보고.

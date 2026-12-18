@@ -1,0 +1,7 @@
+run,idle_max_drift_m,idle_mean_maxdrift_m,idle_spont_onsets,idle_occ_steps,nostand_hold_steps,nostand_released,stand_occ_before,n_stand,stand_release_delay,finite
+p5t1_C_full_s0,2.654,1.373,13,1172,61 57 60,3,7,9,26 8 None 28 21 23 25 8 None,True
+p5cap_C_H256_full_s0,0.959,0.613,0,0,127 127 127,0,9,9,9 10 10 10 10 10 9 10 11,True
+p5cap_C_H384_full_s0,1.524,0.658,0,0,127 126 126,0,9,9,None 7 9 None 7 9 None 9 10,True
+p5cap_C_H512_full_s0,0.944,0.671,0,0,127 127 127,0,9,9,10 10 10 10 10 9 11 10 10,True
+p5cap_C_H128h16_full_s0,0.77,0.385,0,0,127 127 127,0,9,9,10 10 10 10 10 10 10 10 11,True
+p5cap_C_H128sitw_full_s0,1.127,0.787,0,0,125 126 127,0,9,9,None 10 9 None 9 9 10 9 8,True

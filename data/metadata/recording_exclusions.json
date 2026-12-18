@@ -1,0 +1,153 @@
+{
+  "_note": "Recordings excluded from training and model evaluation only, regardless of validator PASS or motion_source eligibility. Exclusion does not skip validation: G1 reproduction checks and motion_source eligibility still run and are reported. Matched by exact meta.episode_id (file stem if absent); no patterns. Maintained by model-dev; originals in data/raw stay untouched. Phase 2 preprocessing and P1-P2 aggregation must skip these; P1-P2 counts only the new T7 batch.",
+  "categories": {
+    "diagnostic": "recorded on purpose to probe a failure mode, reproduction, boundary or phase; not training or evaluation data",
+    "superseded_pre_fix": "recorded before a recorder fix; replaced by a corrected recording",
+    "pre_t6b_calibration": "recorded before the P1-T6b parameter update (sit_accept 0.5 m/45 deg, before C1 seat alignment and CMU correction); valid under contract 0.1 but not the current teacher"
+  },
+  "excluded": {
+    "wave2_move01": {
+      "category": "diagnostic",
+      "reason": "room boundary exceeded on purpose (lead msg_e1039567844e)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_indoor01": {
+      "category": "superseded_pre_fix",
+      "reason": "debug clip_frame outside clip range (Run t=187-190, Walk t=324-325) before the recorder phase fix; replaced by wave2_indoor03 (lead msg_a9d8e853f96e)",
+      "replaced_by": "wave2_indoor03",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_indoor02": {
+      "category": "superseded_pre_fix",
+      "reason": "same recorder issue as wave2_indoor01; replaced by wave2_indoor03 (lead msg_a9d8e853f96e)",
+      "replaced_by": "wave2_indoor03",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_seat01": {
+      "category": "superseded_pre_fix",
+      "reason": "recorded before the recorder fix (no action_semantics.observed_chair_delays_steps); replaced by wave2_seat03 (lead msg_a9d8e853f96e)",
+      "replaced_by": "wave2_seat03",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_seat02": {
+      "category": "superseded_pre_fix",
+      "reason": "recorded before the recorder fix (no action_semantics.observed_chair_delays_steps); replaced by wave2_seat04 (lead msg_a9d8e853f96e)",
+      "replaced_by": "wave2_seat04",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_indoor03": {
+      "category": "pre_t6b_calibration",
+      "reason": "recorded before P1-T6b calibration (meta sit_accept 0.5 m/45 deg) (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_seat03": {
+      "category": "pre_t6b_calibration",
+      "reason": "recorded before P1-T6b calibration (meta sit_accept 0.5 m/45 deg) (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "wave2_seat04": {
+      "category": "pre_t6b_calibration",
+      "reason": "recorded before P1-T6b calibration (meta sit_accept 0.5 m/45 deg) (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_indoor04": {
+      "category": "diagnostic",
+      "reason": "reproduction check of indoor locomotion after T6b; T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_phase_chk_0": {
+      "category": "diagnostic",
+      "reason": "stand-up phase check (occupancy boundary +27/+11); T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_phase_chk_1": {
+      "category": "diagnostic",
+      "reason": "stand-up phase check (occupancy boundary +27/+11); T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_phase_chk_2": {
+      "category": "diagnostic",
+      "reason": "stand-up phase check (occupancy boundary +27/+11); T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_phase_chk_3": {
+      "category": "diagnostic",
+      "reason": "stand-up phase check (occupancy boundary +27/+11); T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_seat_wide01": {
+      "category": "diagnostic",
+      "reason": "sit_accept boundary check (wide 0.7 m/60 deg approach); T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    },
+    "p1t6b_seat05": {
+      "category": "diagnostic",
+      "reason": "seat reproduction check after T6b; T6b diagnostic, not part of T7 (lead msg_2029ef0e3763)",
+      "since": "2026-12-17",
+      "scope": [
+        "training",
+        "model_evaluation"
+      ]
+    }
+  },
+  "scope_default": [
+    "training",
+    "model_evaluation"
+  ]
+}

@@ -1,0 +1,1145 @@
+{
+  "batch_dir": "data/raw/p1t7_v3",
+  "prefix": "p1t7_v3",
+  "manifest": "results/roundtrip/p1t7/manifest.json",
+  "manifest_revision": "T6b-CMU/T7-v3",
+  "files_aggregated": [
+    "p1t7_v3_7101.json",
+    "p1t7_v3_7102.json",
+    "p1t7_v3_7103.json",
+    "p1t7_v3_7104.json",
+    "p1t7_v3_7105.json",
+    "p1t7_v3_7106.json",
+    "p1t7_v3_7107.json",
+    "p1t7_v3_7108.json",
+    "p1t7_v3_7109.json",
+    "p1t7_v3_7110.json",
+    "p1t7_v3_7111.json",
+    "p1t7_v3_7112.json"
+  ],
+  "foreign_files_in_dir_ignored": [],
+  "manifest_check": {
+    "accepted_in_manifest": [
+      "p1t7_v3_7101",
+      "p1t7_v3_7102",
+      "p1t7_v3_7103",
+      "p1t7_v3_7104",
+      "p1t7_v3_7105",
+      "p1t7_v3_7106",
+      "p1t7_v3_7107",
+      "p1t7_v3_7108",
+      "p1t7_v3_7109",
+      "p1t7_v3_7110",
+      "p1t7_v3_7111",
+      "p1t7_v3_7112"
+    ],
+    "missing_files": [],
+    "files_not_in_manifest": [],
+    "rejected_attempts": [
+      {
+        "episode_id": "p1t7_v3_7108",
+        "seed": 7108,
+        "attempt": 1,
+        "reason": "table@58"
+      },
+      {
+        "episode_id": "p1t7_v3_7108",
+        "seed": 7108,
+        "attempt": 2,
+        "reason": "table@51"
+      },
+      {
+        "episode_id": "p1t7_v3_7111",
+        "seed": 7111,
+        "attempt": 1,
+        "reason": "table"
+      }
+    ],
+    "all_sha256_match": true,
+    "all_seed_match": true,
+    "all_sequence_match": true,
+    "all_states_match": true,
+    "start_max_abs_err_m": 4.9383543920811235e-09,
+    "seeds": [
+      7101,
+      7102,
+      7103,
+      7104,
+      7105,
+      7106,
+      7107,
+      7108,
+      7109,
+      7110,
+      7111,
+      7112
+    ],
+    "sequences": {
+      "IdleWalkRunStop": 4,
+      "WalkRightWalkStop": 2,
+      "WalkApproachSitStand": 4,
+      "WalkLeftWalkStop": 2
+    }
+  },
+  "validation": {
+    "exit_code": 0,
+    "pass": 12,
+    "fail": 0,
+    "training_eligible": 12,
+    "excluded_by_list": 0,
+    "warnings": 0,
+    "pass_eligible_not_excluded": [
+      "p1t7_v3_7101",
+      "p1t7_v3_7102",
+      "p1t7_v3_7103",
+      "p1t7_v3_7104",
+      "p1t7_v3_7105",
+      "p1t7_v3_7106",
+      "p1t7_v3_7107",
+      "p1t7_v3_7108",
+      "p1t7_v3_7109",
+      "p1t7_v3_7110",
+      "p1t7_v3_7111",
+      "p1t7_v3_7112"
+    ]
+  },
+  "t_plus_1": {
+    "all": true,
+    "total_actions": 1747,
+    "total_states": 1759
+  },
+  "actions": {
+    "total_steps": 1747,
+    "duration_s": 58.233333333333334,
+    "active_ratio": {
+      "moveForward": 0.41957641671436746,
+      "turn": 0.12593016599885518,
+      "run": 0.05609616485403549,
+      "sit": 0.0022896393817973667,
+      "stand": 0.0022896393817973667
+    },
+    "moveForward_hist": {
+      "edges": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "counts": [
+        1014,
+        0,
+        0,
+        733
+      ],
+      "below": 0,
+      "above": 0
+    },
+    "turn_hist": {
+      "edges": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "counts": [
+        72,
+        0,
+        1527,
+        148
+      ],
+      "below": 0,
+      "above": 0
+    },
+    "turn_sign": {
+      "left(<0)": 72,
+      "zero": 1527,
+      "right(>0)": 148
+    },
+    "run_while_moving": 98,
+    "moving_steps": 733
+  },
+  "speed_m_s": {
+    "from": "horizontal root_position difference / time difference",
+    "quantiles": {
+      "n": 1747,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "median": 0.27501557752355,
+      "p75": 0.613070289082863,
+      "p95": 1.798975862232589,
+      "max": 3.072573855630829,
+      "mean": 0.43338401461297754
+    },
+    "hist": {
+      "edges": [
+        0.0,
+        0.05,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        5.0
+      ],
+      "counts": [
+        622,
+        431,
+        584,
+        14,
+        12,
+        16,
+        64,
+        4,
+        0,
+        0
+      ],
+      "below": 0,
+      "above": 0
+    }
+  },
+  "chair": {
+    "episodes_with_chair_enabled": 12,
+    "raw_sit": 4,
+    "accepted_sit": 4,
+    "raw_stand": 4,
+    "accepted_stand": 4,
+    "occupied_0to1": 4,
+    "occupied_1to0": 4,
+    "sit_delay_steps": {
+      "27": 4
+    },
+    "stand_delay_steps": {
+      "11": 4
+    },
+    "sit_status": {
+      "ok": 4
+    },
+    "stand_status": {
+      "ok": 4
+    },
+    "declared_delays": [
+      "{\"sit\": [27], \"stand\": [11]}",
+      "{\"sit\": [], \"stand\": []}"
+    ],
+    "sit_accept_meta": [
+      "{\"align_steps\": 26, \"max_angle_deg\": 60, \"max_distance_m\": 0.7}"
+    ],
+    "note": "delays are observed values, reported only (contract 0.1), never enforced"
+  },
+  "episodes": [
+    {
+      "file": "p1t7_v3_7101.json",
+      "T_actions": 91,
+      "states": 92,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7101,
+      "seed_filename": 7101,
+      "sequence": "IdleWalkRunStop",
+      "sha256": "ef8ad2d3014b0140cdd493f0d37a7dd9f767f4e4522b8aa7045d64c22838bfd9",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 4.9383543920811235e-09
+      },
+      "active_steps": {
+        "moveForward": 50,
+        "turn": 0,
+        "run": 23,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 91,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0021031901965068494,
+        "median": 0.533989488240366,
+        "p75": 1.4177143255002258,
+        "p95": 2.8880639030404858,
+        "max": 2.970298019025534,
+        "mean": 0.8907506591631095
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7101",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7101",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7102.json",
+      "T_actions": 124,
+      "states": 125,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7102,
+      "seed_filename": 7102,
+      "sequence": "WalkRightWalkStop",
+      "sha256": "a0846d02334cbbfa37f77c1f6f724283b1a2b1b8656cbf90e17a2e026f6b234d",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 2.6629638494313213e-09
+      },
+      "active_steps": {
+        "moveForward": 86,
+        "turn": 37,
+        "run": 0,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 124,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.025935237716720152,
+        "median": 0.5009457423387813,
+        "p75": 0.5406648757956541,
+        "p95": 0.5923067759628743,
+        "max": 0.5981250671817256,
+        "mean": 0.36088078568489484
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7102",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7102",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7103.json",
+      "T_actions": 200,
+      "states": 201,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7103,
+      "seed_filename": 7103,
+      "sequence": "WalkApproachSitStand",
+      "sha256": "446e35b55dbe94f54974cacc005b32703ccc854064aa711df67221d717121f6a",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 4.431148781236516e-10
+      },
+      "active_steps": {
+        "moveForward": 41,
+        "turn": 20,
+        "run": 0,
+        "sit": 1,
+        "stand": 1
+      },
+      "raw_sit": 1,
+      "raw_stand": 1,
+      "accepted_sit": 1,
+      "accepted_stand": 1,
+      "speed": {
+        "n": 200,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 0.1745655562385186,
+        "p75": 0.5570742194167986,
+        "p95": 0.8302547832997094,
+        "max": 1.0062524072134147,
+        "mean": 0.2724693657603203
+      },
+      "occupied_0to1_at": [
+        83
+      ],
+      "occupied_1to0_at": [
+        138
+      ],
+      "delays": {
+        "sit": [
+          {
+            "t": 56,
+            "delay_steps": 27,
+            "status": "ok"
+          }
+        ],
+        "stand": [
+          {
+            "t": 127,
+            "delay_steps": 11,
+            "status": "ok"
+          }
+        ]
+      },
+      "declared_delays": {
+        "sit": [
+          27
+        ],
+        "stand": [
+          11
+        ]
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7103",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7103",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7104.json",
+      "T_actions": 88,
+      "states": 89,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7104,
+      "seed_filename": 7104,
+      "sequence": "IdleWalkRunStop",
+      "sha256": "9705a0f273c688107032e1772d92b004b668670af714ef5cbc7ef6f26d899402",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 2.2070312244437673e-10
+      },
+      "active_steps": {
+        "moveForward": 55,
+        "turn": 0,
+        "run": 24,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 88,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.016566100330149325,
+        "median": 0.7824103656021706,
+        "p75": 1.5927363002143673,
+        "p95": 2.6041922709525798,
+        "max": 2.6845387316573417,
+        "mean": 0.9401580034172684
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7104",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7104",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7105.json",
+      "T_actions": 133,
+      "states": 134,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7105,
+      "seed_filename": 7105,
+      "sequence": "WalkLeftWalkStop",
+      "sha256": "605de5c70794ab59b92df9da57e6d3d957341400b6f068f67d1ad493faab0d7f",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 2.824707134863047e-09
+      },
+      "active_steps": {
+        "moveForward": 93,
+        "turn": 38,
+        "run": 0,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 133,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.028551713705792056,
+        "median": 0.5322874066903711,
+        "p75": 0.5737602002615662,
+        "p95": 0.6304990398509731,
+        "max": 0.6382995851658387,
+        "mean": 0.3864216077547542
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7105",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7105",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7106.json",
+      "T_actions": 225,
+      "states": 226,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7106,
+      "seed_filename": 7106,
+      "sequence": "WalkApproachSitStand",
+      "sha256": "5c373e541518a1f25caefc21b2505e6ff38ead35de6bc981a7d0edd24eb044a7",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 1.0937499794749783e-09
+      },
+      "active_steps": {
+        "moveForward": 41,
+        "turn": 20,
+        "run": 0,
+        "sit": 1,
+        "stand": 1
+      },
+      "raw_sit": 1,
+      "raw_stand": 1,
+      "accepted_sit": 1,
+      "accepted_stand": 1,
+      "speed": {
+        "n": 225,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 0.14396871135384548,
+        "p75": 0.3895020600427484,
+        "p95": 0.7726353332014642,
+        "max": 0.831817386772018,
+        "mean": 0.23691328970312522
+      },
+      "occupied_0to1_at": [
+        85
+      ],
+      "occupied_1to0_at": [
+        161
+      ],
+      "delays": {
+        "sit": [
+          {
+            "t": 58,
+            "delay_steps": 27,
+            "status": "ok"
+          }
+        ],
+        "stand": [
+          {
+            "t": 150,
+            "delay_steps": 11,
+            "status": "ok"
+          }
+        ]
+      },
+      "declared_delays": {
+        "sit": [
+          27
+        ],
+        "stand": [
+          11
+        ]
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7106",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7106",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7107.json",
+      "T_actions": 84,
+      "states": 85,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7107,
+      "seed_filename": 7107,
+      "sequence": "IdleWalkRunStop",
+      "sha256": "c9ba2c8c07e6a8009a7fda1163026aa77b60c9ea0af417e69490e5dd837d598c",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 4.2462158234002345e-09
+      },
+      "active_steps": {
+        "moveForward": 48,
+        "turn": 0,
+        "run": 25,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 84,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.005511441668570826,
+        "median": 0.6915433620240832,
+        "p75": 2.1690228233069697,
+        "p95": 2.9941047756269823,
+        "max": 3.072573855630829,
+        "mean": 1.0427925927955368
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7107",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7107",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7108.json",
+      "T_actions": 141,
+      "states": 142,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7108,
+      "seed_filename": 7108,
+      "sequence": "WalkRightWalkStop",
+      "sha256": "918ad227b1f5c1d2c51113127dcf5fee9ce83c1bd1cc109a241850360e52eedc",
+      "manifest": {
+        "found": true,
+        "attempt": 3,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 3.2751463763247557e-09
+      },
+      "active_steps": {
+        "moveForward": 95,
+        "turn": 31,
+        "run": 0,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 141,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.008712364694005128,
+        "median": 0.6209488574412974,
+        "p75": 0.6684034349485567,
+        "p95": 0.7317766082176055,
+        "max": 0.7399771239766363,
+        "mean": 0.4341907643339329
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7108",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7108",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7109.json",
+      "T_actions": 215,
+      "states": 216,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7109,
+      "seed_filename": 7109,
+      "sequence": "WalkApproachSitStand",
+      "sha256": "a46dd80e0150ece299f19114e888630114ea0d87fcc28d8b54baaaad2d92e745",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 2.614746197338036e-09
+      },
+      "active_steps": {
+        "moveForward": 38,
+        "turn": 20,
+        "run": 0,
+        "sit": 1,
+        "stand": 1
+      },
+      "raw_sit": 1,
+      "raw_stand": 1,
+      "accepted_sit": 1,
+      "accepted_stand": 1,
+      "speed": {
+        "n": 215,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 0.14502378921432432,
+        "p75": 0.4085396033275456,
+        "p95": 0.8546369677349619,
+        "max": 0.9618055065821393,
+        "mean": 0.2558290820842888
+      },
+      "occupied_0to1_at": [
+        85
+      ],
+      "occupied_1to0_at": [
+        157
+      ],
+      "delays": {
+        "sit": [
+          {
+            "t": 58,
+            "delay_steps": 27,
+            "status": "ok"
+          }
+        ],
+        "stand": [
+          {
+            "t": 146,
+            "delay_steps": 11,
+            "status": "ok"
+          }
+        ]
+      },
+      "declared_delays": {
+        "sit": [
+          27
+        ],
+        "stand": [
+          11
+        ]
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7109",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7109",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7110.json",
+      "T_actions": 93,
+      "states": 94,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7110,
+      "seed_filename": 7110,
+      "sequence": "IdleWalkRunStop",
+      "sha256": "87087012c9a2648720f4e0c374a2a78adf5617ae77c329e8ad5c2408686a0716",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 3.9172365351447525e-10
+      },
+      "active_steps": {
+        "moveForward": 53,
+        "turn": 0,
+        "run": 26,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 93,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.003194233544334079,
+        "median": 0.44372742403023313,
+        "p75": 1.7311080676556532,
+        "p95": 2.698731954850875,
+        "max": 2.79289197444914,
+        "mean": 0.844756796661993
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7110",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7110",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7111.json",
+      "T_actions": 136,
+      "states": 137,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7111,
+      "seed_filename": 7111,
+      "sequence": "WalkLeftWalkStop",
+      "sha256": "9a7e74514374542753bab14e26ec6c9da74ff92803d0e5c4ac79cc93eb381d8d",
+      "manifest": {
+        "found": true,
+        "attempt": 2,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 2.3492432443816824e-09
+      },
+      "active_steps": {
+        "moveForward": 95,
+        "turn": 34,
+        "run": 0,
+        "sit": 0,
+        "stand": 0
+      },
+      "raw_sit": 0,
+      "raw_stand": 0,
+      "accepted_sit": 0,
+      "accepted_stand": 0,
+      "speed": {
+        "n": 136,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.026316041000345174,
+        "median": 0.5189854354519834,
+        "p75": 0.5563901506575049,
+        "p95": 0.6129397176985575,
+        "max": 0.6193818410938492,
+        "mean": 0.37502997523993886
+      },
+      "occupied_0to1_at": [],
+      "occupied_1to0_at": [],
+      "delays": {
+        "sit": [],
+        "stand": []
+      },
+      "declared_delays": {
+        "sit": [],
+        "stand": []
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7111",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7111",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    },
+    {
+      "file": "p1t7_v3_7112.json",
+      "T_actions": 217,
+      "states": 218,
+      "t_plus_1": true,
+      "action_t_contiguous": true,
+      "state_t_contiguous": true,
+      "seed_meta": 7112,
+      "seed_filename": 7112,
+      "sequence": "WalkApproachSitStand",
+      "sha256": "d938e8bfd83fc1d9afc59dcd0f33e5cd33335a87dc70b4bc424d4c7887623ea7",
+      "manifest": {
+        "found": true,
+        "attempt": 1,
+        "sha256_match": true,
+        "seed_match": true,
+        "sequence_match": true,
+        "states_match": true,
+        "start_max_abs_err_m": 2.116393948980999e-09
+      },
+      "active_steps": {
+        "moveForward": 38,
+        "turn": 20,
+        "run": 0,
+        "sit": 1,
+        "stand": 1
+      },
+      "raw_sit": 1,
+      "raw_stand": 1,
+      "accepted_sit": 1,
+      "accepted_stand": 1,
+      "speed": {
+        "n": 217,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 0.1416453501382772,
+        "p75": 0.41172736244989233,
+        "p95": 0.8854513089046672,
+        "max": 0.9258621497909727,
+        "mean": 0.25807289270278294
+      },
+      "occupied_0to1_at": [
+        88
+      ],
+      "occupied_1to0_at": [
+        157
+      ],
+      "delays": {
+        "sit": [
+          {
+            "t": 61,
+            "delay_steps": 27,
+            "status": "ok"
+          }
+        ],
+        "stand": [
+          {
+            "t": 146,
+            "delay_steps": 11,
+            "status": "ok"
+          }
+        ]
+      },
+      "declared_delays": {
+        "sit": [
+          27
+        ],
+        "stand": [
+          11
+        ]
+      },
+      "sit_accept": {
+        "max_distance_m": 0.7,
+        "max_angle_deg": 60,
+        "align_steps": 26
+      },
+      "episode_id": "p1t7_v3_7112",
+      "validator_result": "PASS",
+      "failed_rules": [],
+      "warnings": 0,
+      "training_eligible": true,
+      "exclusion": {
+        "episode_id": "p1t7_v3_7112",
+        "excluded": false,
+        "category": null,
+        "reason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+model,horizon,n_samples,root_pos_err_m,root_yaw_err_deg,hips_pos_err_mm,mpjpe_world_core20_mm,mpjpe_pelvis_core20_mm,rot_world_core20_deg,rot_local_core20_deg,mpjpe_world_all54_mm,mpjpe_pelvis_all54_mm,rot_world_all54_deg,rot_local_all54_deg
+GT_SelfCheck,h1,1,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+GT_SelfCheck,h15,1,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+GT_SelfCheck,h30,1,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+GT_SelfCheck,h60,1,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+GT_SelfCheck,mean_rollout,88,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000

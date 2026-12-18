@@ -1,0 +1,11 @@
+{
+  "scene": "Assets/LCWM/Scenes/InteractiveScene.unity",
+  "audited_at": "2026-12-18T08:28:22+09:00",
+  "pass": true,
+  "animator_count": 1,
+  "animators_with_controller": 0,
+  "enabled_animators": 0,
+  "vrm_pose_renderer_count": 1,
+  "interactive_director_count": 1,
+  "forbidden_components": []
+}

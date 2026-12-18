@@ -1,0 +1,829 @@
+{
+  "verification_channel": "python_local_tcp_socket_not_unity",
+  "input_source": "auto_socket",
+  "protocol": "p5-live-1",
+  "endpoint": "127.0.0.1:18765",
+  "server_info": {
+    "protocol": "p5-live-1",
+    "episode_id": "p2_cmu_v1_8288",
+    "seed": 8288,
+    "context_t": 7,
+    "checkpoint": {
+      "run_id": "p5t1_C_full_s0",
+      "kind": "C",
+      "epoch": 50,
+      "param_count": 130676,
+      "sha256": "1e58850ce3454e186a55856474e63f12dd2666759bf741e4bb7b7507189cd744",
+      "hidden_dim": 128
+    },
+    "sample_rate_hz": 30,
+    "human_scale": 0.861704588,
+    "muscle_count": 95,
+    "action_order": [
+      "moveForward",
+      "turn",
+      "run",
+      "sit",
+      "stand"
+    ]
+  },
+  "note": "Unity Editor Play was blocked (scriptCompilationFailed=True from Roslyn CLR 0x80131506; Unity Editor not running / unity-mcp unavailable after Orca restart). Executed over real TCP socket against local realtime_p5.py; distinct from Unity Play and manual keyboard input.",
+  "traces": {
+    "ref_path_seq110_stand": {
+      "trace": "ref_path_seq110_stand",
+      "steps": 200,
+      "sit_sent_seqs": [
+        48
+      ],
+      "stand_sent_seqs": [
+        110
+      ],
+      "occ_runs": [
+        {
+          "start_seq": 74,
+          "last_occ_seq": 117,
+          "first_unocc_seq": 118,
+          "duration_steps": 44
+        }
+      ],
+      "first_occ_seq": 74,
+      "sit_to_first_occ_steps": 27,
+      "first_unocc_seq": 118,
+      "stand_to_unocc_steps": 9,
+      "stand_seq_occ_before": 1,
+      "stand_seq_occ_after": 1,
+      "rtt_ms_median": 1.353,
+      "inference_ms_median": 1.122,
+      "snapshots": [
+        {
+          "seq": 0,
+          "t": 7,
+          "root_xz": [
+            -1.7066,
+            0.855
+          ],
+          "yaw_deg": 342.6,
+          "body_y": 0.9788,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 1.3389
+        },
+        {
+          "seq": 48,
+          "t": 55,
+          "root_xz": [
+            -1.7347,
+            1.6298
+          ],
+          "yaw_deg": 38.87,
+          "body_y": 0.9707,
+          "chair_occupied": 0,
+          "sit": 1,
+          "stand": 0,
+          "disp_from_seq74_m": 0.6174
+        },
+        {
+          "seq": 74,
+          "t": 81,
+          "root_xz": [
+            -2.0824,
+            2.1401
+          ],
+          "yaw_deg": 96.2,
+          "body_y": 0.6751,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.0
+        },
+        {
+          "seq": 109,
+          "t": 116,
+          "root_xz": [
+            -2.2734,
+            2.2335
+          ],
+          "yaw_deg": 90.8,
+          "body_y": 0.7015,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2126
+        },
+        {
+          "seq": 110,
+          "t": 117,
+          "root_xz": [
+            -2.2753,
+            2.2366
+          ],
+          "yaw_deg": 90.8,
+          "body_y": 0.7142,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 1,
+          "disp_from_seq74_m": 0.2157
+        },
+        {
+          "seq": 115,
+          "t": 122,
+          "root_xz": [
+            -2.256,
+            2.2483
+          ],
+          "yaw_deg": 90.73,
+          "body_y": 0.6914,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2045
+        },
+        {
+          "seq": 119,
+          "t": 126,
+          "root_xz": [
+            -2.2195,
+            2.2567
+          ],
+          "yaw_deg": 89.69,
+          "body_y": 0.6797,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.18
+        },
+        {
+          "seq": 120,
+          "t": 127,
+          "root_xz": [
+            -2.2109,
+            2.2586
+          ],
+          "yaw_deg": 89.82,
+          "body_y": 0.6815,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1748
+        },
+        {
+          "seq": 121,
+          "t": 128,
+          "root_xz": [
+            -2.2022,
+            2.2608
+          ],
+          "yaw_deg": 90.02,
+          "body_y": 0.6867,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1701
+        },
+        {
+          "seq": 125,
+          "t": 132,
+          "root_xz": [
+            -2.1727,
+            2.2703
+          ],
+          "yaw_deg": 90.63,
+          "body_y": 0.7097,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1585
+        },
+        {
+          "seq": 130,
+          "t": 137,
+          "root_xz": [
+            -2.1439,
+            2.2728
+          ],
+          "yaw_deg": 91.96,
+          "body_y": 0.7477,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1462
+        },
+        {
+          "seq": 134,
+          "t": 141,
+          "root_xz": [
+            -2.1208,
+            2.2794
+          ],
+          "yaw_deg": 95.05,
+          "body_y": 0.8051,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1445
+        },
+        {
+          "seq": 135,
+          "t": 142,
+          "root_xz": [
+            -2.1145,
+            2.2794
+          ],
+          "yaw_deg": 95.2,
+          "body_y": 0.8209,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1429
+        },
+        {
+          "seq": 146,
+          "t": 153,
+          "root_xz": [
+            -2.0589,
+            2.2996
+          ],
+          "yaw_deg": 95.8,
+          "body_y": 0.9713,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1612
+        },
+        {
+          "seq": 158,
+          "t": 165,
+          "root_xz": [
+            -2.056,
+            2.3002
+          ],
+          "yaw_deg": 95.83,
+          "body_y": 0.9816,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1623
+        },
+        {
+          "seq": 174,
+          "t": 181,
+          "root_xz": [
+            -2.0537,
+            2.2958
+          ],
+          "yaw_deg": 95.69,
+          "body_y": 0.9887,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1584
+        },
+        {
+          "seq": 200,
+          "t": 207,
+          "root_xz": [
+            -2.0428,
+            2.2965
+          ],
+          "yaw_deg": 96.18,
+          "body_y": 0.9864,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1614
+        }
+      ]
+    },
+    "ref_path_no_stand_control": {
+      "trace": "ref_path_no_stand_control",
+      "steps": 200,
+      "sit_sent_seqs": [
+        48
+      ],
+      "stand_sent_seqs": [],
+      "occ_runs": [
+        {
+          "start_seq": 74,
+          "last_occ_seq": 134,
+          "first_unocc_seq": 135,
+          "duration_steps": 61
+        }
+      ],
+      "first_occ_seq": 74,
+      "sit_to_first_occ_steps": 27,
+      "first_unocc_seq": 135,
+      "stand_to_unocc_steps": null,
+      "stand_seq_occ_before": null,
+      "stand_seq_occ_after": null,
+      "rtt_ms_median": 1.824,
+      "inference_ms_median": 1.534,
+      "snapshots": [
+        {
+          "seq": 0,
+          "t": 7,
+          "root_xz": [
+            -1.7066,
+            0.855
+          ],
+          "yaw_deg": 342.6,
+          "body_y": 0.9788,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 1.3389
+        },
+        {
+          "seq": 48,
+          "t": 55,
+          "root_xz": [
+            -1.7347,
+            1.6298
+          ],
+          "yaw_deg": 38.87,
+          "body_y": 0.9707,
+          "chair_occupied": 0,
+          "sit": 1,
+          "stand": 0,
+          "disp_from_seq74_m": 0.6174
+        },
+        {
+          "seq": 74,
+          "t": 81,
+          "root_xz": [
+            -2.0824,
+            2.1401
+          ],
+          "yaw_deg": 96.2,
+          "body_y": 0.6751,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.0
+        },
+        {
+          "seq": 109,
+          "t": 116,
+          "root_xz": [
+            -2.2734,
+            2.2335
+          ],
+          "yaw_deg": 90.8,
+          "body_y": 0.7015,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2126
+        },
+        {
+          "seq": 110,
+          "t": 117,
+          "root_xz": [
+            -2.2741,
+            2.2364
+          ],
+          "yaw_deg": 90.76,
+          "body_y": 0.7084,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2146
+        },
+        {
+          "seq": 115,
+          "t": 122,
+          "root_xz": [
+            -2.2736,
+            2.2469
+          ],
+          "yaw_deg": 90.61,
+          "body_y": 0.6845,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.219
+        },
+        {
+          "seq": 119,
+          "t": 126,
+          "root_xz": [
+            -2.2723,
+            2.2547
+          ],
+          "yaw_deg": 90.52,
+          "body_y": 0.6828,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2218
+        },
+        {
+          "seq": 120,
+          "t": 127,
+          "root_xz": [
+            -2.2716,
+            2.2566
+          ],
+          "yaw_deg": 90.51,
+          "body_y": 0.683,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2222
+        },
+        {
+          "seq": 121,
+          "t": 128,
+          "root_xz": [
+            -2.2707,
+            2.2585
+          ],
+          "yaw_deg": 90.5,
+          "body_y": 0.683,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2225
+        },
+        {
+          "seq": 125,
+          "t": 132,
+          "root_xz": [
+            -2.2645,
+            2.2656
+          ],
+          "yaw_deg": 90.49,
+          "body_y": 0.6859,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2212
+        },
+        {
+          "seq": 130,
+          "t": 137,
+          "root_xz": [
+            -2.24,
+            2.2746
+          ],
+          "yaw_deg": 90.53,
+          "body_y": 0.7048,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2072
+        },
+        {
+          "seq": 134,
+          "t": 141,
+          "root_xz": [
+            -2.1972,
+            2.2933
+          ],
+          "yaw_deg": 90.42,
+          "body_y": 0.7034,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1914
+        },
+        {
+          "seq": 135,
+          "t": 142,
+          "root_xz": [
+            -2.1888,
+            2.2953
+          ],
+          "yaw_deg": 90.39,
+          "body_y": 0.6929,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1882
+        },
+        {
+          "seq": 146,
+          "t": 153,
+          "root_xz": [
+            -2.1152,
+            2.3228
+          ],
+          "yaw_deg": 93.76,
+          "body_y": 0.7623,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1857
+        },
+        {
+          "seq": 158,
+          "t": 165,
+          "root_xz": [
+            -2.0348,
+            2.3301
+          ],
+          "yaw_deg": 96.03,
+          "body_y": 0.9605,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1959
+        },
+        {
+          "seq": 174,
+          "t": 181,
+          "root_xz": [
+            -2.0307,
+            2.3404
+          ],
+          "yaw_deg": 96.09,
+          "body_y": 0.981,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2069
+        },
+        {
+          "seq": 200,
+          "t": 207,
+          "root_xz": [
+            -2.0248,
+            2.337
+          ],
+          "yaw_deg": 96.03,
+          "body_y": 0.9903,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2052
+        }
+      ]
+    },
+    "keys_seq110_stand": {
+      "trace": "keys_seq110_stand",
+      "steps": 200,
+      "sit_sent_seqs": [
+        48
+      ],
+      "stand_sent_seqs": [
+        110
+      ],
+      "occ_runs": [
+        {
+          "start_seq": 74,
+          "last_occ_seq": 117,
+          "first_unocc_seq": 118,
+          "duration_steps": 44
+        }
+      ],
+      "first_occ_seq": 74,
+      "sit_to_first_occ_steps": 27,
+      "first_unocc_seq": 118,
+      "stand_to_unocc_steps": 9,
+      "stand_seq_occ_before": 1,
+      "stand_seq_occ_after": 1,
+      "rtt_ms_median": 1.413,
+      "inference_ms_median": 1.164,
+      "snapshots": [
+        {
+          "seq": 0,
+          "t": 7,
+          "root_xz": [
+            -1.7066,
+            0.855
+          ],
+          "yaw_deg": 342.6,
+          "body_y": 0.9788,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 1.3374
+        },
+        {
+          "seq": 48,
+          "t": 55,
+          "root_xz": [
+            -1.7347,
+            1.6068
+          ],
+          "yaw_deg": 38.87,
+          "body_y": 0.9695,
+          "chair_occupied": 0,
+          "sit": 1,
+          "stand": 0,
+          "disp_from_seq74_m": 0.6354
+        },
+        {
+          "seq": 74,
+          "t": 81,
+          "root_xz": [
+            -2.0829,
+            2.1383
+          ],
+          "yaw_deg": 96.15,
+          "body_y": 0.6744,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.0
+        },
+        {
+          "seq": 109,
+          "t": 116,
+          "root_xz": [
+            -2.2686,
+            2.2367
+          ],
+          "yaw_deg": 90.67,
+          "body_y": 0.7005,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2101
+        },
+        {
+          "seq": 110,
+          "t": 117,
+          "root_xz": [
+            -2.271,
+            2.24
+          ],
+          "yaw_deg": 90.67,
+          "body_y": 0.7133,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 1,
+          "disp_from_seq74_m": 0.2138
+        },
+        {
+          "seq": 115,
+          "t": 122,
+          "root_xz": [
+            -2.253,
+            2.2521
+          ],
+          "yaw_deg": 90.64,
+          "body_y": 0.6913,
+          "chair_occupied": 1,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.2046
+        },
+        {
+          "seq": 119,
+          "t": 126,
+          "root_xz": [
+            -2.2165,
+            2.2604
+          ],
+          "yaw_deg": 89.58,
+          "body_y": 0.6799,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1809
+        },
+        {
+          "seq": 120,
+          "t": 127,
+          "root_xz": [
+            -2.2078,
+            2.2624
+          ],
+          "yaw_deg": 89.7,
+          "body_y": 0.681,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.176
+        },
+        {
+          "seq": 121,
+          "t": 128,
+          "root_xz": [
+            -2.199,
+            2.2645
+          ],
+          "yaw_deg": 89.9,
+          "body_y": 0.6862,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1715
+        },
+        {
+          "seq": 125,
+          "t": 132,
+          "root_xz": [
+            -2.1689,
+            2.2742
+          ],
+          "yaw_deg": 90.54,
+          "body_y": 0.7087,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1608
+        },
+        {
+          "seq": 130,
+          "t": 137,
+          "root_xz": [
+            -2.1398,
+            2.2764
+          ],
+          "yaw_deg": 91.75,
+          "body_y": 0.7461,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1494
+        },
+        {
+          "seq": 134,
+          "t": 141,
+          "root_xz": [
+            -2.117,
+            2.2831
+          ],
+          "yaw_deg": 94.92,
+          "body_y": 0.8029,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1488
+        },
+        {
+          "seq": 135,
+          "t": 142,
+          "root_xz": [
+            -2.1104,
+            2.2835
+          ],
+          "yaw_deg": 95.12,
+          "body_y": 0.8188,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1477
+        },
+        {
+          "seq": 146,
+          "t": 153,
+          "root_xz": [
+            -2.054,
+            2.3034
+          ],
+          "yaw_deg": 95.73,
+          "body_y": 0.9711,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1676
+        },
+        {
+          "seq": 158,
+          "t": 165,
+          "root_xz": [
+            -2.0511,
+            2.3043
+          ],
+          "yaw_deg": 95.77,
+          "body_y": 0.9817,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.169
+        },
+        {
+          "seq": 174,
+          "t": 181,
+          "root_xz": [
+            -2.0489,
+            2.3
+          ],
+          "yaw_deg": 95.62,
+          "body_y": 0.9885,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1652
+        },
+        {
+          "seq": 200,
+          "t": 207,
+          "root_xz": [
+            -2.038,
+            2.3007
+          ],
+          "yaw_deg": 96.11,
+          "body_y": 0.9865,
+          "chair_occupied": 0,
+          "sit": 0,
+          "stand": 0,
+          "disp_from_seq74_m": 0.1685
+        }
+      ]
+    }
+  }
+}

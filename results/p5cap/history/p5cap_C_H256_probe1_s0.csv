@@ -1,0 +1,3 @@
+run_id,kind,stage,unit,epoch,lr,train_total,train_recon,train_single,train_multi,train_single_delta_pos,train_single_delta_yaw,train_multi_delta_pos,train_multi_delta_yaw,val_total,val_recon,val_single,val_multi,val_single_delta_pos,val_single_delta_yaw,val_multi_delta_pos,val_multi_delta_yaw,val_own_total,best,epoch_time_s,logged_at
+p5cap_C_H256_probe1_s0,C,full,epoch,0,0.001,,,,,,,,,2.64519,1.00964,0.654578,0.661472,0.0228341,0.137044,0.0229272,0.136694,2.64519,,,2026-12-17T16:55:09+09:00
+p5cap_C_H256_probe1_s0,C,full,epoch,1,0.001,0.521976,0.259171,0.108234,0.124861,0.00128585,0.0147164,0.00135599,0.012352,0.126653,0.0512104,0.0313067,0.0384012,0.000462012,0.00323273,0.000461612,0.0015783,0.126653,1,146.47,2026-12-17T16:57:35+09:00
